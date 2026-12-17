@@ -1,111 +1,168 @@
-"""Network: the graph structure and the processes' mailboxes.
+"""Network: the graph of nodes and their mailboxes.
 
-The module contains:
+A message is put into the addressee's mailbox at the moment it is sent; the
+order in which a node reads its mailbox models the network delays. Two
+reading modes (both asynchronous: delays are unbounded, there is no global
+time) are available; the mode is a parameter of the run, the same for all
+nodes:
 
-- :class:`Message` — a simple message exchanged between processes;
-- :class:`ReceiveMode` — the message retrieval mode (FIFO / RANDOM);
-- :class:`Network` — the graph of processes together with their mailboxes.
+- ``CHANNEL_FIFO`` — messages of each sender are read in the order they were
+  sent; which sender goes next is chosen at random (a network of TCP
+  connections between pairs of nodes);
+- ``RANDOM`` — any message of the mailbox may be read next, overtaking inside
+  one channel included (a network without any ordering guarantees).
 """
 from __future__ import annotations
 
 import random
 from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Any, Optional
+from typing import Optional
+
+from simulator.events import EventRef, MsgKind, Record, WaveId
+
+
+class ReceiveMode(Enum):
+    """How a node takes the next message out of its mailbox."""
+
+    CHANNEL_FIFO = auto()
+    RANDOM = auto()
 
 
 @dataclass
 class Message:
-    """A message exchanged between processes.
+    """A message in flight.
 
     Attributes:
-        sender: identifier of the sending process;
-        receiver: identifier of the receiving process;
-        kind: message type, e.g. ``"FLOOD"``, ``"WAVE"``, ``"ECHO"``;
-        payload: arbitrary additional message data.
+        sender: name of the sender (``"p1"`` or ``"c0"`` for a client);
+        src: identifier of the sending node, ``None`` for a client;
+        receiver: identifier of the addressee node;
+        kind: kind of the message;
+        clock: Lamport clock value of the sending event;
+        send_ref: the sending event (the trigger of the receiving event);
+        wave: ``(tau, id)`` for WAVE / ECHO messages;
+        data: the request data (REQUEST and WAVE messages);
+        record: the record ``(t, tau, id, d)`` of a REGISTER message;
+        request: index of the client request (REQUEST messages).
     """
 
     sender: str
-    receiver: str
-    kind: str
-    payload: Any = None
+    src: Optional[int]
+    receiver: int
+    kind: MsgKind
+    clock: int
+    send_ref: EventRef
+    wave: Optional[WaveId] = None
+    data: Optional[str] = None
+    record: Optional[Record] = None
+    request: Optional[int] = None
 
 
-class ReceiveMode(Enum):
-    """Mode of taking a message out of a mailbox."""
+class FaultModel:
+    """Interface for network faults (message loss and delay).
 
-    FIFO = auto()    # the message is taken from the head of the list
-    RANDOM = auto()  # the message index is chosen at random
+    A stub for now: nothing is lost and nothing is delayed. The next stage
+    replaces these methods; :class:`Network` already calls them.
+    """
+
+    def is_lost(self, message: Message) -> bool:
+        """Whether ``message`` is lost on the way (never: stub)."""
+        return False
+
+    def delay(self, message: Message) -> int:
+        """Extra delay of ``message`` in scheduler steps (none: stub)."""
+        return 0
+
+
+def validate_topology(topology: dict[int, list[int]]) -> None:
+    """Checks that the graph is undirected, without loops and connected."""
+    if len(topology) < 2:
+        raise ValueError("the graph must have at least two nodes")
+    for p, neighbors in topology.items():
+        if len(set(neighbors)) != len(neighbors):
+            raise ValueError(f"duplicate neighbors of node {p}")
+        for q in neighbors:
+            if q == p:
+                raise ValueError(f"loop at node {p}")
+            if q not in topology or p not in topology[q]:
+                raise ValueError(f"edge {p}-{q} is not undirected")
+    start = next(iter(topology))
+    seen = {start}
+    stack = [start]
+    while stack:
+        for q in topology[stack.pop()]:
+            if q not in seen:
+                seen.add(q)
+                stack.append(q)
+    if len(seen) != len(topology):
+        raise ValueError("the graph is not connected")
 
 
 class Network:
-    """The graph of processes together with their mailboxes.
+    """The undirected connected graph of nodes together with their mailboxes.
 
-    The internal structure matches the description in ``Task.MD`` exactly::
-
-        {
-            processId: {
-                "neighbors": [processId, ...],
-                "mailbox":   [Message, ...],
-            },
-            ...
-        }
-
-    Network itself is responsible for filling the mailboxes (the :meth:`send`
-    method), while the owning process takes messages out via :meth:`receive`.
+    Nodes are identified by integers ``0 .. n-1`` (shown as ``p0 .. p{n-1}``).
+    The network itself fills the mailboxes (:meth:`send`); the owner takes
+    messages out through :meth:`receive` in the mode of the run.
     """
 
     def __init__(
         self,
-        topology: dict[str, list[str]],
+        topology: dict[int, list[int]],
+        mode: ReceiveMode = ReceiveMode.CHANNEL_FIFO,
         rng: Optional[random.Random] = None,
+        faults: Optional[FaultModel] = None,
     ) -> None:
-        """Builds the network from an adjacency description ``{pid: [neighbors]}``.
-
-        Args:
-            topology: adjacency dictionary; the key is a process identifier,
-                the value is the list of its neighbors' identifiers.
-            rng: random number generator shared by the whole simulation
-                (used in ``RANDOM`` mode). If not given, a private one is
-                created.
-        """
+        validate_topology(topology)
+        self.mode = mode
         self.rng = rng if rng is not None else random.Random()
-        self._nodes: dict[str, dict[str, Any]] = {
-            pid: {"neighbors": list(neighbors), "mailbox": []}
-            for pid, neighbors in topology.items()
-        }
+        self.faults = faults if faults is not None else FaultModel()
+        self._neighbors = {p: sorted(ns) for p, ns in sorted(topology.items())}
+        self._mailbox: dict[int, list[Message]] = {p: [] for p in self._neighbors}
 
-    def pids(self) -> list[str]:
-        """The identifiers of all processes in the network."""
-        return list(self._nodes.keys())
+    # --- structure ------------------------------------------------------
+    def pids(self) -> list[int]:
+        return list(self._neighbors)
 
-    def neighbors(self, pid: str) -> list[str]:
-        """The list of neighbors of process ``pid``."""
-        return list(self._nodes[pid]["neighbors"])
+    def neighbors(self, pid: int) -> list[int]:
+        return list(self._neighbors[pid])
 
+    def edges(self) -> list[tuple[int, int]]:
+        return [(p, q) for p, ns in self._neighbors.items() for q in ns if p < q]
+
+    # --- mailboxes ------------------------------------------------------
     def send(self, message: Message) -> None:
-        """Appends the message to the **tail** of the receiver's mailbox."""
-        self._nodes[message.receiver]["mailbox"].append(message)
+        """Puts ``message`` at the tail of the addressee's mailbox."""
+        if message.src is not None and message.receiver not in self._neighbors[message.src]:
+            raise ValueError(f"{message.sender} is not a neighbor of p{message.receiver}")
+        if self.faults.is_lost(message):
+            return
+        if self.faults.delay(message):
+            raise NotImplementedError("message delays are the next stage")
+        self._mailbox[message.receiver].append(message)
 
-    def receive(self, pid: str, mode: ReceiveMode = ReceiveMode.FIFO) -> Message:
-        """Removes and returns one message from the mailbox of process ``pid``.
+    def has_messages(self, pid: int) -> bool:
+        return bool(self._mailbox[pid])
 
-        ``FIFO`` — from the head of the list; ``RANDOM`` — at a random index.
-        May only be called when the mailbox is non-empty (cf.
-        :meth:`are_messages_for_me`).
-        """
-        mailbox: list[Message] = self._nodes[pid]["mailbox"]
+    def mailbox_size(self, pid: int) -> int:
+        return len(self._mailbox[pid])
+
+    def in_flight(self) -> int:
+        """Total number of messages in all mailboxes."""
+        return sum(len(m) for m in self._mailbox.values())
+
+    def receive(self, pid: int) -> Message:
+        """Takes one message out of the mailbox of ``pid`` in the run's mode."""
+        mailbox = self._mailbox[pid]
         if not mailbox:
-            raise IndexError(f"Mailbox of process {pid!r} is empty")
-        if mode is ReceiveMode.FIFO:
-            return mailbox.pop(0)
-        index = self.rng.randrange(len(mailbox))
+            raise IndexError(f"mailbox of p{pid} is empty")
+        if self.mode is ReceiveMode.RANDOM:
+            return mailbox.pop(self.rng.randrange(len(mailbox)))
+        # CHANNEL_FIFO: a random sender, then the oldest message of that sender
+        senders = list(dict.fromkeys(m.sender for m in mailbox))
+        chosen = self.rng.choice(senders)
+        index = next(i for i, m in enumerate(mailbox) if m.sender == chosen)
         return mailbox.pop(index)
 
-    def are_messages_for_me(self, pid: str) -> bool:
-        """Whether there is at least one message in process ``pid``'s mailbox."""
-        return len(self._nodes[pid]["mailbox"]) > 0
 
-    def mailbox_size(self, pid: str) -> int:
-        """The number of messages in a process's mailbox (handy for tests)."""
-        return len(self._nodes[pid]["mailbox"])
+__all__ = ["FaultModel", "Message", "Network", "ReceiveMode", "validate_topology"]

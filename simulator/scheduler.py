@@ -1,89 +1,142 @@
-"""Scheduler — a linear simulation of a distributed algorithm's execution."""
+"""Scheduler — the environment of the simulation.
+
+The scheduler
+
+(a) chooses at random which *ready* node performs the next event — this is
+    how asynchrony is modelled; the choice depends only on readiness, never
+    on the state of waves or marks;
+(b) at the moments given by the scenario creates client requests: it
+    records the client's SEND event and puts the request into the mailbox of
+    the node;
+(c) will inject faults later (stubs only for now).
+
+One scheduler step is one event of one process (a node or a client). The
+scheduler never reads the state of the nodes to steer the algorithm and never
+passes messages around the network. An observer (if given) is called after
+every step; it does not influence the run.
+"""
 from __future__ import annotations
 
 import random
-from typing import Iterable, Optional
+from typing import Iterable, Optional, Protocol
 
-from simulator.network import Network
-from simulator.process import Process
+from simulator.events import Event, EventKind, EventRef, Journal, MsgKind, node_name
+from simulator.ledger_node import LedgerNode
+from simulator.network import Message, Network
+from simulator.scenario import ClientRequest
+
+
+class StepObserver(Protocol):
+    """What the scheduler needs from an observer: one call after every step.
+
+    This is a structural type (``typing.Protocol``): any class with a
+    matching ``after_event`` method fits, without inheriting from this one.
+    :class:`simulator.observer.Observer` is such a class. The protocol lets
+    the scheduler stay independent of the observer module (which itself
+    refers to :class:`Scheduler`), so there is no circular import.
+    """
+
+    def after_event(self, event: Event, scheduler: "Scheduler") -> None: ...
 
 
 class Scheduler:
-    """Drives the simulation and works cyclically (section *Scheduler* in ``Task.MD``).
-
-    Every cycle:
-
-    1. refresh the processes' statuses (``unready -> ready`` if mail arrived);
-    2. collect the processes with the ``ready`` status;
-    3. if there are none — stop the simulation (all processes are unready);
-    4. pick one ready process at random;
-    5. perform its step and append the event to the event log;
-    6. go back to the start of the cycle.
-
-    The :attr:`max_steps` field is a safeguard against an infinite loop.
-    """
-
     def __init__(
         self,
-        processes: Iterable[Process],
         network: Network,
+        nodes: Iterable[LedgerNode],
+        requests: Iterable[ClientRequest] = (),
         rng: Optional[random.Random] = None,
-        max_steps: int = 10_000,
-        verbose: bool = False,
+        observer: Optional[StepObserver] = None,
+        max_steps: int = 1_000_000,
     ) -> None:
-        self.processes = list(processes)
         self.network = network
+        self.nodes = list(nodes)
+        self.requests = list(requests)
         self.rng = rng if rng is not None else random.Random()
+        self.observer = observer
         self.max_steps = max_steps
-        self.verbose = verbose
-        self.event_log: list[dict] = []
+        self.journal = Journal()
+        self.step_no = 0
         self.finished_reason: Optional[str] = None
+        self._waiting = list(range(len(self.requests)))  # indices not yet sent
+        #: addressee chosen for each sent request
+        self.request_node: dict[int, int] = {}
 
-    def run(self) -> list[dict]:
-        """The main simulation loop; returns the event log."""
-        self.finished_reason = "max_steps"
-        while len(self.event_log) < self.max_steps:
-            # 1. refresh statuses (unready -> ready if there is mail)
-            for process in self.processes:
-                process.refresh_status()
-            # 2-3. collect the ready processes; if there are none — stop
-            ready = [p for p in self.processes if p.ready]
-            if not ready:
-                self.finished_reason = "all_unready"
+    # --- main loop ------------------------------------------------------
+    def run(self) -> Journal:
+        while self.step_no < self.max_steps:
+            self._apply_faults()
+            event = self._client_step() or self._node_step()
+            if event is None:
                 break
-            # 4. random choice of a ready process
-            chosen = self.rng.choice(ready)
-            # 5. perform the step and register the event
-            event = chosen.step()
-            event["step"] = len(self.event_log) + 1
-            self.event_log.append(event)
-            if self.verbose:
-                print(self.format_event(event))
-        return self.event_log
+            self.journal.append(event)
+            self.step_no += 1
+            if self.observer is not None:
+                self.observer.after_event(event, self)
+        else:
+            self.finished_reason = "max_steps"
+        return self.journal
 
-    # --- printing the results ------------------------------------------
-    @staticmethod
-    def format_event(event: dict) -> str:
-        """Formats a single log event as a printable line."""
-        return (
-            f"step {event['step']:>3} | {event['pid']:<3} "
-            f"| {event['action']:<8} | {event['details']}"
-        )
-
-    def summary(self) -> str:
-        """A summary line stating why the simulation stopped."""
-        if self.finished_reason == "all_unready":
-            return (
-                "Simulation finished: all processes are unready. "
-                f"Steps: {len(self.event_log)}"
+    def _node_step(self) -> Optional[Event]:
+        ready = [n for n in self.nodes if n.is_ready()]
+        if not ready:
+            # Nobody can act, so no step can pass by itself: there is no
+            # global time while everyone is idle. The request that would be
+            # due first (the smallest at_step) is sent now.
+            for i in self._by_due_order():
+                after = self.requests[i].after
+                if after is None or after(self.journal):
+                    return self._send_request(i)
+            self.finished_reason = (
+                "idle" if not self._waiting else "idle, requests never became due"
             )
-        return (
-            f"Simulation stopped by the max_steps={self.max_steps} safeguard. "
-            f"Steps: {len(self.event_log)}"
+            return None
+        return self.rng.choice(ready).step(self.step_no)
+
+    # --- clients --------------------------------------------------------
+    def _by_due_order(self) -> list[int]:
+        """Waiting requests ordered by ``at_step``, then by scenario order."""
+        return sorted(self._waiting, key=lambda i: (self.requests[i].at_step or 0, i))
+
+    def _client_step(self) -> Optional[Event]:
+        for i in self._by_due_order():
+            if self.requests[i].is_due(self.step_no, self.journal):
+                return self._send_request(i)
+        return None
+
+    def _send_request(self, i: int) -> Event:
+        self._waiting.remove(i)
+        request = self.requests[i]
+        node = request.node if request.node is not None else self.rng.choice(
+            [n.pid for n in self.nodes]
+        )
+        self.request_node[i] = node
+        data = request.data if request.data is not None else f"d{i}"
+        client = f"c{i}"
+        ref = EventRef(client, 0)
+        self.network.send(Message(
+            sender=client, src=None, receiver=node, kind=MsgKind.REQUEST,
+            clock=0, send_ref=ref, data=data, request=i,
+        ))
+        return Event(
+            step=self.step_no, process=client, k=0, kind=EventKind.SEND, clock=0,
+            description=f"{client} sends a request to write {data} to {node_name(node)}",
+            receivers=(node_name(node),), msg_kind=MsgKind.REQUEST, request=i,
+            data=data,
         )
 
-    def print_log(self) -> None:
-        """Prints the whole event log and the summary."""
-        for event in self.event_log:
-            print(self.format_event(event))
-        print(self.summary())
+    # --- faults (stubs: the next stage) ---------------------------------
+    def _apply_faults(self) -> None:
+        """Hook called before every step; will apply a fault plan."""
+
+    def crash(self, pid: int) -> None:
+        """Stop node ``pid`` (stub: does nothing yet)."""
+
+    def recover(self, pid: int) -> None:
+        """Restart a stopped node ``pid`` (stub: does nothing yet)."""
+
+    def partition(self, groups: Iterable[Iterable[int]]) -> None:
+        """Split the network into ``groups`` (stub: does nothing yet)."""
+
+    def heal(self) -> None:
+        """Remove the partition (stub: does nothing yet)."""
