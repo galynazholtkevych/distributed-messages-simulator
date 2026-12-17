@@ -1,4 +1,4 @@
-"""The method: observer checks 1–5 on many topologies, modes, scenarios, seeds."""
+"""The method: observer checks 1–6 on many topologies, modes, scenarios, seeds."""
 from __future__ import annotations
 
 import copy
@@ -62,7 +62,7 @@ SCENARIOS = {
 def test_checks_hold(topology, mode, scenario, seed):
     graph = TOPOLOGIES[topology](seed)
     requests = SCENARIOS[scenario](seed)
-    run = simulate(graph, requests, mode=mode, seed=seed)  # checks 1-4 after every event
+    run = simulate(graph, requests, mode=mode, seed=seed)  # checks 1-4 and 6 after every event
     assert run.scheduler.finished_reason == "idle"
     assert run.observer.violations == []  # check 5 (strict mode would have raised)
     assert run.network.in_flight() == 0
@@ -360,3 +360,87 @@ def test_received_messages_are_not_changed_by_the_node(seed, mode):
     requests = [e for e in run.journal
                 if e.msg_kind is MsgKind.REQUEST and e.kind is EventKind.RECEIVE]
     assert sorted(e.wave for e in requests) == [(0, 0), (0, 2), (1, 2)]
+
+
+# --- step 5: the own waves of a node terminate in the order of tau -------
+ORDER_TOPOLOGIES = {
+    "fig3": lambda seed: acit_fig3(),
+    "ring": lambda seed: ring(6),
+    "star, leaf initiator": lambda seed: star(6),
+    "tree": lambda seed: random_tree(7, random.Random(3000 + seed)),
+    "random": lambda seed: random_connected(7, random.Random(4000 + seed)),
+}
+
+ORDER_SCENARIOS = {
+    "two to one node": lambda: simultaneous(1, 1),
+    "three to one node": lambda: simultaneous(1, 1, 1),
+    "one node and others": lambda: simultaneous(1, 0, 1, 2, 1),
+    "staggered to one node": lambda: [ClientRequest(node=1, at_step=s) for s in (0, 2, 5, 9)],
+}
+
+
+def _tau_order_holds(replica) -> bool:
+    by_origin: dict[int, list[int]] = {}
+    for record in replica:
+        by_origin.setdefault(record.origin, []).append(record.tau)
+    return all(taus == list(range(len(taus))) for taus in by_origin.values())
+
+
+@pytest.mark.parametrize("seed", range(30))
+@pytest.mark.parametrize("scenario", ORDER_SCENARIOS)
+@pytest.mark.parametrize("mode", list(ReceiveMode))
+@pytest.mark.parametrize("topology", ORDER_TOPOLOGIES)
+def test_own_waves_terminate_in_the_order_of_tau(topology, mode, scenario, seed):
+    run = simulate(ORDER_TOPOLOGIES[topology](seed), ORDER_SCENARIOS[scenario](),
+                   mode=mode, seed=seed)  # checks 1-6, strict
+    assert run.scheduler.finished_reason == "idle"
+    assert _tau_order_holds(run.nodes[0].replica)
+    for node in run.nodes:
+        decided = [e.wave[0] for e in run.journal.events_of(node.name)
+                   if e.kind is EventKind.DO]
+        assert decided == list(range(len(decided)))
+        assert not node.deferred
+
+
+def test_terminations_are_deferred_in_some_runs():
+    deferred = 0
+    for seed in range(60):
+        run = simulate(acit_fig3(), simultaneous(0, 0, 0), seed=seed)
+        waits = [e for e in run.journal if "termination waits for" in e.description]
+        deferred += bool(waits)
+        for e in waits:
+            # the deferred DO is the next event after the SEND of the
+            # registration of the previous own wave
+            events = run.journal.events_of(e.process)
+            wave = e.wave
+            do = next(x for x in events if x.kind is EventKind.DO and x.wave == wave)
+            before = events[do.k - 1]
+            assert before.kind is EventKind.SEND and before.msg_kind is MsgKind.REGISTER
+            assert before.record.origin == int(e.process[1:])
+            assert before.record.tau == wave[0] - 1
+    assert deferred > 0
+
+
+def test_the_example_of_inverted_order_is_fixed():
+    # Before the rule: (16, 1, p0, d0), (19, 0, p0, d1).
+    run = simulate(acit_fig3(), simultaneous(0, 0), mode=ReceiveMode.CHANNEL_FIFO, seed=6)
+    assert [r.tau for r in run.nodes[0].replica] == [0, 1]
+
+
+class UnorderedDecideNode(LedgerNode):
+    """Breaks check 6: terminates its own waves as soon as their echo is done."""
+
+    def may_decide(self, tau: int) -> bool:
+        return True
+
+
+def test_check_6_catches_unordered_terminations():
+    violations = _violations(UnorderedDecideNode, acit_fig3(), simultaneous(0, 0), seed=6)
+    assert any(v.startswith("check 6") for v in violations)
+    caught = sum(
+        any(v.startswith("check 6") for v in _violations(
+            UnorderedDecideNode, random_connected(6, random.Random(seed)),
+            simultaneous(2, 2, 2), seed, mode=ReceiveMode.RANDOM))
+        for seed in range(40)
+    )
+    assert caught > 0

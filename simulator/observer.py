@@ -15,10 +15,14 @@ Checks (after every event):
    The causal past is tracked with vector clocks that only the observer
    computes from the journal; the nodes know nothing about them;
 4. of any two replicas the shorter one is a prefix of the longer one;
+6. records of the same initiator follow each other in the order of their
+   ``tau``: the order of the keys ``(t, id)`` agrees with the order of
+   ``tau`` (after every event that commits something);
 
 and at the end of the run:
 
-5. all replicas are equal, ordered by key and contain all requests.
+5. all replicas are equal, ordered by key and contain all requests;
+6. check 6 once more, on the final replica.
 """
 from __future__ import annotations
 
@@ -103,7 +107,7 @@ class RequestMetrics:
 
 
 class Observer:
-    """Runs checks 1–4 after each event, check 5 in :meth:`finish`.
+    """Runs checks 1–4 and 6 after each event, checks 5 and 6 in :meth:`finish`.
 
     With ``strict=True`` (default) a failed check raises
     :class:`CheckFailed` at once; otherwise it is appended to
@@ -193,8 +197,22 @@ class Observer:
                         f"check 4 ({where}): replicas of {actor.name} and "
                         f"{other.name} diverge"
                     )
+            # check 6: the records of one initiator are in the order of tau
+            self._check_tau_order(actor.replica, f"check 6 ({where}), {actor.name}")
 
         self._collect(event, scheduler)
+
+    def _check_tau_order(self, replica: list[Record], where: str) -> None:
+        last_tau: dict[int, int] = {}
+        for record in replica:
+            previous = last_tau.get(record.origin)
+            if previous is not None and not previous < record.tau:
+                self._fail(
+                    f"{where}: record {record} follows a record of the same "
+                    f"initiator with tau = {previous}"
+                )
+                return
+            last_tau[record.origin] = record.tau
 
     def _vector_clock(self, event: Event) -> dict[str, int]:
         """Vector clock of ``event``: for every process, how many of its
@@ -257,7 +275,7 @@ class Observer:
 
     # --- the end of the run --------------------------------------------
     def finish(self, scheduler: "Scheduler") -> None:
-        """Check 5 and the final metrics."""
+        """Checks 5 and 6 at the end of the run and the final metrics."""
         nodes = scheduler.nodes
         n_requests = len(scheduler.requests)
         reference = nodes[0].replica
@@ -277,6 +295,7 @@ class Observer:
                 f"check 5: the replica holds {len(reference)} records "
                 f"for {n_requests} requests"
             )
+        self._check_tau_order(reference, "check 6 (end of the run)")
         for m in self.metrics.values():
             last = m.all_committed_step
             if m.sent_step is not None and last is not None:

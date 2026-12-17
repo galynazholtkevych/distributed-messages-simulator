@@ -22,7 +22,14 @@ Steps of the local algorithm of node ``q``:
 5. the termination of the wave is a separate DO event of the initiator; the
    final mark ``t`` is the Lamport clock of that event. The next event (SEND)
    sends the registration ``(t, tau, q, d)`` to all neighbors; the record is
-   registered and step 7 is performed (as part of that SEND event);
+   registered and step 7 is performed (as part of that SEND event).
+   The terminations of the node's own waves happen in the order of ``tau``:
+   the DO of wave ``tau`` comes not earlier than the DO of wave ``tau - 1``.
+   If the echo of wave ``tau`` is complete while wave ``tau - 1`` has not
+   terminated yet, the termination is deferred (a deferred termination does
+   not make the node ready); right after the SEND of the registration of
+   wave ``tau - 1`` the next event of the node is the DO of wave ``tau``.
+   So the keys of the node's records grow with ``tau``;
 6. a registration message received for the first time: register the record,
    forward it with the next event to all neighbors except the sender
    (flooding), perform step 7; a repeated one — nothing (the RECEIVE event
@@ -60,6 +67,11 @@ class LedgerNode(Process):
     def __init__(self, pid: int, network: Network) -> None:
         super().__init__(pid, network)
         self.next_tau = 0
+        #: tau of the own wave whose termination comes next (step 5)
+        self.next_decide = 0
+        #: own waves (by tau) whose echo is complete but whose termination
+        #: waits for the termination of the previous own wave
+        self.deferred: set[int] = set()
         #: the replica: committed records in the order of commit
         self.replica: list[Record] = []
         #: registered but not yet committed records
@@ -120,8 +132,14 @@ class LedgerNode(Process):
         if state.received == len(self.neighbors):
             # ``finished`` is set when the queued action is performed
             if state.parent is None:
-                # step 5 follows: the initiator decides in a separate DO event
-                self.actions.append(Action(EventKind.DO, wave=wave))
+                # step 5 follows: the initiator decides in a separate DO event,
+                # but only after the termination of its previous wave
+                if self.may_decide(wave[0]):
+                    self.actions.append(Action(EventKind.DO, wave=wave))
+                else:
+                    self.deferred.add(wave[0])
+                    previous = wave_str((self.next_decide, self.pid))
+                    description += f" (termination waits for {previous})"
             else:
                 self.actions.append(Action(
                     EventKind.SEND, MsgKind.ECHO, (state.parent,), wave=wave,
@@ -129,6 +147,11 @@ class LedgerNode(Process):
         return description
 
     # --- step 5: termination of the own wave ---------------------------
+    def may_decide(self, tau: int) -> bool:
+        """Whether own wave ``tau`` may terminate now: all own waves with a
+        smaller ``tau`` have terminated."""
+        return tau == self.next_decide
+
     def final_mark(self) -> int:
         """The final mark t: the Lamport clock of the termination event."""
         return self.clock
@@ -136,6 +159,7 @@ class LedgerNode(Process):
     def on_do(self, action: Action) -> Outcome:
         wave = action.wave
         self.waves[wave].finished = True
+        self.next_decide = max(self.next_decide, wave[0] + 1)
         record = Record(self.final_mark(), wave[0], self.pid, self.wave_data[wave])
         action.record = record
         self.actions.append(Action(
@@ -160,6 +184,12 @@ class LedgerNode(Process):
                 self.registered.add(record.wave)
                 self.pending.add(record)
                 committed = self._commit()
+                if self.next_decide in self.deferred:
+                    # step 5: the deferred termination of the next own wave
+                    self.deferred.remove(self.next_decide)
+                    self.actions.append(Action(
+                        EventKind.DO, wave=(self.next_decide, self.pid),
+                    ))
             else:
                 description = f"{self.name} forwards the registration {record} to {to}"
         return Outcome(description, committed)

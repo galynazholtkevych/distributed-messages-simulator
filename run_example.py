@@ -3,6 +3,7 @@
 Topology of fig. 3 of the ACIT-2025 paper: p0–p1, p0–p2, p0–p3, p1–p3, p2–p3.
 Mode CHANNEL_FIFO, fixed seeds.
 
+- Scenario 0: one request to p0.
 - Scenario 1: a request to p0; after p0 has committed the record — a request
   to p3 (as in table I of the paper).
 - Scenario 2: two simultaneous requests — to p0 and to p2.
@@ -17,9 +18,9 @@ the seed (an echo wave sends one message along each edge in each direction,
 the flooding of a registration sends 2|E| - (n - 1) messages), so the seed is
 chosen for what the run shows:
 
-- scenario 1 — every node commits a record in the very event in which it
-  registers it (a clean run, as in table I), and the records are committed in
-  all nodes as early as possible;
+- scenarios 0 and 1 — every node commits a record in the very event in which
+  it registers it (a clean run, as in table I), and the records are committed
+  in all nodes as early as possible;
 - scenario 2 — some node registers a record but has to wait before
   committing it (step 7 at work), the two final marks are equal so that the
   order is decided by the identifier, and the records are committed in all
@@ -90,7 +91,20 @@ class Scenario:
     score: Callable[[Run], tuple | None]
 
 
+def clean_and_fast(run: Run) -> tuple | None:
+    """The criterion of scenarios 0 and 1: no node waits before committing;
+    then the fewer steps to commit everywhere, the better."""
+    return (commit_steps(run),) if delayed_commits(run) == 0 else None
+
+
 SCENARIOS = [
+    Scenario(
+        name="scenario0",
+        title="Сценарій 0: один запит до p0",
+        requests=lambda: [ClientRequest(node=0, at_step=0)],
+        seed=8,
+        score=clean_and_fast,
+    ),
     Scenario(
         name="scenario1",
         title="Сценарій 1: запит до p0; після фіксації в p0 — запит до p3",
@@ -99,7 +113,7 @@ SCENARIOS = [
             ClientRequest(node=3, at_step=None, after=after_commit_by(0)),
         ],
         seed=113,
-        score=lambda run: (commit_steps(run),) if delayed_commits(run) == 0 else None,
+        score=clean_and_fast,
     ),
     Scenario(
         name="scenario2",
@@ -144,7 +158,7 @@ def report(scenario: Scenario, run: Run) -> str:
         f"Граф рис. 3 (ACIT-2025), режим {MODE.name}, seed = {scenario.seed}. "
         f"Подій: {len(run.journal)} (з них клієнтських — "
         f"{sum(e.is_client for e in run.journal)}). "
-        f"Перевірки 1–5 пройдено.\n\n"
+        f"Перевірки 1–6 пройдено.\n\n"
         f"{event_table_markdown(run)}\n"
         f"Репліка кожного вузла наприкінці: {replica}.\n\n"
         f"### Метрики\n\n{metrics_markdown(run)}\n"
