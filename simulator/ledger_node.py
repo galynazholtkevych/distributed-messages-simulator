@@ -10,8 +10,8 @@ Steps of the local algorithm of node ``q``:
 
 1. wait for the next event;
 2. dispatch: a client request — step 3; a wave message (WAVE or ECHO) —
-   step 4; the initiator got replies from all neighbors in its wave —
-   step 5; a registration message — step 6;
+   step 4; the initiator got a message of its wave (WAVE or ECHO) from
+   every neighbor — step 5; a registration message — step 6;
 3. start an echo wave with the marker ``(tau, q, d)``: the next event is one
    SEND of WAVE to all neighbors; add the wave to the waves it took part in;
 4. echo wave (separately for every wave; Tel, 2000, algorithm 6.5): the
@@ -71,8 +71,8 @@ class LedgerNode(Process):
         #: data of every wave the node took part in (from the marker)
         self.wave_data: dict[WaveId, str] = {}
         #: waves whose registration the node has already received or sent;
-        #: equivalently, records whose registration it has already relayed
-        #: (an empty relay for a node without other neighbors included)
+        #: a received one is added in the RECEIVE event itself, before it is
+        #: forwarded (the forward, if any, is the node's next event)
         self.registered: set[WaveId] = set()
 
     # --- step 2: dispatch of a received message ------------------------
