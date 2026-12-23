@@ -58,6 +58,21 @@ class Message:
     request: Optional[int] = None
 
 
+@dataclass
+class LostMessage:
+    """A message lost because its addressee was stopped.
+
+    ``step`` is the scheduler step at which it was lost: the step of the
+    sending event, or, for a message that lay in the mailbox when the node
+    stopped, the step before which the node stopped; ``at_stop`` tells the
+    two cases apart.
+    """
+
+    step: int
+    message: Message
+    at_stop: bool
+
+
 class FaultModel:
     """Interface for network faults (message loss and delay).
 
@@ -119,6 +134,12 @@ class Network:
         self.faults = faults if faults is not None else FaultModel()
         self._neighbors = {p: sorted(ns) for p, ns in sorted(topology.items())}
         self._mailbox: dict[int, list[Message]] = {p: [] for p in self._neighbors}
+        #: stopped nodes: a message to one of them is lost (crash model)
+        self.down: set[int] = set()
+        #: messages lost because their addressee was stopped
+        self.lost: list[LostMessage] = []
+        #: the current scheduler step (set by the scheduler before each step)
+        self.now = 0
 
     # --- structure ------------------------------------------------------
     def pids(self) -> list[int]:
@@ -135,11 +156,26 @@ class Network:
         """Puts ``message`` at the tail of the addressee's mailbox."""
         if message.src is not None and message.receiver not in self._neighbors[message.src]:
             raise ValueError(f"{message.sender} is not a neighbor of p{message.receiver}")
+        if message.receiver in self.down:
+            self.lost.append(LostMessage(self.now, message, at_stop=False))
+            return
         if self.faults.is_lost(message):
             return
         if self.faults.delay(message):
             raise NotImplementedError("message delays are the next stage")
         self._mailbox[message.receiver].append(message)
+
+    def stop(self, pid: int, step: int) -> None:
+        """Node ``pid`` stops: the unread messages of its mailbox are lost,
+        and so is every message sent to it until :meth:`restart`."""
+        self.down.add(pid)
+        for message in self._mailbox[pid]:
+            self.lost.append(LostMessage(step, message, at_stop=True))
+        self._mailbox[pid] = []
+
+    def restart(self, pid: int) -> None:
+        """Node ``pid`` works again: messages reach its mailbox again."""
+        self.down.discard(pid)
 
     def has_messages(self, pid: int) -> bool:
         return bool(self._mailbox[pid])
@@ -165,4 +201,5 @@ class Network:
         return mailbox.pop(index)
 
 
-__all__ = ["FaultModel", "Message", "Network", "ReceiveMode", "validate_topology"]
+__all__ = ["FaultModel", "LostMessage", "Message", "Network", "ReceiveMode",
+           "validate_topology"]

@@ -46,6 +46,13 @@ Quantities (numbers as in the task of the experiments, chapter 3):
 
 Additionally: the nodes that at the end of the run took part in a wave whose
 registration they have not got (they cannot commit, step 7).
+
+For runs with a stopped node (simulator/faults.py) also: the registered but
+uncommitted records at the end of the run (the largest number in a node
+after the last event), and the requests grouped by the moment the client
+sent them — before the stop, while the node was stopped, after its restart
+(:func:`request_phases`). A request the client sent but no node received
+was lost (its addressee was stopped); no wave started for it.
 """
 from __future__ import annotations
 
@@ -62,6 +69,7 @@ class RequestMeasure:
     """Quantities 1, 2 and 8 of one client request."""
 
     request: int                       # index of the client request
+    sent_step: Optional[int] = None    # the client's SEND
     initiator: Optional[int] = None    # node that received it
     wave: Optional[WaveId] = None
     record: Optional[Record] = None    # None — the wave did not terminate
@@ -73,6 +81,11 @@ class RequestMeasure:
     #: the number of those records; None — no final mark
     position_at_t: Optional[int] = None
     records_at_t: Optional[int] = None
+
+    @property
+    def lost(self) -> bool:
+        """The client sent the request, but no node received it."""
+        return self.sent_step is not None and self.received_step is None
 
     @property
     def steps_to_wave_end(self) -> Optional[int]:
@@ -108,6 +121,20 @@ class RunMeasure:
     participated: dict[int, set[WaveId]]
     registered: dict[int, set[WaveId]]
     max_pending_by_node: dict[int, int]
+    #: registered but uncommitted records of every node after the last event
+    pending_at_end_by_node: dict[int, int]
+
+    @property
+    def pending_at_end(self) -> int:
+        """The largest number of registered but uncommitted records in a
+        node at the end of the run."""
+        return max(self.pending_at_end_by_node.values(), default=0)
+
+    def requests_not_committed_everywhere(self) -> int:
+        """Received requests whose record is not committed in every replica."""
+        return sum(1 for q in self.requests
+                   if q.received_step is not None
+                   and q.steps_to_commit_all(self.n_nodes) is None)
 
     @property
     def unfinished_share(self) -> float:
@@ -183,7 +210,7 @@ def measure(journal: Sequence[Event], n_nodes: int) -> RunMeasure:
 
     for event in journal:
         if event.is_client:
-            requests.setdefault(event.request, RequestMeasure(event.request))
+            requests.setdefault(event.request, RequestMeasure(event.request)).sent_step = event.step
             continue
         p = _pid(event)
         if event.kind is EventKind.RECEIVE and event.msg_kind is MsgKind.REQUEST:
@@ -239,10 +266,46 @@ def measure(journal: Sequence[Event], n_nodes: int) -> RunMeasure:
         participated=participated,
         registered=registered,
         max_pending_by_node=max_pending_by_node,
+        pending_at_end_by_node={p: len(pending[p]) for p in range(n_nodes)},
     )
+
+
+PHASES = ("before", "during", "after")
+
+
+def phase(step: int, stop_step: Optional[int], restart_step: Optional[int]) -> str:
+    """When a step lies relative to a stop: "before" it, "during" it (the
+    node was stopped) or "after" the restart. ``stop_step`` and
+    ``restart_step`` are the steps before which the node stopped and
+    restarted; no stop — "before"."""
+    if stop_step is None or step < stop_step:
+        return "before"
+    if restart_step is None or step < restart_step:
+        return "during"
+    return "after"
+
+
+def request_phases(m: RunMeasure, stop_step: Optional[int],
+                   restart_step: Optional[int]) -> dict[str, dict[str, int]]:
+    """Requests by the moment the client sent them: for every phase, how
+    many were sent, lost, received by a node, how many of their waves
+    terminated and how many records were committed in every replica."""
+    result = {p: {"sent": 0, "lost": 0, "received": 0, "terminated": 0,
+                  "committed_everywhere": 0} for p in PHASES}
+    for q in m.requests:
+        if q.sent_step is None:
+            continue
+        row = result[phase(q.sent_step, stop_step, restart_step)]
+        row["sent"] += 1
+        row["lost"] += q.lost
+        row["received"] += q.received_step is not None
+        row["terminated"] += q.decide_step is not None
+        row["committed_everywhere"] += q.steps_to_commit_all(m.n_nodes) is not None
+    return result
 
 
 __all__ = [
     "RequestMeasure", "RunMeasure", "divergent_positions", "key_gap", "key_gaps",
-    "max_divergent_positions", "max_missing_records", "measure", "positions_at_t",
+    "max_divergent_positions", "max_missing_records", "measure", "phase",
+    "positions_at_t", "request_phases", "PHASES",
 ]
