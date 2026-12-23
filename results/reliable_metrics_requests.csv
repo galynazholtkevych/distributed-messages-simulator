@@ -1,0 +1,1651 @@
+series,graph_seed,nodes,mode,requests_set,seed,request,initiator,tau,key_t,key_id,steps_to_wave_end,steps_to_commit_all,position_at_t,records_at_t
+fig3,,4,CHANNEL_FIFO,one,0,0,p0,0,13,p0,18,25,1,1
+fig3,,4,CHANNEL_FIFO,one,1,0,p0,0,11,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,2,0,p0,0,11,p0,18,24,1,1
+fig3,,4,CHANNEL_FIFO,one,3,0,p0,0,12,p0,18,24,1,1
+fig3,,4,CHANNEL_FIFO,one,4,0,p0,0,10,p0,18,24,1,1
+fig3,,4,CHANNEL_FIFO,one,5,0,p0,0,10,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,6,0,p0,0,13,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,7,0,p0,0,10,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,8,0,p0,0,10,p0,18,22,1,1
+fig3,,4,CHANNEL_FIFO,one,9,0,p0,0,11,p0,18,24,1,1
+fig3,,4,CHANNEL_FIFO,one,10,0,p0,0,10,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,11,0,p0,0,10,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,12,0,p0,0,16,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,13,0,p0,0,10,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,14,0,p0,0,12,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,15,0,p0,0,10,p0,18,26,1,1
+fig3,,4,CHANNEL_FIFO,one,16,0,p0,0,13,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,17,0,p0,0,11,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,18,0,p0,0,10,p0,18,22,1,1
+fig3,,4,CHANNEL_FIFO,one,19,0,p0,0,13,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,20,0,p0,0,10,p0,18,22,1,1
+fig3,,4,CHANNEL_FIFO,one,21,0,p0,0,10,p0,18,25,1,1
+fig3,,4,CHANNEL_FIFO,one,22,0,p0,0,11,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,23,0,p0,0,10,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,one,24,0,p0,0,10,p0,18,24,1,1
+fig3,,4,CHANNEL_FIFO,two at once,0,0,p0,0,19,p0,31,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,0,1,p1,0,24,p1,47,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,1,0,p0,0,17,p0,34,55,1,1
+fig3,,4,CHANNEL_FIFO,two at once,1,1,p1,0,18,p1,36,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,2,0,p0,0,15,p0,42,49,1,2
+fig3,,4,CHANNEL_FIFO,two at once,2,1,p1,0,15,p1,30,44,2,2
+fig3,,4,CHANNEL_FIFO,two at once,3,0,p0,0,13,p0,36,49,1,1
+fig3,,4,CHANNEL_FIFO,two at once,3,1,p1,0,16,p1,38,48,1,1
+fig3,,4,CHANNEL_FIFO,two at once,4,0,p0,0,15,p0,36,51,1,2
+fig3,,4,CHANNEL_FIFO,two at once,4,1,p1,0,15,p1,33,47,2,2
+fig3,,4,CHANNEL_FIFO,two at once,5,0,p0,0,13,p0,28,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,5,1,p1,0,22,p1,47,55,1,1
+fig3,,4,CHANNEL_FIFO,two at once,6,0,p0,0,13,p0,38,50,1,1
+fig3,,4,CHANNEL_FIFO,two at once,6,1,p1,0,14,p1,34,49,1,1
+fig3,,4,CHANNEL_FIFO,two at once,7,0,p0,0,15,p0,40,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,7,1,p1,0,13,p1,34,55,1,1
+fig3,,4,CHANNEL_FIFO,two at once,8,0,p0,0,14,p0,27,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,8,1,p1,0,25,p1,47,52,1,1
+fig3,,4,CHANNEL_FIFO,two at once,9,0,p0,0,20,p0,41,52,1,1
+fig3,,4,CHANNEL_FIFO,two at once,9,1,p1,0,15,p1,33,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,10,0,p0,0,15,p0,34,52,1,1
+fig3,,4,CHANNEL_FIFO,two at once,10,1,p1,0,20,p1,44,51,1,1
+fig3,,4,CHANNEL_FIFO,two at once,11,0,p0,0,18,p0,33,48,1,2
+fig3,,4,CHANNEL_FIFO,two at once,11,1,p1,0,18,p1,44,50,2,2
+fig3,,4,CHANNEL_FIFO,two at once,12,0,p0,0,22,p0,32,45,1,1
+fig3,,4,CHANNEL_FIFO,two at once,12,1,p1,0,21,p1,34,52,1,1
+fig3,,4,CHANNEL_FIFO,two at once,13,0,p0,0,15,p0,34,49,1,2
+fig3,,4,CHANNEL_FIFO,two at once,13,1,p1,0,15,p1,40,50,2,2
+fig3,,4,CHANNEL_FIFO,two at once,14,0,p0,0,13,p0,33,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,14,1,p1,0,21,p1,47,52,1,1
+fig3,,4,CHANNEL_FIFO,two at once,15,0,p0,0,16,p0,33,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,15,1,p1,0,21,p1,45,51,1,1
+fig3,,4,CHANNEL_FIFO,two at once,16,0,p0,0,25,p0,41,48,1,1
+fig3,,4,CHANNEL_FIFO,two at once,16,1,p1,0,17,p1,31,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,17,0,p0,0,15,p0,34,48,1,2
+fig3,,4,CHANNEL_FIFO,two at once,17,1,p1,0,15,p1,36,52,2,2
+fig3,,4,CHANNEL_FIFO,two at once,18,0,p0,0,20,p0,46,55,1,1
+fig3,,4,CHANNEL_FIFO,two at once,18,1,p1,0,15,p1,33,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,19,0,p0,0,17,p0,28,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,19,1,p1,0,27,p1,37,44,1,1
+fig3,,4,CHANNEL_FIFO,two at once,20,0,p0,0,15,p0,27,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,20,1,p1,0,26,p1,42,47,1,1
+fig3,,4,CHANNEL_FIFO,two at once,21,0,p0,0,15,p0,41,49,1,2
+fig3,,4,CHANNEL_FIFO,two at once,21,1,p1,0,15,p1,34,48,2,2
+fig3,,4,CHANNEL_FIFO,two at once,22,0,p0,0,12,p0,33,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,22,1,p1,0,19,p1,44,50,1,1
+fig3,,4,CHANNEL_FIFO,two at once,23,0,p0,0,16,p0,36,53,1,1
+fig3,,4,CHANNEL_FIFO,two at once,23,1,p1,0,15,p1,36,54,1,1
+fig3,,4,CHANNEL_FIFO,two at once,24,0,p0,0,13,p0,33,51,1,1
+fig3,,4,CHANNEL_FIFO,two at once,24,1,p1,0,14,p1,42,52,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",0,0,p0,0,33,p0,75,91,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",0,1,p1,0,22,p1,60,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",0,2,p1,1,34,p1,96,109,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",0,3,p3,0,23,p3,65,106,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",1,0,p0,0,13,p0,29,116,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",1,1,p1,0,21,p1,42,101,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",1,2,p1,1,31,p1,56,95,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",1,3,p1,2,40,p1,82,92,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",2,0,p0,0,20,p0,58,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",2,1,p1,0,26,p1,65,111,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",2,2,p1,1,28,p1,65,109,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",2,3,p0,1,38,p0,55,64,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",3,0,p0,0,20,p0,56,115,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",3,1,p1,1,32,p1,74,101,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",3,2,p1,2,39,p1,77,90,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",3,3,p1,0,29,p1,78,114,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",4,0,p0,0,34,p0,78,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",4,1,p1,0,23,p1,63,115,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",4,2,p1,1,41,p1,91,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",4,3,p1,2,43,p1,84,104,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",5,0,p0,0,25,p0,72,107,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",5,1,p1,0,17,p1,52,109,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",5,2,p1,1,27,p1,75,102,1,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",5,3,p2,0,27,p2,79,112,2,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",6,0,p0,0,20,p0,59,111,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",6,1,p1,1,35,p1,71,79,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",6,2,p1,0,15,p1,43,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",6,3,p0,1,30,p0,80,99,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",7,0,p0,0,16,p0,53,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",7,1,p1,1,30,p1,77,100,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",7,2,p1,0,27,p1,76,106,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",7,3,p2,0,25,p2,88,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",8,0,p0,0,18,p0,47,115,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",8,1,p1,1,35,p1,87,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",8,2,p1,0,28,p1,74,116,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",8,3,p1,2,45,p1,72,80,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",9,0,p0,0,21,p0,56,106,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",9,1,p1,0,23,p1,69,107,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",9,2,p1,1,29,p1,80,98,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",9,3,p3,0,28,p3,89,108,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",10,0,p0,0,25,p0,81,108,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",10,1,p1,1,28,p1,78,106,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",10,2,p1,0,19,p1,55,109,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",10,3,p0,1,34,p0,70,75,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",11,0,p0,0,21,p0,64,109,1,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",11,1,p1,0,21,p1,69,110,2,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",11,2,p1,1,31,p1,81,97,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",11,3,p3,0,23,p3,68,111,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",12,0,p0,0,38,p0,96,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",12,1,p1,1,35,p1,68,96,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",12,2,p1,0,22,p1,55,114,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",12,3,p3,0,30,p3,51,90,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",13,0,p0,0,25,p0,64,111,1,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",13,1,p1,0,25,p1,66,114,2,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",13,2,p1,1,39,p1,64,70,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",13,3,p2,0,17,p2,54,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",14,0,p0,1,31,p0,72,98,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",14,1,p1,1,38,p1,79,89,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",14,2,p1,0,24,p1,63,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",14,3,p0,0,19,p0,45,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",15,0,p0,0,19,p0,57,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",15,1,p1,0,14,p1,41,111,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",15,2,p1,2,33,p1,86,99,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",15,3,p1,1,24,p1,74,103,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",16,0,p0,0,36,p0,66,79,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",16,1,p1,1,28,p1,67,109,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",16,2,p1,0,13,p1,29,116,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",16,3,p2,0,31,p2,63,95,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",17,0,p0,0,35,p0,82,110,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",17,1,p1,1,27,p1,73,104,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",17,2,p1,0,22,p1,56,114,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",17,3,p3,0,30,p3,69,106,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",18,0,p0,0,32,p0,102,108,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",18,1,p1,0,23,p1,61,107,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",18,2,p1,2,30,p1,72,97,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",18,3,p1,1,26,p1,66,100,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",19,0,p0,0,20,p0,68,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",19,1,p1,1,28,p1,100,108,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",19,2,p1,0,21,p1,72,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",19,3,p0,1,23,p0,64,98,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",20,0,p0,0,16,p0,56,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",20,1,p1,2,35,p1,89,95,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",20,2,p1,1,23,p1,65,108,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",20,3,p1,0,18,p1,58,114,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",21,0,p0,0,27,p0,69,109,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",21,1,p1,1,26,p1,81,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",21,2,p1,2,32,p1,92,110,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",21,3,p1,0,22,p1,61,116,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",22,0,p0,0,32,p0,88,112,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",22,1,p1,0,19,p1,52,111,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",22,2,p1,2,31,p1,77,100,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",22,3,p1,1,27,p1,70,107,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",23,0,p0,0,24,p0,72,104,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",23,1,p1,1,25,p1,76,89,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",23,2,p1,0,21,p1,64,102,1,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",23,3,p2,0,21,p2,75,103,2,2
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",24,0,p0,0,18,p0,53,113,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",24,1,p1,1,37,p1,83,89,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",24,2,p1,0,29,p1,61,93,1,1
+fig3,,4,CHANNEL_FIFO,"four at once, one node twice",24,3,p3,0,24,p3,70,114,1,1
+fig3,,4,CHANNEL_FIFO,staggered,0,0,p1,0,51,p1,46,59,1,1
+fig3,,4,CHANNEL_FIFO,staggered,0,1,p3,0,13,p3,18,24,1,1
+fig3,,4,CHANNEL_FIFO,staggered,0,2,p0,0,30,p0,18,73,1,1
+fig3,,4,CHANNEL_FIFO,staggered,0,3,p3,1,50,p3,43,57,1,1
+fig3,,4,CHANNEL_FIFO,staggered,1,0,p1,0,13,p1,18,24,1,1
+fig3,,4,CHANNEL_FIFO,staggered,1,1,p3,0,27,p3,18,81,1,1
+fig3,,4,CHANNEL_FIFO,staggered,1,2,p0,0,49,p0,37,45,1,1
+fig3,,4,CHANNEL_FIFO,staggered,1,3,p2,0,44,p2,36,59,1,1
+fig3,,4,CHANNEL_FIFO,staggered,2,0,p2,0,46,p2,47,58,1,1
+fig3,,4,CHANNEL_FIFO,staggered,2,1,p1,0,44,p1,37,54,1,1
+fig3,,4,CHANNEL_FIFO,staggered,2,2,p0,0,19,p0,36,109,1,1
+fig3,,4,CHANNEL_FIFO,staggered,2,3,p0,1,22,p0,33,98,1,1
+fig3,,4,CHANNEL_FIFO,staggered,3,0,p0,0,21,p0,29,96,1,1
+fig3,,4,CHANNEL_FIFO,staggered,3,1,p0,1,36,p0,60,73,1,1
+fig3,,4,CHANNEL_FIFO,staggered,3,2,p1,1,31,p1,61,77,1,1
+fig3,,4,CHANNEL_FIFO,staggered,3,3,p1,0,18,p1,64,112,1,1
+fig3,,4,CHANNEL_FIFO,staggered,4,0,p1,1,27,p1,45,98,1,1
+fig3,,4,CHANNEL_FIFO,staggered,4,1,p3,0,41,p3,58,73,1,1
+fig3,,4,CHANNEL_FIFO,staggered,4,2,p1,0,13,p1,27,115,1,1
+fig3,,4,CHANNEL_FIFO,staggered,4,3,p1,2,40,p1,43,60,1,1
+fig3,,4,CHANNEL_FIFO,staggered,5,0,p3,0,36,p3,38,71,1,1
+fig3,,4,CHANNEL_FIFO,staggered,5,1,p2,0,12,p2,18,24,1,1
+fig3,,4,CHANNEL_FIFO,staggered,5,2,p3,1,43,p3,40,61,1,1
+fig3,,4,CHANNEL_FIFO,staggered,5,3,p2,1,37,p2,69,91,1,1
+fig3,,4,CHANNEL_FIFO,staggered,6,0,p3,1,50,p3,35,46,1,1
+fig3,,4,CHANNEL_FIFO,staggered,6,1,p0,1,26,p0,19,25,1,1
+fig3,,4,CHANNEL_FIFO,staggered,6,2,p3,0,47,p3,39,58,1,1
+fig3,,4,CHANNEL_FIFO,staggered,6,3,p0,0,13,p0,18,25,1,1
+fig3,,4,CHANNEL_FIFO,staggered,7,0,p1,0,38,p1,64,99,1,1
+fig3,,4,CHANNEL_FIFO,staggered,7,1,p2,0,13,p2,18,112,1,1
+fig3,,4,CHANNEL_FIFO,staggered,7,2,p1,1,49,p1,80,88,1,1
+fig3,,4,CHANNEL_FIFO,staggered,7,3,p0,0,39,p0,40,78,1,1
+fig3,,4,CHANNEL_FIFO,staggered,8,0,p1,1,34,p1,60,104,1,1
+fig3,,4,CHANNEL_FIFO,staggered,8,1,p2,0,41,p2,69,93,1,1
+fig3,,4,CHANNEL_FIFO,staggered,8,2,p1,2,43,p1,67,82,1,1
+fig3,,4,CHANNEL_FIFO,staggered,8,3,p1,0,17,p1,30,118,1,1
+fig3,,4,CHANNEL_FIFO,staggered,9,0,p3,1,34,p3,50,87,1,1
+fig3,,4,CHANNEL_FIFO,staggered,9,1,p0,0,44,p0,55,63,1,1
+fig3,,4,CHANNEL_FIFO,staggered,9,2,p1,0,27,p1,48,96,1,1
+fig3,,4,CHANNEL_FIFO,staggered,9,3,p3,0,11,p3,18,113,1,1
+fig3,,4,CHANNEL_FIFO,staggered,10,0,p0,1,38,p0,60,75,1,2
+fig3,,4,CHANNEL_FIFO,staggered,10,1,p0,0,11,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,10,2,p2,0,33,p2,54,80,1,1
+fig3,,4,CHANNEL_FIFO,staggered,10,3,p3,0,38,p3,62,81,2,2
+fig3,,4,CHANNEL_FIFO,staggered,11,0,p3,0,11,p3,18,24,1,1
+fig3,,4,CHANNEL_FIFO,staggered,11,1,p3,2,49,p3,37,61,1,1
+fig3,,4,CHANNEL_FIFO,staggered,11,2,p3,1,31,p3,18,26,1,1
+fig3,,4,CHANNEL_FIFO,staggered,11,3,p1,0,57,p1,48,54,1,1
+fig3,,4,CHANNEL_FIFO,staggered,12,0,p1,0,34,p1,45,83,1,1
+fig3,,4,CHANNEL_FIFO,staggered,12,1,p3,0,13,p3,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,12,2,p0,0,42,p0,54,71,1,1
+fig3,,4,CHANNEL_FIFO,staggered,12,3,p3,1,41,p3,63,76,1,1
+fig3,,4,CHANNEL_FIFO,staggered,13,0,p2,0,14,p2,25,117,1,1
+fig3,,4,CHANNEL_FIFO,staggered,13,1,p3,0,33,p3,59,99,1,1
+fig3,,4,CHANNEL_FIFO,staggered,13,2,p0,0,32,p0,25,71,1,1
+fig3,,4,CHANNEL_FIFO,staggered,13,3,p2,1,47,p2,47,53,1,1
+fig3,,4,CHANNEL_FIFO,staggered,14,0,p0,0,12,p0,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,14,1,p2,0,32,p2,28,87,1,1
+fig3,,4,CHANNEL_FIFO,staggered,14,2,p3,0,50,p3,52,62,1,1
+fig3,,4,CHANNEL_FIFO,staggered,14,3,p1,0,45,p1,50,70,1,1
+fig3,,4,CHANNEL_FIFO,staggered,15,0,p1,1,20,p1,32,101,1,1
+fig3,,4,CHANNEL_FIFO,staggered,15,1,p1,0,15,p1,33,114,1,1
+fig3,,4,CHANNEL_FIFO,staggered,15,2,p0,0,38,p0,58,76,1,1
+fig3,,4,CHANNEL_FIFO,staggered,15,3,p3,0,44,p3,41,46,1,1
+fig3,,4,CHANNEL_FIFO,staggered,16,0,p1,0,28,p1,36,86,1,1
+fig3,,4,CHANNEL_FIFO,staggered,16,1,p3,0,41,p3,57,62,1,1
+fig3,,4,CHANNEL_FIFO,staggered,16,2,p1,1,39,p1,52,66,1,1
+fig3,,4,CHANNEL_FIFO,staggered,16,3,p2,0,13,p2,18,109,1,1
+fig3,,4,CHANNEL_FIFO,staggered,17,0,p1,0,41,p1,57,75,2,2
+fig3,,4,CHANNEL_FIFO,staggered,17,1,p2,0,35,p2,50,77,1,1
+fig3,,4,CHANNEL_FIFO,staggered,17,2,p0,0,41,p0,32,51,1,2
+fig3,,4,CHANNEL_FIFO,staggered,17,3,p3,0,12,p3,18,24,1,1
+fig3,,4,CHANNEL_FIFO,staggered,18,0,p2,0,32,p2,69,100,1,1
+fig3,,4,CHANNEL_FIFO,staggered,18,1,p1,0,12,p1,24,116,1,1
+fig3,,4,CHANNEL_FIFO,staggered,18,2,p1,1,41,p1,59,66,1,1
+fig3,,4,CHANNEL_FIFO,staggered,18,3,p3,0,31,p3,50,88,1,1
+fig3,,4,CHANNEL_FIFO,staggered,19,0,p3,0,27,p3,21,83,1,1
+fig3,,4,CHANNEL_FIFO,staggered,19,1,p0,0,12,p0,18,24,1,1
+fig3,,4,CHANNEL_FIFO,staggered,19,2,p2,0,44,p2,45,66,1,1
+fig3,,4,CHANNEL_FIFO,staggered,19,3,p3,1,52,p3,47,52,1,1
+fig3,,4,CHANNEL_FIFO,staggered,20,0,p2,0,54,p2,49,55,1,1
+fig3,,4,CHANNEL_FIFO,staggered,20,1,p1,1,28,p1,19,85,1,1
+fig3,,4,CHANNEL_FIFO,staggered,20,2,p1,0,12,p1,18,26,1,1
+fig3,,4,CHANNEL_FIFO,staggered,20,3,p0,0,41,p0,38,64,1,1
+fig3,,4,CHANNEL_FIFO,staggered,21,0,p1,0,12,p1,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,21,1,p1,1,32,p1,53,92,1,1
+fig3,,4,CHANNEL_FIFO,staggered,21,2,p1,2,47,p1,63,72,1,1
+fig3,,4,CHANNEL_FIFO,staggered,21,3,p0,0,37,p0,57,89,1,1
+fig3,,4,CHANNEL_FIFO,staggered,22,0,p0,1,43,p0,37,44,1,1
+fig3,,4,CHANNEL_FIFO,staggered,22,1,p1,1,23,p1,46,109,1,1
+fig3,,4,CHANNEL_FIFO,staggered,22,2,p0,0,32,p0,46,81,1,1
+fig3,,4,CHANNEL_FIFO,staggered,22,3,p1,0,12,p1,31,118,1,1
+fig3,,4,CHANNEL_FIFO,staggered,23,0,p3,0,49,p3,32,55,1,1
+fig3,,4,CHANNEL_FIFO,staggered,23,1,p2,1,30,p2,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,23,2,p2,0,12,p2,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,23,3,p0,0,54,p0,48,56,1,1
+fig3,,4,CHANNEL_FIFO,staggered,24,0,p2,1,42,p2,46,67,1,1
+fig3,,4,CHANNEL_FIFO,staggered,24,1,p3,0,10,p3,18,23,1,1
+fig3,,4,CHANNEL_FIFO,staggered,24,2,p0,0,44,p0,37,51,1,1
+fig3,,4,CHANNEL_FIFO,staggered,24,3,p2,0,39,p2,52,82,1,1
+fig3,,4,RANDOM,one,0,0,p0,0,13,p0,18,25,1,1
+fig3,,4,RANDOM,one,1,0,p0,0,11,p0,18,23,1,1
+fig3,,4,RANDOM,one,2,0,p0,0,11,p0,18,24,1,1
+fig3,,4,RANDOM,one,3,0,p0,0,12,p0,18,24,1,1
+fig3,,4,RANDOM,one,4,0,p0,0,10,p0,18,24,1,1
+fig3,,4,RANDOM,one,5,0,p0,0,10,p0,18,23,1,1
+fig3,,4,RANDOM,one,6,0,p0,0,13,p0,18,23,1,1
+fig3,,4,RANDOM,one,7,0,p0,0,10,p0,18,23,1,1
+fig3,,4,RANDOM,one,8,0,p0,0,10,p0,18,22,1,1
+fig3,,4,RANDOM,one,9,0,p0,0,11,p0,18,24,1,1
+fig3,,4,RANDOM,one,10,0,p0,0,10,p0,18,23,1,1
+fig3,,4,RANDOM,one,11,0,p0,0,10,p0,18,23,1,1
+fig3,,4,RANDOM,one,12,0,p0,0,16,p0,18,23,1,1
+fig3,,4,RANDOM,one,13,0,p0,0,10,p0,18,23,1,1
+fig3,,4,RANDOM,one,14,0,p0,0,12,p0,18,23,1,1
+fig3,,4,RANDOM,one,15,0,p0,0,10,p0,18,26,1,1
+fig3,,4,RANDOM,one,16,0,p0,0,13,p0,18,23,1,1
+fig3,,4,RANDOM,one,17,0,p0,0,11,p0,18,23,1,1
+fig3,,4,RANDOM,one,18,0,p0,0,10,p0,18,22,1,1
+fig3,,4,RANDOM,one,19,0,p0,0,13,p0,18,23,1,1
+fig3,,4,RANDOM,one,20,0,p0,0,10,p0,18,22,1,1
+fig3,,4,RANDOM,one,21,0,p0,0,10,p0,18,25,1,1
+fig3,,4,RANDOM,one,22,0,p0,0,11,p0,18,23,1,1
+fig3,,4,RANDOM,one,23,0,p0,0,10,p0,18,23,1,1
+fig3,,4,RANDOM,one,24,0,p0,0,10,p0,18,24,1,1
+fig3,,4,RANDOM,two at once,0,0,p0,0,19,p0,36,50,1,2
+fig3,,4,RANDOM,two at once,0,1,p1,0,19,p1,36,51,2,2
+fig3,,4,RANDOM,two at once,1,0,p0,0,16,p0,31,53,1,1
+fig3,,4,RANDOM,two at once,1,1,p1,0,24,p1,47,52,1,1
+fig3,,4,RANDOM,two at once,2,0,p0,0,10,p0,32,53,1,1
+fig3,,4,RANDOM,two at once,2,1,p1,0,20,p1,43,48,1,1
+fig3,,4,RANDOM,two at once,3,0,p0,0,18,p0,33,52,1,1
+fig3,,4,RANDOM,two at once,3,1,p1,0,20,p1,43,51,1,1
+fig3,,4,RANDOM,two at once,4,0,p0,0,11,p0,32,54,1,1
+fig3,,4,RANDOM,two at once,4,1,p1,0,18,p1,42,50,1,1
+fig3,,4,RANDOM,two at once,5,0,p0,0,13,p0,28,52,1,1
+fig3,,4,RANDOM,two at once,5,1,p1,0,23,p1,48,53,1,1
+fig3,,4,RANDOM,two at once,6,0,p0,0,13,p0,38,53,1,1
+fig3,,4,RANDOM,two at once,6,1,p1,0,14,p1,34,52,1,1
+fig3,,4,RANDOM,two at once,7,0,p0,0,13,p0,37,52,1,1
+fig3,,4,RANDOM,two at once,7,1,p1,0,14,p1,36,54,1,1
+fig3,,4,RANDOM,two at once,8,0,p0,0,16,p0,35,53,1,1
+fig3,,4,RANDOM,two at once,8,1,p1,0,17,p1,36,52,1,1
+fig3,,4,RANDOM,two at once,9,0,p0,0,20,p0,41,52,1,1
+fig3,,4,RANDOM,two at once,9,1,p1,0,15,p1,34,54,1,1
+fig3,,4,RANDOM,two at once,10,0,p0,0,22,p0,43,56,1,1
+fig3,,4,RANDOM,two at once,10,1,p1,0,17,p1,33,55,1,1
+fig3,,4,RANDOM,two at once,11,0,p0,0,15,p0,33,48,1,2
+fig3,,4,RANDOM,two at once,11,1,p1,0,15,p1,44,50,2,2
+fig3,,4,RANDOM,two at once,12,0,p0,0,22,p0,32,45,1,2
+fig3,,4,RANDOM,two at once,12,1,p1,0,22,p1,35,52,2,2
+fig3,,4,RANDOM,two at once,13,0,p0,0,12,p0,31,52,1,1
+fig3,,4,RANDOM,two at once,13,1,p1,0,19,p1,48,53,1,1
+fig3,,4,RANDOM,two at once,14,0,p0,0,13,p0,33,56,1,1
+fig3,,4,RANDOM,two at once,14,1,p1,0,18,p1,43,55,1,1
+fig3,,4,RANDOM,two at once,15,0,p0,0,21,p0,45,54,1,1
+fig3,,4,RANDOM,two at once,15,1,p1,0,16,p1,31,52,1,1
+fig3,,4,RANDOM,two at once,16,0,p0,0,16,p0,30,50,1,2
+fig3,,4,RANDOM,two at once,16,1,p1,0,16,p1,37,56,2,2
+fig3,,4,RANDOM,two at once,17,0,p0,0,15,p0,26,51,1,1
+fig3,,4,RANDOM,two at once,17,1,p1,0,24,p1,48,55,1,1
+fig3,,4,RANDOM,two at once,18,0,p0,0,14,p0,36,48,1,1
+fig3,,4,RANDOM,two at once,18,1,p1,0,15,p1,36,47,1,1
+fig3,,4,RANDOM,two at once,19,0,p0,0,14,p0,26,53,1,1
+fig3,,4,RANDOM,two at once,19,1,p1,0,26,p1,38,43,1,1
+fig3,,4,RANDOM,two at once,20,0,p0,0,17,p0,36,50,1,1
+fig3,,4,RANDOM,two at once,20,1,p1,0,18,p1,31,44,1,1
+fig3,,4,RANDOM,two at once,21,0,p0,0,22,p0,45,50,1,1
+fig3,,4,RANDOM,two at once,21,1,p1,0,16,p1,32,49,1,1
+fig3,,4,RANDOM,two at once,22,0,p0,0,14,p0,36,50,1,1
+fig3,,4,RANDOM,two at once,22,1,p1,0,15,p1,34,47,1,1
+fig3,,4,RANDOM,two at once,23,0,p0,0,14,p0,31,52,1,1
+fig3,,4,RANDOM,two at once,23,1,p1,0,24,p1,47,53,1,1
+fig3,,4,RANDOM,two at once,24,0,p0,0,19,p0,47,51,1,1
+fig3,,4,RANDOM,two at once,24,1,p1,0,13,p1,32,52,1,1
+fig3,,4,RANDOM,"four at once, one node twice",0,0,p0,0,29,p0,48,91,1,1
+fig3,,4,RANDOM,"four at once, one node twice",0,1,p1,0,30,p1,72,113,1,2
+fig3,,4,RANDOM,"four at once, one node twice",0,2,p1,1,33,p1,76,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",0,3,p3,0,30,p3,76,107,2,2
+fig3,,4,RANDOM,"four at once, one node twice",1,0,p0,0,13,p0,29,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",1,1,p1,0,34,p1,64,97,1,1
+fig3,,4,RANDOM,"four at once, one node twice",1,2,p1,1,40,p1,74,91,1,1
+fig3,,4,RANDOM,"four at once, one node twice",1,3,p1,2,42,p1,76,88,1,1
+fig3,,4,RANDOM,"four at once, one node twice",2,0,p0,0,22,p0,54,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",2,1,p1,0,23,p1,48,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",2,2,p1,1,26,p1,60,109,1,1
+fig3,,4,RANDOM,"four at once, one node twice",2,3,p0,1,48,p0,44,50,1,1
+fig3,,4,RANDOM,"four at once, one node twice",3,0,p0,0,22,p0,45,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",3,1,p1,1,45,p1,73,90,1,1
+fig3,,4,RANDOM,"four at once, one node twice",3,2,p1,2,47,p1,73,87,1,1
+fig3,,4,RANDOM,"four at once, one node twice",3,3,p1,0,31,p1,72,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",4,0,p0,0,19,p0,66,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",4,1,p1,0,31,p1,83,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",4,2,p1,1,33,p1,86,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",4,3,p1,2,35,p1,84,102,1,1
+fig3,,4,RANDOM,"four at once, one node twice",5,0,p0,0,31,p0,72,105,1,1
+fig3,,4,RANDOM,"four at once, one node twice",5,1,p1,0,41,p1,93,107,1,1
+fig3,,4,RANDOM,"four at once, one node twice",5,2,p1,1,43,p1,88,100,1,1
+fig3,,4,RANDOM,"four at once, one node twice",5,3,p2,0,21,p2,55,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",6,0,p0,0,30,p0,78,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",6,1,p1,1,43,p1,74,80,1,1
+fig3,,4,RANDOM,"four at once, one node twice",6,2,p1,0,17,p1,48,114,1,1
+fig3,,4,RANDOM,"four at once, one node twice",6,3,p0,1,32,p0,68,101,1,1
+fig3,,4,RANDOM,"four at once, one node twice",7,0,p0,0,29,p0,70,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",7,1,p1,0,31,p1,55,100,1,1
+fig3,,4,RANDOM,"four at once, one node twice",7,2,p1,1,34,p1,62,96,1,1
+fig3,,4,RANDOM,"four at once, one node twice",7,3,p2,0,46,p2,107,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",8,0,p0,0,34,p0,74,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",8,1,p1,1,26,p1,52,107,1,1
+fig3,,4,RANDOM,"four at once, one node twice",8,2,p1,0,23,p1,52,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",8,3,p1,2,50,p1,63,68,1,1
+fig3,,4,RANDOM,"four at once, one node twice",9,0,p0,0,22,p0,52,109,1,1
+fig3,,4,RANDOM,"four at once, one node twice",9,1,p1,0,32,p1,80,110,1,2
+fig3,,4,RANDOM,"four at once, one node twice",9,2,p1,1,44,p1,96,101,1,1
+fig3,,4,RANDOM,"four at once, one node twice",9,3,p3,0,32,p3,79,111,2,2
+fig3,,4,RANDOM,"four at once, one node twice",10,0,p0,0,20,p0,50,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",10,1,p1,1,39,p1,104,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",10,2,p1,0,26,p1,80,114,1,1
+fig3,,4,RANDOM,"four at once, one node twice",10,3,p0,1,28,p0,47,78,1,1
+fig3,,4,RANDOM,"four at once, one node twice",11,0,p0,0,23,p0,64,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",11,1,p1,0,28,p1,74,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",11,2,p1,1,43,p1,84,91,1,1
+fig3,,4,RANDOM,"four at once, one node twice",11,3,p3,0,21,p3,77,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",12,0,p0,0,33,p0,74,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",12,1,p1,1,45,p1,80,94,1,1
+fig3,,4,RANDOM,"four at once, one node twice",12,2,p1,0,43,p1,95,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",12,3,p3,0,25,p3,38,97,1,1
+fig3,,4,RANDOM,"four at once, one node twice",13,0,p0,0,34,p0,83,107,1,2
+fig3,,4,RANDOM,"four at once, one node twice",13,1,p1,0,30,p1,80,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",13,2,p1,1,34,p1,49,72,2,2
+fig3,,4,RANDOM,"four at once, one node twice",13,3,p2,0,20,p2,51,109,1,1
+fig3,,4,RANDOM,"four at once, one node twice",14,0,p0,1,34,p0,57,98,1,1
+fig3,,4,RANDOM,"four at once, one node twice",14,1,p1,1,48,p1,60,68,1,1
+fig3,,4,RANDOM,"four at once, one node twice",14,2,p1,0,27,p1,58,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",14,3,p0,0,32,p0,69,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",15,0,p0,0,37,p0,87,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",15,1,p1,0,22,p1,61,108,1,1
+fig3,,4,RANDOM,"four at once, one node twice",15,2,p1,2,32,p1,72,96,1,1
+fig3,,4,RANDOM,"four at once, one node twice",15,3,p1,1,30,p1,68,100,1,1
+fig3,,4,RANDOM,"four at once, one node twice",16,0,p0,0,43,p0,48,58,1,1
+fig3,,4,RANDOM,"four at once, one node twice",16,1,p1,1,31,p1,73,109,1,1
+fig3,,4,RANDOM,"four at once, one node twice",16,2,p1,0,13,p1,29,116,1,1
+fig3,,4,RANDOM,"four at once, one node twice",16,3,p2,0,25,p2,46,95,1,1
+fig3,,4,RANDOM,"four at once, one node twice",17,0,p0,0,40,p0,98,109,1,1
+fig3,,4,RANDOM,"four at once, one node twice",17,1,p1,1,29,p1,69,103,1,1
+fig3,,4,RANDOM,"four at once, one node twice",17,2,p1,0,25,p1,62,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",17,3,p3,0,33,p3,72,105,1,1
+fig3,,4,RANDOM,"four at once, one node twice",18,0,p0,0,39,p0,87,112,1,2
+fig3,,4,RANDOM,"four at once, one node twice",18,1,p1,0,28,p1,61,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",18,2,p1,2,41,p1,79,101,1,1
+fig3,,4,RANDOM,"four at once, one node twice",18,3,p1,1,39,p1,74,104,2,2
+fig3,,4,RANDOM,"four at once, one node twice",19,0,p0,0,28,p0,65,107,1,1
+fig3,,4,RANDOM,"four at once, one node twice",19,1,p1,1,37,p1,78,102,1,1
+fig3,,4,RANDOM,"four at once, one node twice",19,2,p1,0,30,p1,69,106,1,1
+fig3,,4,RANDOM,"four at once, one node twice",19,3,p0,1,35,p0,71,91,1,1
+fig3,,4,RANDOM,"four at once, one node twice",20,0,p0,0,26,p0,65,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",20,1,p1,2,44,p1,89,95,1,1
+fig3,,4,RANDOM,"four at once, one node twice",20,2,p1,1,34,p1,76,108,1,1
+fig3,,4,RANDOM,"four at once, one node twice",20,3,p1,0,18,p1,45,114,1,1
+fig3,,4,RANDOM,"four at once, one node twice",21,0,p0,0,34,p0,67,104,1,2
+fig3,,4,RANDOM,"four at once, one node twice",21,1,p1,1,34,p1,77,108,2,2
+fig3,,4,RANDOM,"four at once, one node twice",21,2,p1,2,45,p1,99,105,1,1
+fig3,,4,RANDOM,"four at once, one node twice",21,3,p1,0,23,p1,52,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",22,0,p0,0,24,p0,68,115,1,1
+fig3,,4,RANDOM,"four at once, one node twice",22,1,p1,0,23,p1,71,114,1,1
+fig3,,4,RANDOM,"four at once, one node twice",22,2,p1,2,30,p1,76,103,1,1
+fig3,,4,RANDOM,"four at once, one node twice",22,3,p1,1,25,p1,71,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",23,0,p0,0,26,p0,70,112,1,1
+fig3,,4,RANDOM,"four at once, one node twice",23,1,p1,1,38,p1,85,97,1,1
+fig3,,4,RANDOM,"four at once, one node twice",23,2,p1,0,36,p1,91,110,1,1
+fig3,,4,RANDOM,"four at once, one node twice",23,3,p2,0,21,p2,62,111,1,1
+fig3,,4,RANDOM,"four at once, one node twice",24,0,p0,0,16,p0,43,113,1,1
+fig3,,4,RANDOM,"four at once, one node twice",24,1,p1,0,35,p1,65,85,1,1
+fig3,,4,RANDOM,"four at once, one node twice",24,2,p1,1,37,p1,62,78,1,1
+fig3,,4,RANDOM,"four at once, one node twice",24,3,p3,0,29,p3,73,114,1,1
+fig3,,4,RANDOM,staggered,0,0,p1,0,51,p1,53,60,1,1
+fig3,,4,RANDOM,staggered,0,1,p3,0,13,p3,18,24,1,1
+fig3,,4,RANDOM,staggered,0,2,p0,0,30,p0,18,83,1,1
+fig3,,4,RANDOM,staggered,0,3,p3,1,50,p3,42,58,1,1
+fig3,,4,RANDOM,staggered,1,0,p1,0,13,p1,18,24,1,1
+fig3,,4,RANDOM,staggered,1,1,p3,0,27,p3,18,80,1,1
+fig3,,4,RANDOM,staggered,1,2,p0,0,46,p0,24,45,1,1
+fig3,,4,RANDOM,staggered,1,3,p2,0,55,p2,53,59,1,1
+fig3,,4,RANDOM,staggered,2,0,p2,0,45,p2,37,50,1,1
+fig3,,4,RANDOM,staggered,2,1,p1,0,42,p1,31,54,1,1
+fig3,,4,RANDOM,staggered,2,2,p0,0,20,p0,37,55,1,1
+fig3,,4,RANDOM,staggered,2,3,p0,1,22,p0,36,44,1,1
+fig3,,4,RANDOM,staggered,3,0,p0,0,22,p0,41,103,1,1
+fig3,,4,RANDOM,staggered,3,1,p2,0,35,p2,51,70,1,1
+fig3,,4,RANDOM,staggered,3,2,p0,1,37,p0,53,73,1,1
+fig3,,4,RANDOM,staggered,3,3,p1,0,12,p1,28,115,1,1
+fig3,,4,RANDOM,staggered,4,0,p1,1,26,p1,39,96,1,1
+fig3,,4,RANDOM,staggered,4,1,p3,0,45,p3,60,71,2,2
+fig3,,4,RANDOM,staggered,4,2,p1,0,13,p1,27,113,1,1
+fig3,,4,RANDOM,staggered,4,3,p1,2,45,p1,34,49,1,2
+fig3,,4,RANDOM,staggered,5,0,p3,0,36,p3,38,70,1,1
+fig3,,4,RANDOM,staggered,5,1,p2,0,12,p2,18,24,1,1
+fig3,,4,RANDOM,staggered,5,2,p3,1,45,p3,54,60,1,1
+fig3,,4,RANDOM,staggered,5,3,p2,1,37,p2,68,90,1,1
+fig3,,4,RANDOM,staggered,6,0,p3,1,52,p3,36,49,1,1
+fig3,,4,RANDOM,staggered,6,1,p0,1,26,p0,19,25,1,1
+fig3,,4,RANDOM,staggered,6,2,p3,0,50,p3,41,61,1,1
+fig3,,4,RANDOM,staggered,6,3,p0,0,13,p0,18,25,1,1
+fig3,,4,RANDOM,staggered,7,0,p1,0,44,p1,66,95,1,1
+fig3,,4,RANDOM,staggered,7,1,p2,0,13,p2,18,96,1,1
+fig3,,4,RANDOM,staggered,7,2,p1,1,46,p1,59,84,2,2
+fig3,,4,RANDOM,staggered,7,3,p0,0,46,p0,33,55,1,2
+fig3,,4,RANDOM,staggered,8,0,p1,1,39,p1,73,103,1,1
+fig3,,4,RANDOM,staggered,8,1,p2,0,43,p2,60,92,1,1
+fig3,,4,RANDOM,staggered,8,2,p1,2,42,p1,55,80,1,1
+fig3,,4,RANDOM,staggered,8,3,p1,0,17,p1,30,117,1,1
+fig3,,4,RANDOM,staggered,9,0,p3,1,43,p3,76,81,1,1
+fig3,,4,RANDOM,staggered,9,1,p0,0,36,p0,31,61,1,1
+fig3,,4,RANDOM,staggered,9,2,p1,0,35,p1,61,90,1,1
+fig3,,4,RANDOM,staggered,9,3,p3,0,11,p3,18,113,1,1
+fig3,,4,RANDOM,staggered,10,0,p0,1,34,p0,60,73,1,1
+fig3,,4,RANDOM,staggered,10,1,p0,0,11,p0,18,23,1,1
+fig3,,4,RANDOM,staggered,10,2,p2,0,36,p2,55,78,1,1
+fig3,,4,RANDOM,staggered,10,3,p3,0,41,p3,62,79,1,1
+fig3,,4,RANDOM,staggered,11,0,p3,0,11,p3,18,24,1,1
+fig3,,4,RANDOM,staggered,11,1,p3,2,51,p3,40,61,1,1
+fig3,,4,RANDOM,staggered,11,2,p3,1,31,p3,18,26,1,1
+fig3,,4,RANDOM,staggered,11,3,p1,0,56,p1,48,54,1,1
+fig3,,4,RANDOM,staggered,12,0,p1,0,35,p1,48,87,1,1
+fig3,,4,RANDOM,staggered,12,1,p3,0,13,p3,18,23,1,1
+fig3,,4,RANDOM,staggered,12,2,p0,0,45,p0,61,75,1,1
+fig3,,4,RANDOM,staggered,12,3,p3,1,41,p3,60,80,1,1
+fig3,,4,RANDOM,staggered,13,0,p2,0,14,p2,25,116,1,1
+fig3,,4,RANDOM,staggered,13,1,p3,0,27,p3,35,98,1,1
+fig3,,4,RANDOM,staggered,13,2,p0,0,39,p0,43,67,1,1
+fig3,,4,RANDOM,staggered,13,3,p2,1,48,p2,37,43,1,1
+fig3,,4,RANDOM,staggered,14,0,p0,0,12,p0,18,23,1,1
+fig3,,4,RANDOM,staggered,14,1,p2,0,32,p2,28,88,1,1
+fig3,,4,RANDOM,staggered,14,2,p3,0,50,p3,54,63,1,1
+fig3,,4,RANDOM,staggered,14,3,p1,0,45,p1,47,71,1,1
+fig3,,4,RANDOM,staggered,15,0,p1,1,43,p1,78,98,1,1
+fig3,,4,RANDOM,staggered,15,1,p1,0,19,p1,33,111,1,1
+fig3,,4,RANDOM,staggered,15,2,p0,0,38,p0,41,72,1,1
+fig3,,4,RANDOM,staggered,15,3,p0,1,48,p0,51,62,1,1
+fig3,,4,RANDOM,staggered,16,0,p1,0,37,p1,55,92,1,1
+fig3,,4,RANDOM,staggered,16,1,p3,0,39,p3,41,68,1,1
+fig3,,4,RANDOM,staggered,16,2,p1,1,44,p1,58,72,1,1
+fig3,,4,RANDOM,staggered,16,3,p2,0,13,p2,18,111,1,1
+fig3,,4,RANDOM,staggered,17,0,p1,0,42,p1,48,81,1,1
+fig3,,4,RANDOM,staggered,17,1,p2,0,34,p2,32,83,1,1
+fig3,,4,RANDOM,staggered,17,2,p0,0,56,p0,31,35,1,1
+fig3,,4,RANDOM,staggered,17,3,p3,0,12,p3,18,24,1,1
+fig3,,4,RANDOM,staggered,18,0,p2,0,21,p2,38,97,1,1
+fig3,,4,RANDOM,staggered,18,1,p1,0,18,p1,36,113,1,1
+fig3,,4,RANDOM,staggered,18,2,p1,2,44,p1,54,67,1,1
+fig3,,4,RANDOM,staggered,18,3,p1,1,39,p1,56,73,1,1
+fig3,,4,RANDOM,staggered,19,0,p3,0,27,p3,21,83,1,1
+fig3,,4,RANDOM,staggered,19,1,p0,0,12,p0,18,24,1,1
+fig3,,4,RANDOM,staggered,19,2,p2,0,40,p2,34,68,1,1
+fig3,,4,RANDOM,staggered,19,3,p3,1,53,p3,45,54,1,1
+fig3,,4,RANDOM,staggered,20,0,p2,0,54,p2,50,55,1,1
+fig3,,4,RANDOM,staggered,20,1,p1,1,28,p1,19,83,1,1
+fig3,,4,RANDOM,staggered,20,2,p1,0,12,p1,18,26,1,1
+fig3,,4,RANDOM,staggered,20,3,p0,0,48,p0,42,64,1,1
+fig3,,4,RANDOM,staggered,21,0,p1,0,12,p1,18,23,1,1
+fig3,,4,RANDOM,staggered,21,1,p1,1,35,p1,48,88,1,1
+fig3,,4,RANDOM,staggered,21,2,p1,2,45,p1,43,55,1,1
+fig3,,4,RANDOM,staggered,21,3,p0,0,46,p0,68,85,1,1
+fig3,,4,RANDOM,staggered,22,0,p0,1,42,p0,42,46,1,1
+fig3,,4,RANDOM,staggered,22,1,p1,1,23,p1,46,105,1,1
+fig3,,4,RANDOM,staggered,22,2,p0,0,30,p0,44,77,1,1
+fig3,,4,RANDOM,staggered,22,3,p1,0,12,p1,31,114,1,1
+fig3,,4,RANDOM,staggered,23,0,p3,0,52,p3,32,54,1,1
+fig3,,4,RANDOM,staggered,23,1,p2,1,30,p2,18,23,1,1
+fig3,,4,RANDOM,staggered,23,2,p2,0,12,p2,18,23,1,1
+fig3,,4,RANDOM,staggered,23,3,p0,0,62,p0,49,55,1,1
+fig3,,4,RANDOM,staggered,24,0,p2,1,42,p2,40,69,1,1
+fig3,,4,RANDOM,staggered,24,1,p3,0,10,p3,18,23,1,1
+fig3,,4,RANDOM,staggered,24,2,p0,0,53,p0,48,53,1,1
+fig3,,4,RANDOM,staggered,24,3,p2,0,40,p2,53,84,1,1
+random,0,7,CHANNEL_FIFO,one,0,0,p0,0,17,p0,33,49,1,1
+random,1,8,CHANNEL_FIFO,one,1,0,p0,0,18,p0,50,68,1,1
+random,2,8,CHANNEL_FIFO,one,2,0,p0,0,21,p0,35,47,1,1
+random,3,6,CHANNEL_FIFO,one,3,0,p0,0,17,p0,28,37,1,1
+random,4,9,CHANNEL_FIFO,one,4,0,p0,0,17,p0,54,73,1,1
+random,5,7,CHANNEL_FIFO,one,5,0,p0,0,15,p0,22,31,1,1
+random,6,6,CHANNEL_FIFO,one,6,0,p0,0,17,p0,30,39,1,1
+random,7,6,CHANNEL_FIFO,one,7,0,p0,0,14,p0,30,39,1,1
+random,8,4,CHANNEL_FIFO,one,8,0,p0,0,10,p0,12,17,1,1
+random,9,12,CHANNEL_FIFO,one,9,0,p0,0,20,p0,64,92,1,1
+random,10,8,CHANNEL_FIFO,one,10,0,p0,0,14,p0,26,37,1,1
+random,11,7,CHANNEL_FIFO,one,11,0,p0,0,13,p0,28,38,1,1
+random,12,5,CHANNEL_FIFO,one,12,0,p0,0,11,p0,16,23,1,1
+random,13,8,CHANNEL_FIFO,one,13,0,p0,0,21,p0,42,58,1,1
+random,14,6,CHANNEL_FIFO,one,14,0,p0,0,17,p0,32,41,1,1
+random,15,9,CHANNEL_FIFO,one,15,0,p0,0,14,p0,35,46,1,1
+random,16,6,CHANNEL_FIFO,one,16,0,p0,0,15,p0,27,37,1,1
+random,17,9,CHANNEL_FIFO,one,17,0,p0,0,16,p0,48,64,1,1
+random,18,5,CHANNEL_FIFO,one,18,0,p0,0,11,p0,18,25,1,1
+random,19,7,CHANNEL_FIFO,one,19,0,p0,0,13,p0,35,43,1,1
+random,20,11,CHANNEL_FIFO,one,20,0,p0,0,19,p0,66,87,1,1
+random,21,12,CHANNEL_FIFO,one,21,0,p0,0,28,p0,104,139,1,1
+random,22,12,CHANNEL_FIFO,one,22,0,p0,0,22,p0,92,115,1,1
+random,23,11,CHANNEL_FIFO,one,23,0,p0,0,25,p0,78,95,1,1
+random,24,11,CHANNEL_FIFO,one,24,0,p0,0,20,p0,48,74,1,1
+random,0,7,CHANNEL_FIFO,two at once,0,0,p0,0,22,p0,67,99,1,1
+random,0,7,CHANNEL_FIFO,two at once,0,1,p1,0,20,p1,64,100,1,1
+random,1,8,CHANNEL_FIFO,two at once,1,0,p0,0,31,p0,130,157,1,1
+random,1,8,CHANNEL_FIFO,two at once,1,1,p1,0,26,p1,96,156,1,1
+random,2,8,CHANNEL_FIFO,two at once,2,0,p0,0,34,p0,88,104,1,1
+random,2,8,CHANNEL_FIFO,two at once,2,1,p1,0,25,p1,61,99,1,1
+random,3,6,CHANNEL_FIFO,two at once,3,0,p0,0,18,p0,54,74,1,1
+random,3,6,CHANNEL_FIFO,two at once,3,1,p1,0,19,p1,57,73,1,1
+random,4,9,CHANNEL_FIFO,two at once,4,0,p0,0,20,p0,104,174,1,1
+random,4,9,CHANNEL_FIFO,two at once,4,1,p1,0,26,p1,132,170,1,1
+random,5,7,CHANNEL_FIFO,two at once,5,0,p0,0,17,p0,51,60,1,1
+random,5,7,CHANNEL_FIFO,two at once,5,1,p1,0,11,p1,38,61,1,1
+random,6,6,CHANNEL_FIFO,two at once,6,0,p0,0,17,p0,61,88,1,1
+random,6,6,CHANNEL_FIFO,two at once,6,1,p1,0,18,p1,58,87,1,1
+random,7,6,CHANNEL_FIFO,two at once,7,0,p0,0,19,p0,57,83,1,1
+random,7,6,CHANNEL_FIFO,two at once,7,1,p1,0,18,p1,66,86,1,1
+random,8,4,CHANNEL_FIFO,two at once,8,0,p0,0,15,p0,30,35,1,1
+random,8,4,CHANNEL_FIFO,two at once,8,1,p1,0,10,p1,20,34,1,1
+random,9,12,CHANNEL_FIFO,two at once,9,0,p0,0,31,p0,116,190,1,1
+random,9,12,CHANNEL_FIFO,two at once,9,1,p1,0,30,p1,136,201,1,1
+random,10,8,CHANNEL_FIFO,two at once,10,0,p0,0,14,p0,41,77,1,1
+random,10,8,CHANNEL_FIFO,two at once,10,1,p1,0,23,p1,64,76,1,1
+random,11,7,CHANNEL_FIFO,two at once,11,0,p0,0,28,p0,60,72,1,1
+random,11,7,CHANNEL_FIFO,two at once,11,1,p1,0,16,p1,51,84,1,1
+random,12,5,CHANNEL_FIFO,two at once,12,0,p0,0,20,p0,30,37,1,1
+random,12,5,CHANNEL_FIFO,two at once,12,1,p1,0,14,p1,26,47,1,1
+random,13,8,CHANNEL_FIFO,two at once,13,0,p0,0,23,p0,84,133,1,1
+random,13,8,CHANNEL_FIFO,two at once,13,1,p1,0,22,p1,84,134,1,1
+random,14,6,CHANNEL_FIFO,two at once,14,0,p0,0,23,p0,64,99,1,2
+random,14,6,CHANNEL_FIFO,two at once,14,1,p1,0,23,p1,66,98,2,2
+random,15,9,CHANNEL_FIFO,two at once,15,0,p0,0,19,p0,62,105,1,1
+random,15,9,CHANNEL_FIFO,two at once,15,1,p1,0,28,p1,87,102,1,1
+random,16,6,CHANNEL_FIFO,two at once,16,0,p0,0,22,p0,57,71,1,1
+random,16,6,CHANNEL_FIFO,two at once,16,1,p1,0,17,p1,51,83,1,1
+random,17,9,CHANNEL_FIFO,two at once,17,0,p0,0,21,p0,92,148,1,1
+random,17,9,CHANNEL_FIFO,two at once,17,1,p1,0,20,p1,97,152,1,1
+random,18,5,CHANNEL_FIFO,two at once,18,0,p0,0,15,p0,37,55,1,2
+random,18,5,CHANNEL_FIFO,two at once,18,1,p1,0,15,p1,34,54,2,2
+random,19,7,CHANNEL_FIFO,two at once,19,0,p0,0,14,p0,38,98,1,1
+random,19,7,CHANNEL_FIFO,two at once,19,1,p1,0,30,p1,69,81,1,1
+random,20,11,CHANNEL_FIFO,two at once,20,0,p0,0,34,p0,131,189,1,2
+random,20,11,CHANNEL_FIFO,two at once,20,1,p1,0,34,p1,114,170,2,2
+random,21,12,CHANNEL_FIFO,two at once,21,0,p0,0,37,p0,252,330,1,1
+random,21,12,CHANNEL_FIFO,two at once,21,1,p1,0,31,p1,204,329,1,1
+random,22,12,CHANNEL_FIFO,two at once,22,0,p0,0,33,p0,176,303,1,1
+random,22,12,CHANNEL_FIFO,two at once,22,1,p1,0,46,p1,218,268,1,1
+random,23,11,CHANNEL_FIFO,two at once,23,0,p0,0,38,p0,179,240,1,1
+random,23,11,CHANNEL_FIFO,two at once,23,1,p1,0,30,p1,155,241,1,1
+random,24,11,CHANNEL_FIFO,two at once,24,0,p0,0,27,p0,123,148,1,1
+random,24,11,CHANNEL_FIFO,two at once,24,1,p1,0,21,p1,88,149,1,1
+random,0,7,CHANNEL_FIFO,"four at once, one node twice",0,0,p0,0,29,p0,109,212,1,1
+random,0,7,CHANNEL_FIFO,"four at once, one node twice",0,1,p1,1,55,p1,189,206,1,1
+random,0,7,CHANNEL_FIFO,"four at once, one node twice",0,2,p1,0,35,p1,140,213,1,1
+random,0,7,CHANNEL_FIFO,"four at once, one node twice",0,3,p6,0,37,p6,146,211,1,1
+random,1,8,CHANNEL_FIFO,"four at once, one node twice",1,0,p0,0,48,p0,249,311,1,1
+random,1,8,CHANNEL_FIFO,"four at once, one node twice",1,1,p1,0,34,p1,187,325,1,1
+random,1,8,CHANNEL_FIFO,"four at once, one node twice",1,2,p1,1,63,p1,303,321,1,1
+random,1,8,CHANNEL_FIFO,"four at once, one node twice",1,3,p2,0,37,p2,195,326,1,1
+random,2,8,CHANNEL_FIFO,"four at once, one node twice",2,0,p0,0,35,p0,140,216,1,1
+random,2,8,CHANNEL_FIFO,"four at once, one node twice",2,1,p1,0,34,p1,138,215,1,1
+random,2,8,CHANNEL_FIFO,"four at once, one node twice",2,2,p1,1,37,p1,150,210,2,2
+random,2,8,CHANNEL_FIFO,"four at once, one node twice",2,3,p0,1,37,p0,89,161,1,2
+random,3,6,CHANNEL_FIFO,"four at once, one node twice",3,0,p0,0,29,p0,105,177,1,1
+random,3,6,CHANNEL_FIFO,"four at once, one node twice",3,1,p1,1,38,p1,132,166,1,1
+random,3,6,CHANNEL_FIFO,"four at once, one node twice",3,2,p1,2,41,p1,125,154,1,1
+random,3,6,CHANNEL_FIFO,"four at once, one node twice",3,3,p1,0,26,p1,108,176,1,1
+random,4,9,CHANNEL_FIFO,"four at once, one node twice",4,0,p0,0,40,p0,232,329,1,1
+random,4,9,CHANNEL_FIFO,"four at once, one node twice",4,1,p1,0,35,p1,206,333,1,1
+random,4,9,CHANNEL_FIFO,"four at once, one node twice",4,2,p1,1,47,p1,274,330,1,2
+random,4,9,CHANNEL_FIFO,"four at once, one node twice",4,3,p3,0,47,p3,277,332,2,2
+random,5,7,CHANNEL_FIFO,"four at once, one node twice",5,0,p0,0,35,p0,104,113,1,1
+random,5,7,CHANNEL_FIFO,"four at once, one node twice",5,1,p1,1,27,p1,85,120,1,1
+random,5,7,CHANNEL_FIFO,"four at once, one node twice",5,2,p1,0,23,p1,74,123,1,1
+random,5,7,CHANNEL_FIFO,"four at once, one node twice",5,3,p4,0,25,p4,83,122,1,1
+random,6,6,CHANNEL_FIFO,"four at once, one node twice",6,0,p0,0,35,p0,150,187,1,1
+random,6,6,CHANNEL_FIFO,"four at once, one node twice",6,1,p1,0,27,p1,104,186,1,1
+random,6,6,CHANNEL_FIFO,"four at once, one node twice",6,2,p1,1,34,p1,115,165,1,1
+random,6,6,CHANNEL_FIFO,"four at once, one node twice",6,3,p4,0,37,p4,111,168,1,1
+random,7,6,CHANNEL_FIFO,"four at once, one node twice",7,0,p0,0,40,p0,157,184,1,1
+random,7,6,CHANNEL_FIFO,"four at once, one node twice",7,1,p1,1,42,p1,142,170,1,1
+random,7,6,CHANNEL_FIFO,"four at once, one node twice",7,2,p1,0,35,p1,128,181,1,1
+random,7,6,CHANNEL_FIFO,"four at once, one node twice",7,3,p2,0,24,p2,97,183,1,1
+random,8,4,CHANNEL_FIFO,"four at once, one node twice",8,0,p0,0,17,p0,47,70,1,1
+random,8,4,CHANNEL_FIFO,"four at once, one node twice",8,1,p1,1,18,p1,43,67,1,1
+random,8,4,CHANNEL_FIFO,"four at once, one node twice",8,2,p1,0,15,p1,40,71,1,1
+random,8,4,CHANNEL_FIFO,"four at once, one node twice",8,3,p1,2,23,p1,53,61,1,1
+random,9,12,CHANNEL_FIFO,"four at once, one node twice",9,0,p0,0,52,p0,289,396,1,1
+random,9,12,CHANNEL_FIFO,"four at once, one node twice",9,1,p1,0,38,p1,236,397,1,1
+random,9,12,CHANNEL_FIFO,"four at once, one node twice",9,2,p1,1,42,p1,232,376,1,1
+random,9,12,CHANNEL_FIFO,"four at once, one node twice",9,3,p7,0,51,p7,331,398,1,1
+random,10,8,CHANNEL_FIFO,"four at once, one node twice",10,0,p0,0,19,p0,82,154,1,1
+random,10,8,CHANNEL_FIFO,"four at once, one node twice",10,1,p1,1,35,p1,140,152,1,1
+random,10,8,CHANNEL_FIFO,"four at once, one node twice",10,2,p1,0,25,p1,104,155,1,1
+random,10,8,CHANNEL_FIFO,"four at once, one node twice",10,3,p0,1,28,p0,96,135,1,1
+random,11,7,CHANNEL_FIFO,"four at once, one node twice",11,0,p0,0,20,p0,82,170,1,1
+random,11,7,CHANNEL_FIFO,"four at once, one node twice",11,1,p1,0,25,p1,104,171,1,1
+random,11,7,CHANNEL_FIFO,"four at once, one node twice",11,2,p1,1,30,p1,120,165,1,1
+random,11,7,CHANNEL_FIFO,"four at once, one node twice",11,3,p3,0,35,p3,154,172,1,1
+random,12,5,CHANNEL_FIFO,"four at once, one node twice",12,0,p0,0,15,p0,43,96,1,1
+random,12,5,CHANNEL_FIFO,"four at once, one node twice",12,1,p1,1,25,p1,69,83,1,1
+random,12,5,CHANNEL_FIFO,"four at once, one node twice",12,2,p1,0,22,p1,70,97,1,1
+random,12,5,CHANNEL_FIFO,"four at once, one node twice",12,3,p3,0,24,p3,74,92,1,1
+random,13,8,CHANNEL_FIFO,"four at once, one node twice",13,0,p0,0,36,p0,188,263,1,1
+random,13,8,CHANNEL_FIFO,"four at once, one node twice",13,1,p1,0,25,p1,139,269,1,1
+random,13,8,CHANNEL_FIFO,"four at once, one node twice",13,2,p1,1,34,p1,202,265,1,2
+random,13,8,CHANNEL_FIFO,"four at once, one node twice",13,3,p4,0,34,p4,192,268,2,2
+random,14,6,CHANNEL_FIFO,"four at once, one node twice",14,0,p0,1,34,p0,136,203,1,1
+random,14,6,CHANNEL_FIFO,"four at once, one node twice",14,1,p1,1,48,p1,116,136,1,1
+random,14,6,CHANNEL_FIFO,"four at once, one node twice",14,2,p1,0,24,p1,98,208,1,1
+random,14,6,CHANNEL_FIFO,"four at once, one node twice",14,3,p0,0,27,p0,101,209,1,1
+random,15,9,CHANNEL_FIFO,"four at once, one node twice",15,0,p0,0,27,p0,104,214,1,1
+random,15,9,CHANNEL_FIFO,"four at once, one node twice",15,1,p1,0,43,p1,135,182,1,1
+random,15,9,CHANNEL_FIFO,"four at once, one node twice",15,2,p1,1,49,p1,125,159,1,1
+random,15,9,CHANNEL_FIFO,"four at once, one node twice",15,3,p3,0,35,p3,132,208,1,1
+random,16,6,CHANNEL_FIFO,"four at once, one node twice",16,0,p0,0,37,p0,105,136,1,1
+random,16,6,CHANNEL_FIFO,"four at once, one node twice",16,1,p1,1,27,p1,99,159,1,1
+random,16,6,CHANNEL_FIFO,"four at once, one node twice",16,2,p1,0,24,p1,96,165,1,1
+random,16,6,CHANNEL_FIFO,"four at once, one node twice",16,3,p2,0,42,p2,140,160,1,1
+random,17,9,CHANNEL_FIFO,"four at once, one node twice",17,0,p0,0,29,p0,164,295,1,1
+random,17,9,CHANNEL_FIFO,"four at once, one node twice",17,1,p1,1,55,p1,263,294,1,1
+random,17,9,CHANNEL_FIFO,"four at once, one node twice",17,2,p1,0,39,p1,210,299,1,2
+random,17,9,CHANNEL_FIFO,"four at once, one node twice",17,3,p8,0,39,p8,206,296,2,2
+random,18,5,CHANNEL_FIFO,"four at once, one node twice",18,0,p0,0,22,p0,71,108,1,2
+random,18,5,CHANNEL_FIFO,"four at once, one node twice",18,1,p1,0,19,p1,55,107,1,1
+random,18,5,CHANNEL_FIFO,"four at once, one node twice",18,2,p1,1,22,p1,58,97,2,2
+random,18,5,CHANNEL_FIFO,"four at once, one node twice",18,3,p1,2,35,p1,88,94,1,1
+random,19,7,CHANNEL_FIFO,"four at once, one node twice",19,0,p0,0,33,p0,125,221,1,1
+random,19,7,CHANNEL_FIFO,"four at once, one node twice",19,1,p1,1,48,p1,165,189,1,1
+random,19,7,CHANNEL_FIFO,"four at once, one node twice",19,2,p1,0,42,p1,178,219,1,1
+random,19,7,CHANNEL_FIFO,"four at once, one node twice",19,3,p5,0,29,p5,139,220,1,1
+random,20,11,CHANNEL_FIFO,"four at once, one node twice",20,0,p0,0,31,p0,219,437,1,1
+random,20,11,CHANNEL_FIFO,"four at once, one node twice",20,1,p1,0,48,p1,310,435,1,1
+random,20,11,CHANNEL_FIFO,"four at once, one node twice",20,2,p1,1,50,p1,313,431,1,1
+random,20,11,CHANNEL_FIFO,"four at once, one node twice",20,3,p10,0,51,p10,309,436,1,1
+random,21,12,CHANNEL_FIFO,"four at once, one node twice",21,0,p0,0,86,p0,601,676,1,1
+random,21,12,CHANNEL_FIFO,"four at once, one node twice",21,1,p1,1,58,p1,451,674,1,1
+random,21,12,CHANNEL_FIFO,"four at once, one node twice",21,2,p1,0,55,p1,401,683,1,1
+random,21,12,CHANNEL_FIFO,"four at once, one node twice",21,3,p2,0,77,p2,570,682,1,1
+random,22,12,CHANNEL_FIFO,"four at once, one node twice",22,0,p0,0,65,p0,481,597,1,1
+random,22,12,CHANNEL_FIFO,"four at once, one node twice",22,1,p1,0,47,p1,316,555,1,1
+random,22,12,CHANNEL_FIFO,"four at once, one node twice",22,2,p1,1,68,p1,427,523,1,1
+random,22,12,CHANNEL_FIFO,"four at once, one node twice",22,3,p2,0,46,p2,363,596,1,1
+random,23,11,CHANNEL_FIFO,"four at once, one node twice",23,0,p0,0,61,p0,365,493,1,1
+random,23,11,CHANNEL_FIFO,"four at once, one node twice",23,1,p1,1,68,p1,360,462,1,1
+random,23,11,CHANNEL_FIFO,"four at once, one node twice",23,2,p1,0,66,p1,380,491,1,1
+random,23,11,CHANNEL_FIFO,"four at once, one node twice",23,3,p4,0,42,p4,285,492,1,1
+random,24,11,CHANNEL_FIFO,"four at once, one node twice",24,0,p0,0,35,p0,203,292,1,1
+random,24,11,CHANNEL_FIFO,"four at once, one node twice",24,1,p1,1,43,p1,206,273,1,1
+random,24,11,CHANNEL_FIFO,"four at once, one node twice",24,2,p1,0,36,p1,167,283,1,1
+random,24,11,CHANNEL_FIFO,"four at once, one node twice",24,3,p6,0,52,p6,267,293,1,1
+random,0,7,CHANNEL_FIFO,staggered,0,0,p5,1,64,p5,99,132,2,2
+random,0,7,CHANNEL_FIFO,staggered,0,1,p6,0,22,p6,34,43,1,1
+random,0,7,CHANNEL_FIFO,staggered,0,2,p5,0,51,p5,85,160,1,1
+random,0,7,CHANNEL_FIFO,staggered,0,3,p2,0,64,p2,98,130,1,2
+random,1,8,CHANNEL_FIFO,staggered,1,0,p2,0,37,p2,140,324,1,1
+random,1,8,CHANNEL_FIFO,staggered,1,1,p7,0,42,p7,135,288,1,1
+random,1,8,CHANNEL_FIFO,staggered,1,2,p6,0,75,p6,145,158,1,1
+random,1,8,CHANNEL_FIFO,staggered,1,3,p0,0,47,p0,108,258,1,1
+random,2,8,CHANNEL_FIFO,staggered,2,0,p3,0,46,p3,109,170,1,1
+random,2,8,CHANNEL_FIFO,staggered,2,1,p4,0,59,p4,147,168,1,1
+random,2,8,CHANNEL_FIFO,staggered,2,2,p0,0,27,p0,67,226,1,1
+random,2,8,CHANNEL_FIFO,staggered,2,3,p0,1,42,p0,140,215,1,1
+random,3,6,CHANNEL_FIFO,staggered,3,0,p1,1,40,p1,115,151,2,2
+random,3,6,CHANNEL_FIFO,staggered,3,1,p4,0,44,p4,93,135,1,1
+random,3,6,CHANNEL_FIFO,staggered,3,2,p0,0,40,p0,96,133,1,2
+random,3,6,CHANNEL_FIFO,staggered,3,3,p1,0,17,p1,38,174,1,1
+random,4,9,CHANNEL_FIFO,staggered,4,0,p2,0,50,p2,228,338,1,1
+random,4,9,CHANNEL_FIFO,staggered,4,1,p6,0,58,p6,253,332,1,1
+random,4,9,CHANNEL_FIFO,staggered,4,2,p3,0,27,p3,196,359,1,1
+random,4,9,CHANNEL_FIFO,staggered,4,3,p6,1,65,p6,238,287,1,1
+random,5,7,CHANNEL_FIFO,staggered,5,0,p3,0,42,p3,64,81,1,1
+random,5,7,CHANNEL_FIFO,staggered,5,1,p4,0,16,p4,27,125,1,1
+random,5,7,CHANNEL_FIFO,staggered,5,2,p6,0,39,p6,48,72,1,1
+random,5,7,CHANNEL_FIFO,staggered,5,3,p2,0,27,p2,41,103,1,1
+random,6,6,CHANNEL_FIFO,staggered,6,0,p3,0,50,p3,100,141,1,1
+random,6,6,CHANNEL_FIFO,staggered,6,1,p1,0,40,p1,82,151,1,1
+random,6,6,CHANNEL_FIFO,staggered,6,2,p0,0,59,p0,119,134,1,1
+random,6,6,CHANNEL_FIFO,staggered,6,3,p4,0,14,p4,30,40,1,1
+random,7,6,CHANNEL_FIFO,staggered,7,0,p3,0,34,p3,108,168,1,1
+random,7,6,CHANNEL_FIFO,staggered,7,1,p2,0,13,p2,36,184,1,1
+random,7,6,CHANNEL_FIFO,staggered,7,2,p0,1,45,p0,114,136,1,1
+random,7,6,CHANNEL_FIFO,staggered,7,3,p0,0,33,p0,100,147,1,1
+random,8,4,CHANNEL_FIFO,staggered,8,0,p1,1,22,p1,22,53,1,1
+random,8,4,CHANNEL_FIFO,staggered,8,1,p0,1,35,p0,34,41,1,1
+random,8,4,CHANNEL_FIFO,staggered,8,2,p0,0,31,p0,28,43,1,1
+random,8,4,CHANNEL_FIFO,staggered,8,3,p1,0,10,p1,12,21,1,1
+random,9,12,CHANNEL_FIFO,staggered,9,0,p6,0,70,p6,307,337,1,1
+random,9,12,CHANNEL_FIFO,staggered,9,1,p2,0,61,p2,288,363,1,1
+random,9,12,CHANNEL_FIFO,staggered,9,2,p4,0,52,p4,218,342,1,1
+random,9,12,CHANNEL_FIFO,staggered,9,3,p7,0,32,p7,182,408,1,1
+random,10,8,CHANNEL_FIFO,staggered,10,0,p3,1,39,p3,81,103,1,1
+random,10,8,CHANNEL_FIFO,staggered,10,1,p0,0,14,p0,28,144,1,1
+random,10,8,CHANNEL_FIFO,staggered,10,2,p3,0,30,p3,85,129,1,1
+random,10,8,CHANNEL_FIFO,staggered,10,3,p5,0,37,p5,101,126,1,1
+random,11,7,CHANNEL_FIFO,staggered,11,0,p3,0,17,p3,29,177,1,1
+random,11,7,CHANNEL_FIFO,staggered,11,1,p4,0,45,p4,66,121,1,1
+random,11,7,CHANNEL_FIFO,staggered,11,2,p6,0,41,p6,82,142,1,1
+random,11,7,CHANNEL_FIFO,staggered,11,3,p3,1,59,p3,72,83,1,1
+random,12,5,CHANNEL_FIFO,staggered,12,0,p4,0,50,p4,50,77,1,1
+random,12,5,CHANNEL_FIFO,staggered,12,1,p3,0,18,p3,17,25,1,1
+random,12,5,CHANNEL_FIFO,staggered,12,2,p3,1,56,p3,42,53,1,1
+random,12,5,CHANNEL_FIFO,staggered,12,3,p2,0,44,p2,30,71,1,1
+random,13,8,CHANNEL_FIFO,staggered,13,0,p4,0,26,p4,96,268,1,1
+random,13,8,CHANNEL_FIFO,staggered,13,1,p6,0,42,p6,171,241,1,1
+random,13,8,CHANNEL_FIFO,staggered,13,2,p7,0,39,p7,139,223,1,1
+random,13,8,CHANNEL_FIFO,staggered,13,3,p0,0,49,p0,158,197,1,1
+random,14,6,CHANNEL_FIFO,staggered,14,0,p0,0,16,p0,32,49,1,1
+random,14,6,CHANNEL_FIFO,staggered,14,1,p2,1,51,p2,112,151,1,1
+random,14,6,CHANNEL_FIFO,staggered,14,2,p2,0,48,p2,106,163,1,1
+random,14,6,CHANNEL_FIFO,staggered,14,3,p4,0,52,p4,87,136,1,1
+random,15,9,CHANNEL_FIFO,staggered,15,0,p5,0,40,p5,127,200,1,1
+random,15,9,CHANNEL_FIFO,staggered,15,1,p3,0,35,p3,133,216,1,1
+random,15,9,CHANNEL_FIFO,staggered,15,2,p8,0,51,p8,149,175,1,1
+random,15,9,CHANNEL_FIFO,staggered,15,3,p6,0,53,p6,128,166,1,1
+random,16,6,CHANNEL_FIFO,staggered,16,0,p4,0,30,p4,72,148,1,1
+random,16,6,CHANNEL_FIFO,staggered,16,1,p1,0,55,p1,105,117,1,1
+random,16,6,CHANNEL_FIFO,staggered,16,2,p2,1,38,p2,103,142,1,1
+random,16,6,CHANNEL_FIFO,staggered,16,3,p2,0,18,p2,83,173,1,1
+random,17,9,CHANNEL_FIFO,staggered,17,0,p4,0,49,p4,176,260,1,1
+random,17,9,CHANNEL_FIFO,staggered,17,1,p7,0,48,p7,193,275,1,1
+random,17,9,CHANNEL_FIFO,staggered,17,2,p7,1,58,p7,207,249,1,1
+random,17,9,CHANNEL_FIFO,staggered,17,3,p8,0,24,p8,114,302,1,1
+random,18,5,CHANNEL_FIFO,staggered,18,0,p2,0,30,p2,57,96,1,1
+random,18,5,CHANNEL_FIFO,staggered,18,1,p1,0,12,p1,22,111,1,1
+random,18,5,CHANNEL_FIFO,staggered,18,2,p1,1,35,p1,42,66,1,1
+random,18,5,CHANNEL_FIFO,staggered,18,3,p3,0,45,p3,72,80,1,1
+random,19,7,CHANNEL_FIFO,staggered,19,0,p5,1,49,p5,104,174,1,1
+random,19,7,CHANNEL_FIFO,staggered,19,1,p5,0,18,p5,35,57,1,1
+random,19,7,CHANNEL_FIFO,staggered,19,2,p3,0,59,p3,109,144,1,1
+random,19,7,CHANNEL_FIFO,staggered,19,3,p3,1,63,p3,115,142,1,1
+random,20,11,CHANNEL_FIFO,staggered,20,0,p9,0,72,p9,313,365,1,1
+random,20,11,CHANNEL_FIFO,staggered,20,1,p4,0,63,p4,249,366,1,1
+random,20,11,CHANNEL_FIFO,staggered,20,2,p10,0,40,p10,223,428,1,1
+random,20,11,CHANNEL_FIFO,staggered,20,3,p7,0,59,p7,170,286,1,1
+random,21,12,CHANNEL_FIFO,staggered,21,0,p2,0,55,p2,411,702,1,1
+random,21,12,CHANNEL_FIFO,staggered,21,1,p2,1,68,p2,437,668,1,1
+random,21,12,CHANNEL_FIFO,staggered,21,2,p11,0,82,p11,375,478,1,1
+random,21,12,CHANNEL_FIFO,staggered,21,3,p10,0,57,p10,272,564,1,1
+random,22,12,CHANNEL_FIFO,staggered,22,0,p2,1,90,p2,475,504,1,1
+random,22,12,CHANNEL_FIFO,staggered,22,1,p9,0,62,p9,362,581,1,1
+random,22,12,CHANNEL_FIFO,staggered,22,2,p6,0,76,p6,465,577,1,1
+random,22,12,CHANNEL_FIFO,staggered,22,3,p2,0,55,p2,354,610,1,1
+random,23,11,CHANNEL_FIFO,staggered,23,0,p4,1,52,p4,292,446,1,1
+random,23,11,CHANNEL_FIFO,staggered,23,1,p8,1,76,p8,303,340,1,1
+random,23,11,CHANNEL_FIFO,staggered,23,2,p4,0,43,p4,281,507,1,1
+random,23,11,CHANNEL_FIFO,staggered,23,3,p8,0,67,p8,347,429,1,1
+random,24,11,CHANNEL_FIFO,staggered,24,0,p2,0,57,p2,187,259,1,1
+random,24,11,CHANNEL_FIFO,staggered,24,1,p6,0,38,p6,162,305,1,1
+random,24,11,CHANNEL_FIFO,staggered,24,2,p7,0,51,p7,173,249,1,1
+random,24,11,CHANNEL_FIFO,staggered,24,3,p4,0,45,p4,165,268,1,1
+random,0,7,RANDOM,one,0,0,p0,0,17,p0,33,49,1,1
+random,1,8,RANDOM,one,1,0,p0,0,18,p0,50,68,1,1
+random,2,8,RANDOM,one,2,0,p0,0,21,p0,35,47,1,1
+random,3,6,RANDOM,one,3,0,p0,0,17,p0,28,37,1,1
+random,4,9,RANDOM,one,4,0,p0,0,17,p0,54,73,1,1
+random,5,7,RANDOM,one,5,0,p0,0,15,p0,22,31,1,1
+random,6,6,RANDOM,one,6,0,p0,0,17,p0,30,39,1,1
+random,7,6,RANDOM,one,7,0,p0,0,14,p0,30,39,1,1
+random,8,4,RANDOM,one,8,0,p0,0,10,p0,12,17,1,1
+random,9,12,RANDOM,one,9,0,p0,0,20,p0,64,92,1,1
+random,10,8,RANDOM,one,10,0,p0,0,14,p0,26,37,1,1
+random,11,7,RANDOM,one,11,0,p0,0,13,p0,28,38,1,1
+random,12,5,RANDOM,one,12,0,p0,0,11,p0,16,23,1,1
+random,13,8,RANDOM,one,13,0,p0,0,21,p0,42,58,1,1
+random,14,6,RANDOM,one,14,0,p0,0,17,p0,32,41,1,1
+random,15,9,RANDOM,one,15,0,p0,0,14,p0,35,46,1,1
+random,16,6,RANDOM,one,16,0,p0,0,15,p0,27,37,1,1
+random,17,9,RANDOM,one,17,0,p0,0,16,p0,48,64,1,1
+random,18,5,RANDOM,one,18,0,p0,0,11,p0,18,25,1,1
+random,19,7,RANDOM,one,19,0,p0,0,13,p0,35,43,1,1
+random,20,11,RANDOM,one,20,0,p0,0,19,p0,66,87,1,1
+random,21,12,RANDOM,one,21,0,p0,0,28,p0,104,139,1,1
+random,22,12,RANDOM,one,22,0,p0,0,22,p0,92,115,1,1
+random,23,11,RANDOM,one,23,0,p0,0,25,p0,78,95,1,1
+random,24,11,RANDOM,one,24,0,p0,0,20,p0,48,74,1,1
+random,0,7,RANDOM,two at once,0,0,p0,0,26,p0,73,101,1,1
+random,0,7,RANDOM,two at once,0,1,p1,0,21,p1,64,102,1,1
+random,1,8,RANDOM,two at once,1,0,p0,0,35,p0,135,163,1,1
+random,1,8,RANDOM,two at once,1,1,p1,0,26,p1,93,162,1,1
+random,2,8,RANDOM,two at once,2,0,p0,0,30,p0,65,104,1,1
+random,2,8,RANDOM,two at once,2,1,p1,0,41,p1,86,99,1,1
+random,3,6,RANDOM,two at once,3,0,p0,0,19,p0,54,74,1,2
+random,3,6,RANDOM,two at once,3,1,p1,0,19,p1,57,73,2,2
+random,4,9,RANDOM,two at once,4,0,p0,0,33,p0,129,158,1,1
+random,4,9,RANDOM,two at once,4,1,p1,0,26,p1,101,154,1,1
+random,5,7,RANDOM,two at once,5,0,p0,0,19,p0,51,60,1,1
+random,5,7,RANDOM,two at once,5,1,p1,0,13,p1,38,61,1,1
+random,6,6,RANDOM,two at once,6,0,p0,0,17,p0,61,88,1,1
+random,6,6,RANDOM,two at once,6,1,p1,0,18,p1,58,87,1,1
+random,7,6,RANDOM,two at once,7,0,p0,0,31,p0,73,84,1,1
+random,7,6,RANDOM,two at once,7,1,p1,0,23,p1,58,87,1,1
+random,8,4,RANDOM,two at once,8,0,p0,0,11,p0,21,35,1,1
+random,8,4,RANDOM,two at once,8,1,p1,0,16,p1,28,34,1,1
+random,9,12,RANDOM,two at once,9,0,p0,0,31,p0,114,187,1,1
+random,9,12,RANDOM,two at once,9,1,p1,0,37,p1,155,198,1,1
+random,10,8,RANDOM,two at once,10,0,p0,0,14,p0,41,77,1,1
+random,10,8,RANDOM,two at once,10,1,p1,0,23,p1,64,76,1,1
+random,11,7,RANDOM,two at once,11,0,p0,0,28,p0,60,72,1,1
+random,11,7,RANDOM,two at once,11,1,p1,0,16,p1,51,84,1,1
+random,12,5,RANDOM,two at once,12,0,p0,0,21,p0,30,37,1,1
+random,12,5,RANDOM,two at once,12,1,p1,0,14,p1,26,47,1,1
+random,13,8,RANDOM,two at once,13,0,p0,0,35,p0,110,135,1,1
+random,13,8,RANDOM,two at once,13,1,p1,0,25,p1,75,136,1,1
+random,14,6,RANDOM,two at once,14,0,p0,0,19,p0,65,98,1,1
+random,14,6,RANDOM,two at once,14,1,p1,0,17,p1,59,97,1,1
+random,15,9,RANDOM,two at once,15,0,p0,0,19,p0,62,105,1,1
+random,15,9,RANDOM,two at once,15,1,p1,0,28,p1,87,102,1,1
+random,16,6,RANDOM,two at once,16,0,p0,0,28,p0,59,68,1,1
+random,16,6,RANDOM,two at once,16,1,p1,0,19,p1,50,80,1,1
+random,17,9,RANDOM,two at once,17,0,p0,0,21,p0,94,135,1,2
+random,17,9,RANDOM,two at once,17,1,p1,0,21,p1,95,139,2,2
+random,18,5,RANDOM,two at once,18,0,p0,0,16,p0,37,55,1,2
+random,18,5,RANDOM,two at once,18,1,p1,0,16,p1,34,54,2,2
+random,19,7,RANDOM,two at once,19,0,p0,0,14,p0,38,107,1,1
+random,19,7,RANDOM,two at once,19,1,p1,0,31,p1,69,83,1,1
+random,20,11,RANDOM,two at once,20,0,p0,0,36,p0,130,206,1,1
+random,20,11,RANDOM,two at once,20,1,p1,0,47,p1,148,187,1,1
+random,21,12,RANDOM,two at once,21,0,p0,0,39,p0,239,294,1,1
+random,21,12,RANDOM,two at once,21,1,p1,0,34,p1,204,293,1,1
+random,22,12,RANDOM,two at once,22,0,p0,0,41,p0,250,282,1,1
+random,22,12,RANDOM,two at once,22,1,p1,0,30,p1,141,247,1,1
+random,23,11,RANDOM,two at once,23,0,p0,0,36,p0,182,242,1,1
+random,23,11,RANDOM,two at once,23,1,p1,0,31,p1,155,243,1,1
+random,24,11,RANDOM,two at once,24,0,p0,0,30,p0,122,150,1,1
+random,24,11,RANDOM,two at once,24,1,p1,0,20,p1,92,151,1,1
+random,0,7,RANDOM,"four at once, one node twice",0,0,p0,0,35,p0,127,201,1,1
+random,0,7,RANDOM,"four at once, one node twice",0,1,p1,1,40,p1,142,195,1,1
+random,0,7,RANDOM,"four at once, one node twice",0,2,p1,0,32,p1,130,202,1,1
+random,0,7,RANDOM,"four at once, one node twice",0,3,p6,0,37,p6,132,200,1,1
+random,1,8,RANDOM,"four at once, one node twice",1,0,p0,0,52,p0,192,284,1,1
+random,1,8,RANDOM,"four at once, one node twice",1,1,p1,0,47,p1,196,298,1,1
+random,1,8,RANDOM,"four at once, one node twice",1,2,p1,1,49,p1,213,294,1,1
+random,1,8,RANDOM,"four at once, one node twice",1,3,p2,0,43,p2,194,299,1,1
+random,2,8,RANDOM,"four at once, one node twice",2,0,p0,0,30,p0,121,220,1,1
+random,2,8,RANDOM,"four at once, one node twice",2,1,p1,0,46,p1,157,219,2,2
+random,2,8,RANDOM,"four at once, one node twice",2,2,p1,1,51,p1,181,214,1,1
+random,2,8,RANDOM,"four at once, one node twice",2,3,p0,1,46,p0,89,153,1,2
+random,3,6,RANDOM,"four at once, one node twice",3,0,p0,0,35,p0,141,175,1,2
+random,3,6,RANDOM,"four at once, one node twice",3,1,p1,1,30,p1,106,164,1,1
+random,3,6,RANDOM,"four at once, one node twice",3,2,p1,2,35,p1,125,152,2,2
+random,3,6,RANDOM,"four at once, one node twice",3,3,p1,0,26,p1,102,174,1,1
+random,4,9,RANDOM,"four at once, one node twice",4,0,p0,0,53,p0,250,330,1,2
+random,4,9,RANDOM,"four at once, one node twice",4,1,p1,0,51,p1,255,334,1,1
+random,4,9,RANDOM,"four at once, one node twice",4,2,p1,1,53,p1,275,331,2,2
+random,4,9,RANDOM,"four at once, one node twice",4,3,p3,0,39,p3,209,333,1,1
+random,5,7,RANDOM,"four at once, one node twice",5,0,p0,0,34,p0,89,113,1,1
+random,5,7,RANDOM,"four at once, one node twice",5,1,p1,1,29,p1,81,120,1,1
+random,5,7,RANDOM,"four at once, one node twice",5,2,p1,0,23,p1,73,123,1,1
+random,5,7,RANDOM,"four at once, one node twice",5,3,p4,0,38,p4,107,122,1,1
+random,6,6,RANDOM,"four at once, one node twice",6,0,p0,0,49,p0,175,193,1,1
+random,6,6,RANDOM,"four at once, one node twice",6,1,p1,0,29,p1,109,192,1,1
+random,6,6,RANDOM,"four at once, one node twice",6,2,p1,1,32,p1,106,171,1,1
+random,6,6,RANDOM,"four at once, one node twice",6,3,p4,0,42,p4,135,174,1,1
+random,7,6,RANDOM,"four at once, one node twice",7,0,p0,0,55,p0,180,191,1,1
+random,7,6,RANDOM,"four at once, one node twice",7,1,p1,1,39,p1,113,177,1,1
+random,7,6,RANDOM,"four at once, one node twice",7,2,p1,0,26,p1,84,188,1,1
+random,7,6,RANDOM,"four at once, one node twice",7,3,p2,0,45,p2,151,190,1,1
+random,8,4,RANDOM,"four at once, one node twice",8,0,p0,0,20,p0,39,70,1,1
+random,8,4,RANDOM,"four at once, one node twice",8,1,p1,1,31,p1,53,67,1,1
+random,8,4,RANDOM,"four at once, one node twice",8,2,p1,0,29,p1,54,71,1,1
+random,8,4,RANDOM,"four at once, one node twice",8,3,p1,2,33,p1,53,61,1,1
+random,9,12,RANDOM,"four at once, one node twice",9,0,p0,0,38,p0,238,400,1,1
+random,9,12,RANDOM,"four at once, one node twice",9,1,p1,0,37,p1,242,401,1,1
+random,9,12,RANDOM,"four at once, one node twice",9,2,p1,1,48,p1,300,380,1,1
+random,9,12,RANDOM,"four at once, one node twice",9,3,p7,0,60,p7,382,402,1,1
+random,10,8,RANDOM,"four at once, one node twice",10,0,p0,0,28,p0,98,154,1,1
+random,10,8,RANDOM,"four at once, one node twice",10,1,p1,1,42,p1,140,152,1,1
+random,10,8,RANDOM,"four at once, one node twice",10,2,p1,0,25,p1,86,155,1,1
+random,10,8,RANDOM,"four at once, one node twice",10,3,p0,1,30,p0,81,134,1,1
+random,11,7,RANDOM,"four at once, one node twice",11,0,p0,0,37,p0,124,171,1,1
+random,11,7,RANDOM,"four at once, one node twice",11,1,p1,0,27,p1,92,172,1,1
+random,11,7,RANDOM,"four at once, one node twice",11,2,p1,1,35,p1,117,166,1,1
+random,11,7,RANDOM,"four at once, one node twice",11,3,p3,0,46,p3,161,173,1,1
+random,12,5,RANDOM,"four at once, one node twice",12,0,p0,0,14,p0,45,96,1,1
+random,12,5,RANDOM,"four at once, one node twice",12,1,p1,1,28,p1,72,83,1,1
+random,12,5,RANDOM,"four at once, one node twice",12,2,p1,0,26,p1,70,97,1,1
+random,12,5,RANDOM,"four at once, one node twice",12,3,p3,0,30,p3,75,92,1,1
+random,13,8,RANDOM,"four at once, one node twice",13,0,p0,0,37,p0,124,207,1,2
+random,13,8,RANDOM,"four at once, one node twice",13,1,p1,0,37,p1,164,268,2,2
+random,13,8,RANDOM,"four at once, one node twice",13,2,p1,1,40,p1,167,264,1,1
+random,13,8,RANDOM,"four at once, one node twice",13,3,p4,0,45,p4,215,267,1,1
+random,14,6,RANDOM,"four at once, one node twice",14,0,p0,1,32,p0,120,199,1,1
+random,14,6,RANDOM,"four at once, one node twice",14,1,p1,1,47,p1,139,171,1,1
+random,14,6,RANDOM,"four at once, one node twice",14,2,p1,0,45,p1,164,204,1,1
+random,14,6,RANDOM,"four at once, one node twice",14,3,p0,0,30,p0,122,205,1,1
+random,15,9,RANDOM,"four at once, one node twice",15,0,p0,0,24,p0,100,219,1,1
+random,15,9,RANDOM,"four at once, one node twice",15,1,p1,0,38,p1,141,187,1,1
+random,15,9,RANDOM,"four at once, one node twice",15,2,p1,1,51,p1,145,164,1,1
+random,15,9,RANDOM,"four at once, one node twice",15,3,p3,0,26,p3,95,213,1,1
+random,16,6,RANDOM,"four at once, one node twice",16,0,p0,0,40,p0,52,105,1,1
+random,16,6,RANDOM,"four at once, one node twice",16,1,p1,1,33,p1,117,159,1,1
+random,16,6,RANDOM,"four at once, one node twice",16,2,p1,0,31,p1,102,165,1,1
+random,16,6,RANDOM,"four at once, one node twice",16,3,p2,0,36,p2,102,160,1,1
+random,17,9,RANDOM,"four at once, one node twice",17,0,p0,0,40,p0,182,297,1,1
+random,17,9,RANDOM,"four at once, one node twice",17,1,p1,1,50,p1,235,296,1,1
+random,17,9,RANDOM,"four at once, one node twice",17,2,p1,0,48,p1,236,301,1,1
+random,17,9,RANDOM,"four at once, one node twice",17,3,p8,0,52,p8,217,298,1,1
+random,18,5,RANDOM,"four at once, one node twice",18,0,p0,0,27,p0,71,111,1,1
+random,18,5,RANDOM,"four at once, one node twice",18,1,p1,0,32,p1,77,110,1,1
+random,18,5,RANDOM,"four at once, one node twice",18,2,p1,1,34,p1,75,100,1,1
+random,18,5,RANDOM,"four at once, one node twice",18,3,p1,2,36,p1,80,97,1,1
+random,19,7,RANDOM,"four at once, one node twice",19,0,p0,0,25,p0,115,221,1,1
+random,19,7,RANDOM,"four at once, one node twice",19,1,p1,1,55,p1,164,188,1,1
+random,19,7,RANDOM,"four at once, one node twice",19,2,p1,0,34,p1,150,219,1,1
+random,19,7,RANDOM,"four at once, one node twice",19,3,p5,0,46,p5,174,220,1,1
+random,20,11,RANDOM,"four at once, one node twice",20,0,p0,0,42,p0,242,434,1,1
+random,20,11,RANDOM,"four at once, one node twice",20,1,p1,0,53,p1,294,432,1,1
+random,20,11,RANDOM,"four at once, one node twice",20,2,p1,1,56,p1,337,428,1,1
+random,20,11,RANDOM,"four at once, one node twice",20,3,p10,0,69,p10,378,433,1,1
+random,21,12,RANDOM,"four at once, one node twice",21,0,p0,0,61,p0,393,645,1,1
+random,21,12,RANDOM,"four at once, one node twice",21,1,p1,1,95,p1,575,643,1,1
+random,21,12,RANDOM,"four at once, one node twice",21,2,p1,0,93,p1,580,652,1,1
+random,21,12,RANDOM,"four at once, one node twice",21,3,p2,0,75,p2,485,651,1,1
+random,22,12,RANDOM,"four at once, one node twice",22,0,p0,0,46,p0,354,599,1,1
+random,22,12,RANDOM,"four at once, one node twice",22,1,p1,1,66,p1,443,522,1,1
+random,22,12,RANDOM,"four at once, one node twice",22,2,p1,0,64,p1,457,555,1,1
+random,22,12,RANDOM,"four at once, one node twice",22,3,p2,0,48,p2,358,598,1,1
+random,23,11,RANDOM,"four at once, one node twice",23,0,p0,0,60,p0,362,498,1,1
+random,23,11,RANDOM,"four at once, one node twice",23,1,p1,1,76,p1,392,467,1,1
+random,23,11,RANDOM,"four at once, one node twice",23,2,p1,0,74,p1,416,496,1,1
+random,23,11,RANDOM,"four at once, one node twice",23,3,p4,0,39,p4,282,497,1,1
+random,24,11,RANDOM,"four at once, one node twice",24,0,p0,0,55,p0,232,294,1,1
+random,24,11,RANDOM,"four at once, one node twice",24,1,p1,1,47,p1,167,275,1,1
+random,24,11,RANDOM,"four at once, one node twice",24,2,p1,0,45,p1,171,285,1,1
+random,24,11,RANDOM,"four at once, one node twice",24,3,p6,0,54,p6,260,295,1,1
+random,0,7,RANDOM,staggered,0,0,p5,1,65,p5,90,137,1,1
+random,0,7,RANDOM,staggered,0,1,p6,0,22,p6,34,43,1,1
+random,0,7,RANDOM,staggered,0,2,p5,0,63,p5,107,156,2,2
+random,0,7,RANDOM,staggered,0,3,p2,0,63,p2,59,109,1,2
+random,1,8,RANDOM,staggered,1,0,p2,0,49,p2,180,326,1,1
+random,1,8,RANDOM,staggered,1,1,p7,0,51,p7,165,290,1,1
+random,1,8,RANDOM,staggered,1,2,p6,0,74,p6,218,236,1,1
+random,1,8,RANDOM,staggered,1,3,p0,0,64,p0,189,260,1,1
+random,2,8,RANDOM,staggered,2,0,p2,0,63,p2,150,167,1,1
+random,2,8,RANDOM,staggered,2,1,p1,0,46,p1,101,166,1,1
+random,2,8,RANDOM,staggered,2,2,p0,0,29,p0,75,223,1,1
+random,2,8,RANDOM,staggered,2,3,p0,1,44,p0,138,212,1,1
+random,3,6,RANDOM,staggered,3,0,p1,1,48,p1,106,152,1,1
+random,3,6,RANDOM,staggered,3,1,p4,0,55,p4,109,136,1,1
+random,3,6,RANDOM,staggered,3,2,p0,0,53,p0,103,134,1,1
+random,3,6,RANDOM,staggered,3,3,p1,0,17,p1,38,175,1,1
+random,4,9,RANDOM,staggered,4,0,p2,0,60,p2,290,308,1,1
+random,4,9,RANDOM,staggered,4,1,p6,0,45,p6,184,302,1,1
+random,4,9,RANDOM,staggered,4,2,p3,0,41,p3,215,329,1,1
+random,4,9,RANDOM,staggered,4,3,p6,1,54,p6,139,199,1,1
+random,5,7,RANDOM,staggered,5,0,p1,0,49,p1,72,82,1,1
+random,5,7,RANDOM,staggered,5,1,p4,0,20,p4,30,126,1,1
+random,5,7,RANDOM,staggered,5,2,p6,0,43,p6,53,79,1,1
+random,5,7,RANDOM,staggered,5,3,p2,0,28,p2,39,104,1,1
+random,6,6,RANDOM,staggered,6,0,p3,0,55,p3,120,136,1,1
+random,6,6,RANDOM,staggered,6,1,p1,0,37,p1,88,146,1,1
+random,6,6,RANDOM,staggered,6,2,p0,0,48,p0,96,129,1,1
+random,6,6,RANDOM,staggered,6,3,p4,0,14,p4,30,40,1,1
+random,7,6,RANDOM,staggered,7,0,p3,0,43,p3,127,168,1,1
+random,7,6,RANDOM,staggered,7,1,p2,0,13,p2,36,194,1,1
+random,7,6,RANDOM,staggered,7,2,p0,0,42,p0,77,136,1,1
+random,7,6,RANDOM,staggered,7,3,p0,1,49,p0,60,96,1,1
+random,8,4,RANDOM,staggered,8,0,p1,1,28,p1,35,58,1,1
+random,8,4,RANDOM,staggered,8,1,p0,1,37,p0,32,41,1,1
+random,8,4,RANDOM,staggered,8,2,p0,0,35,p0,32,43,1,1
+random,8,4,RANDOM,staggered,8,3,p1,0,10,p1,12,71,1,1
+random,9,12,RANDOM,staggered,9,0,p6,0,67,p6,269,342,2,2
+random,9,12,RANDOM,staggered,9,1,p2,0,56,p2,244,368,1,1
+random,9,12,RANDOM,staggered,9,2,p4,0,67,p4,283,347,1,2
+random,9,12,RANDOM,staggered,9,3,p7,0,42,p7,217,413,1,1
+random,10,8,RANDOM,staggered,10,0,p3,1,48,p3,73,90,1,1
+random,10,8,RANDOM,staggered,10,1,p0,0,14,p0,28,143,1,1
+random,10,8,RANDOM,staggered,10,2,p3,0,29,p3,73,129,1,1
+random,10,8,RANDOM,staggered,10,3,p5,0,38,p5,97,126,1,1
+random,11,7,RANDOM,staggered,11,0,p3,0,17,p3,29,174,1,1
+random,11,7,RANDOM,staggered,11,1,p4,0,38,p4,45,120,1,1
+random,11,7,RANDOM,staggered,11,2,p6,0,50,p6,109,141,1,1
+random,11,7,RANDOM,staggered,11,3,p3,1,55,p3,63,80,1,1
+random,12,5,RANDOM,staggered,12,0,p4,0,53,p4,50,77,1,1
+random,12,5,RANDOM,staggered,12,1,p3,0,18,p3,17,25,1,1
+random,12,5,RANDOM,staggered,12,2,p3,1,59,p3,42,53,1,1
+random,12,5,RANDOM,staggered,12,3,p2,0,49,p2,30,71,1,1
+random,13,8,RANDOM,staggered,13,0,p4,0,26,p4,97,272,1,1
+random,13,8,RANDOM,staggered,13,1,p6,0,66,p6,228,245,1,1
+random,13,8,RANDOM,staggered,13,2,p7,0,47,p7,146,227,1,1
+random,13,8,RANDOM,staggered,13,3,p0,0,48,p0,114,201,1,1
+random,14,6,RANDOM,staggered,14,0,p0,0,16,p0,32,49,1,1
+random,14,6,RANDOM,staggered,14,1,p2,1,50,p2,100,147,1,1
+random,14,6,RANDOM,staggered,14,2,p2,0,48,p2,105,158,1,1
+random,14,6,RANDOM,staggered,14,3,p4,0,56,p4,102,120,1,1
+random,15,9,RANDOM,staggered,15,0,p5,0,28,p5,101,204,1,1
+random,15,9,RANDOM,staggered,15,1,p3,0,22,p3,98,220,1,1
+random,15,9,RANDOM,staggered,15,2,p8,0,42,p8,139,179,1,1
+random,15,9,RANDOM,staggered,15,3,p6,0,41,p6,127,170,1,1
+random,16,6,RANDOM,staggered,16,0,p4,0,34,p4,76,147,1,1
+random,16,6,RANDOM,staggered,16,1,p1,0,55,p1,72,86,1,1
+random,16,6,RANDOM,staggered,16,2,p2,1,45,p2,97,141,1,1
+random,16,6,RANDOM,staggered,16,3,p2,0,16,p2,62,172,1,1
+random,17,9,RANDOM,staggered,17,0,p4,0,49,p4,178,259,1,1
+random,17,9,RANDOM,staggered,17,1,p7,0,55,p7,204,274,1,1
+random,17,9,RANDOM,staggered,17,2,p7,1,57,p7,193,248,1,1
+random,17,9,RANDOM,staggered,17,3,p8,0,25,p8,96,301,1,1
+random,18,5,RANDOM,staggered,18,0,p2,0,27,p2,47,98,1,1
+random,18,5,RANDOM,staggered,18,1,p1,0,12,p1,22,111,1,1
+random,18,5,RANDOM,staggered,18,2,p1,1,35,p1,32,69,1,1
+random,18,5,RANDOM,staggered,18,3,p3,0,44,p3,71,82,1,1
+random,19,7,RANDOM,staggered,19,0,p5,1,55,p5,109,176,1,1
+random,19,7,RANDOM,staggered,19,1,p5,0,18,p5,35,54,1,1
+random,19,7,RANDOM,staggered,19,2,p3,1,71,p3,126,152,1,1
+random,19,7,RANDOM,staggered,19,3,p3,0,65,p3,118,163,1,1
+random,20,11,RANDOM,staggered,20,0,p9,0,58,p9,232,378,1,1
+random,20,11,RANDOM,staggered,20,1,p4,0,40,p4,139,379,1,2
+random,20,11,RANDOM,staggered,20,2,p10,0,40,p10,255,441,2,2
+random,20,11,RANDOM,staggered,20,3,p7,0,84,p7,234,269,1,1
+random,21,12,RANDOM,staggered,21,0,p2,0,54,p2,408,670,1,1
+random,21,12,RANDOM,staggered,21,1,p2,1,84,p2,551,636,1,1
+random,21,12,RANDOM,staggered,21,2,p11,0,69,p11,372,527,1,1
+random,21,12,RANDOM,staggered,21,3,p10,0,58,p10,236,485,1,1
+random,22,12,RANDOM,staggered,22,0,p2,1,77,p2,232,411,1,1
+random,22,12,RANDOM,staggered,22,1,p9,0,86,p9,460,586,1,1
+random,22,12,RANDOM,staggered,22,2,p6,0,80,p6,436,582,1,1
+random,22,12,RANDOM,staggered,22,3,p2,0,49,p2,311,615,1,1
+random,23,11,RANDOM,staggered,23,0,p4,1,57,p4,257,445,1,1
+random,23,11,RANDOM,staggered,23,1,p8,1,89,p8,359,382,1,1
+random,23,11,RANDOM,staggered,23,2,p4,0,50,p4,294,506,1,1
+random,23,11,RANDOM,staggered,23,3,p8,0,78,p8,345,428,1,1
+random,24,11,RANDOM,staggered,24,0,p2,0,64,p2,231,257,1,1
+random,24,11,RANDOM,staggered,24,1,p6,0,38,p6,148,303,1,1
+random,24,11,RANDOM,staggered,24,2,p7,0,52,p7,176,247,1,1
+random,24,11,RANDOM,staggered,24,3,p4,0,45,p4,154,266,1,1
+random_10_20,0,13,CHANNEL_FIFO,one,0,0,p0,0,24,p0,96,122,1,1
+random_10_20,1,19,CHANNEL_FIFO,one,1,0,p0,0,22,p0,152,205,1,1
+random_10_20,2,20,CHANNEL_FIFO,one,2,0,p0,0,32,p0,274,381,1,1
+random_10_20,3,12,CHANNEL_FIFO,one,3,0,p0,0,20,p0,82,120,1,1
+random_10_20,4,15,CHANNEL_FIFO,one,4,0,p0,0,24,p0,106,153,1,1
+random_10_20,5,13,CHANNEL_FIFO,one,5,0,p0,0,17,p0,41,57,1,1
+random_10_20,6,12,CHANNEL_FIFO,one,6,0,p0,0,19,p0,82,111,1,1
+random_10_20,7,12,CHANNEL_FIFO,one,7,0,p0,0,23,p0,120,147,1,1
+random_10_20,8,10,CHANNEL_FIFO,one,8,0,p0,0,21,p0,82,98,1,1
+random_10_20,9,18,CHANNEL_FIFO,one,9,0,p0,0,25,p0,122,168,1,1
+random_10_20,10,14,CHANNEL_FIFO,one,10,0,p0,0,19,p0,48,69,1,1
+random_10_20,11,20,CHANNEL_FIFO,one,11,0,p0,0,31,p0,190,261,1,1
+random_10_20,12,11,CHANNEL_FIFO,one,12,0,p0,0,18,p0,47,72,1,1
+random_10_20,13,14,CHANNEL_FIFO,one,13,0,p0,0,25,p0,98,127,1,1
+random_10_20,14,12,CHANNEL_FIFO,one,14,0,p0,0,25,p0,83,109,1,1
+random_10_20,15,15,CHANNEL_FIFO,one,15,0,p0,0,22,p0,70,99,1,1
+random_10_20,16,19,CHANNEL_FIFO,one,16,0,p0,0,26,p0,116,173,1,1
+random_10_20,17,20,CHANNEL_FIFO,one,17,0,p0,0,25,p0,160,225,1,1
+random_10_20,18,11,CHANNEL_FIFO,one,18,0,p0,0,19,p0,70,103,1,1
+random_10_20,19,13,CHANNEL_FIFO,one,19,0,p0,0,23,p0,128,198,1,1
+random_10_20,20,17,CHANNEL_FIFO,one,20,0,p0,0,26,p0,154,186,1,1
+random_10_20,21,19,CHANNEL_FIFO,one,21,0,p0,0,24,p0,182,268,1,1
+random_10_20,22,18,CHANNEL_FIFO,one,22,0,p0,0,27,p0,202,268,1,1
+random_10_20,23,17,CHANNEL_FIFO,one,23,0,p0,0,25,p0,150,194,1,1
+random_10_20,24,17,CHANNEL_FIFO,one,24,0,p0,0,28,p0,89,124,1,1
+random_10_20,0,13,CHANNEL_FIFO,two at once,0,0,p0,0,48,p0,241,285,1,1
+random_10_20,0,13,CHANNEL_FIFO,two at once,0,1,p1,0,40,p1,189,286,1,1
+random_10_20,1,19,CHANNEL_FIFO,two at once,1,0,p0,0,50,p0,419,502,1,1
+random_10_20,1,19,CHANNEL_FIFO,two at once,1,1,p1,0,34,p1,300,501,1,1
+random_10_20,2,20,CHANNEL_FIFO,two at once,2,0,p0,0,54,p0,545,870,1,1
+random_10_20,2,20,CHANNEL_FIFO,two at once,2,1,p1,0,72,p1,722,811,1,1
+random_10_20,3,12,CHANNEL_FIFO,two at once,3,0,p0,0,26,p0,160,251,1,1
+random_10_20,3,12,CHANNEL_FIFO,two at once,3,1,p1,0,38,p1,216,250,1,1
+random_10_20,4,15,CHANNEL_FIFO,two at once,4,0,p0,0,32,p0,211,299,1,1
+random_10_20,4,15,CHANNEL_FIFO,two at once,4,1,p1,0,31,p1,212,295,1,1
+random_10_20,5,13,CHANNEL_FIFO,two at once,5,0,p0,0,24,p0,98,114,1,1
+random_10_20,5,13,CHANNEL_FIFO,two at once,5,1,p1,0,19,p1,79,115,1,1
+random_10_20,6,12,CHANNEL_FIFO,two at once,6,0,p0,0,28,p0,162,275,1,1
+random_10_20,6,12,CHANNEL_FIFO,two at once,6,1,p1,0,29,p1,168,274,1,1
+random_10_20,7,12,CHANNEL_FIFO,two at once,7,0,p0,0,34,p0,236,328,1,1
+random_10_20,7,12,CHANNEL_FIFO,two at once,7,1,p1,0,33,p1,241,330,1,1
+random_10_20,8,10,CHANNEL_FIFO,two at once,8,0,p0,0,42,p0,219,255,1,1
+random_10_20,8,10,CHANNEL_FIFO,two at once,8,1,p1,0,29,p1,158,254,1,1
+random_10_20,9,18,CHANNEL_FIFO,two at once,9,0,p0,0,34,p0,232,335,1,1
+random_10_20,9,18,CHANNEL_FIFO,two at once,9,1,p1,0,35,p1,245,347,1,1
+random_10_20,10,14,CHANNEL_FIFO,two at once,10,0,p0,0,19,p0,79,141,1,1
+random_10_20,10,14,CHANNEL_FIFO,two at once,10,1,p1,0,38,p1,118,140,1,1
+random_10_20,11,20,CHANNEL_FIFO,two at once,11,0,p0,0,45,p0,368,536,1,1
+random_10_20,11,20,CHANNEL_FIFO,two at once,11,1,p1,0,44,p1,384,548,1,1
+random_10_20,12,11,CHANNEL_FIFO,two at once,12,0,p0,0,28,p0,103,129,1,1
+random_10_20,12,11,CHANNEL_FIFO,two at once,12,1,p1,0,16,p1,72,147,1,1
+random_10_20,13,14,CHANNEL_FIFO,two at once,13,0,p0,0,28,p0,194,316,1,2
+random_10_20,13,14,CHANNEL_FIFO,two at once,13,1,p1,0,28,p1,197,317,2,2
+random_10_20,14,12,CHANNEL_FIFO,two at once,14,0,p0,0,44,p0,223,254,1,1
+random_10_20,14,12,CHANNEL_FIFO,two at once,14,1,p1,0,33,p1,160,253,1,1
+random_10_20,15,15,CHANNEL_FIFO,two at once,15,0,p0,0,26,p0,134,218,1,1
+random_10_20,15,15,CHANNEL_FIFO,two at once,15,1,p1,0,39,p1,180,215,1,1
+random_10_20,16,19,CHANNEL_FIFO,two at once,16,0,p0,0,39,p0,262,344,1,1
+random_10_20,16,19,CHANNEL_FIFO,two at once,16,1,p1,0,33,p1,229,358,1,1
+random_10_20,17,20,CHANNEL_FIFO,two at once,17,0,p0,0,50,p0,393,448,1,1
+random_10_20,17,20,CHANNEL_FIFO,two at once,17,1,p1,0,38,p1,316,489,1,1
+random_10_20,18,11,CHANNEL_FIFO,two at once,18,0,p0,0,28,p0,140,212,1,1
+random_10_20,18,11,CHANNEL_FIFO,two at once,18,1,p1,0,30,p1,170,211,1,1
+random_10_20,19,13,CHANNEL_FIFO,two at once,19,0,p0,0,33,p0,256,389,1,1
+random_10_20,19,13,CHANNEL_FIFO,two at once,19,1,p1,0,37,p1,231,351,1,1
+random_10_20,20,17,CHANNEL_FIFO,two at once,20,0,p0,0,33,p0,302,510,1,1
+random_10_20,20,17,CHANNEL_FIFO,two at once,20,1,p1,0,45,p1,369,492,1,1
+random_10_20,21,19,CHANNEL_FIFO,two at once,21,0,p0,0,43,p0,361,560,1,1
+random_10_20,21,19,CHANNEL_FIFO,two at once,21,1,p1,0,55,p1,456,559,1,1
+random_10_20,22,18,CHANNEL_FIFO,two at once,22,0,p0,0,47,p0,404,562,1,1
+random_10_20,22,18,CHANNEL_FIFO,two at once,22,1,p1,0,48,p1,279,434,1,1
+random_10_20,23,17,CHANNEL_FIFO,two at once,23,0,p0,0,52,p0,386,465,1,1
+random_10_20,23,17,CHANNEL_FIFO,two at once,23,1,p1,0,36,p1,294,466,1,1
+random_10_20,24,17,CHANNEL_FIFO,two at once,24,0,p0,0,28,p0,174,277,1,1
+random_10_20,24,17,CHANNEL_FIFO,two at once,24,1,p1,0,39,p1,227,278,1,1
+random_10_20,0,13,CHANNEL_FIFO,"four at once, one node twice",0,0,p0,0,75,p0,489,623,1,1
+random_10_20,0,13,CHANNEL_FIFO,"four at once, one node twice",0,1,p1,0,43,p1,344,644,1,1
+random_10_20,0,13,CHANNEL_FIFO,"four at once, one node twice",0,2,p1,1,56,p1,426,636,1,1
+random_10_20,0,13,CHANNEL_FIFO,"four at once, one node twice",0,3,p6,0,90,p6,590,639,1,1
+random_10_20,1,19,CHANNEL_FIFO,"four at once, one node twice",1,0,p0,0,75,p0,634,890,1,1
+random_10_20,1,19,CHANNEL_FIFO,"four at once, one node twice",1,1,p1,0,64,p1,596,1010,1,1
+random_10_20,1,19,CHANNEL_FIFO,"four at once, one node twice",1,2,p1,1,90,p1,817,931,1,1
+random_10_20,1,19,CHANNEL_FIFO,"four at once, one node twice",1,3,p4,0,61,p4,601,1011,1,1
+random_10_20,2,20,CHANNEL_FIFO,"four at once, one node twice",2,0,p0,0,101,p0,1324,1855,1,2
+random_10_20,2,20,CHANNEL_FIFO,"four at once, one node twice",2,1,p1,0,77,p1,1078,1854,1,1
+random_10_20,2,20,CHANNEL_FIFO,"four at once, one node twice",2,2,p1,1,101,p1,1377,1851,2,2
+random_10_20,2,20,CHANNEL_FIFO,"four at once, one node twice",2,3,p1,2,123,p1,1659,1796,1,1
+random_10_20,3,12,CHANNEL_FIFO,"four at once, one node twice",3,0,p0,0,66,p0,457,531,1,1
+random_10_20,3,12,CHANNEL_FIFO,"four at once, one node twice",3,1,p1,1,53,p1,319,523,1,1
+random_10_20,3,12,CHANNEL_FIFO,"four at once, one node twice",3,2,p1,0,50,p1,315,535,1,1
+random_10_20,3,12,CHANNEL_FIFO,"four at once, one node twice",3,3,p3,0,62,p3,370,536,1,1
+random_10_20,4,15,CHANNEL_FIFO,"four at once, one node twice",4,0,p0,0,46,p0,407,690,1,1
+random_10_20,4,15,CHANNEL_FIFO,"four at once, one node twice",4,1,p1,0,57,p1,496,696,1,1
+random_10_20,4,15,CHANNEL_FIFO,"four at once, one node twice",4,2,p1,1,80,p1,647,692,1,1
+random_10_20,4,15,CHANNEL_FIFO,"four at once, one node twice",4,3,p3,0,54,p3,460,695,1,1
+random_10_20,5,13,CHANNEL_FIFO,"four at once, one node twice",5,0,p0,0,36,p0,194,226,1,1
+random_10_20,5,13,CHANNEL_FIFO,"four at once, one node twice",5,1,p1,1,37,p1,106,156,1,1
+random_10_20,5,13,CHANNEL_FIFO,"four at once, one node twice",5,2,p1,0,26,p1,148,231,1,1
+random_10_20,5,13,CHANNEL_FIFO,"four at once, one node twice",5,3,p9,0,33,p9,175,230,1,1
+random_10_20,6,12,CHANNEL_FIFO,"four at once, one node twice",6,0,p0,0,47,p0,309,539,1,1
+random_10_20,6,12,CHANNEL_FIFO,"four at once, one node twice",6,1,p1,0,55,p1,351,538,1,1
+random_10_20,6,12,CHANNEL_FIFO,"four at once, one node twice",6,2,p1,1,72,p1,477,518,1,1
+random_10_20,6,12,CHANNEL_FIFO,"four at once, one node twice",6,3,p9,0,57,p9,373,513,1,1
+random_10_20,7,12,CHANNEL_FIFO,"four at once, one node twice",7,0,p0,0,73,p0,521,800,1,1
+random_10_20,7,12,CHANNEL_FIFO,"four at once, one node twice",7,1,p1,0,93,p1,555,693,1,1
+random_10_20,7,12,CHANNEL_FIFO,"four at once, one node twice",7,2,p1,1,97,p1,471,576,1,1
+random_10_20,7,12,CHANNEL_FIFO,"four at once, one node twice",7,3,p5,0,59,p5,432,799,1,1
+random_10_20,8,10,CHANNEL_FIFO,"four at once, one node twice",8,0,p0,0,59,p0,440,508,1,1
+random_10_20,8,10,CHANNEL_FIFO,"four at once, one node twice",8,1,p1,1,63,p1,389,450,1,1
+random_10_20,8,10,CHANNEL_FIFO,"four at once, one node twice",8,2,p1,0,43,p1,307,509,1,1
+random_10_20,8,10,CHANNEL_FIFO,"four at once, one node twice",8,3,p3,0,42,p3,285,507,1,1
+random_10_20,9,18,CHANNEL_FIFO,"four at once, one node twice",9,0,p0,0,48,p0,454,788,1,1
+random_10_20,9,18,CHANNEL_FIFO,"four at once, one node twice",9,1,p1,0,65,p1,569,789,1,1
+random_10_20,9,18,CHANNEL_FIFO,"four at once, one node twice",9,2,p1,1,67,p1,569,784,1,1
+random_10_20,9,18,CHANNEL_FIFO,"four at once, one node twice",9,3,p14,0,81,p14,749,790,1,1
+random_10_20,10,14,CHANNEL_FIFO,"four at once, one node twice",10,0,p0,0,34,p0,173,283,1,1
+random_10_20,10,14,CHANNEL_FIFO,"four at once, one node twice",10,1,p1,0,39,p1,209,282,1,1
+random_10_20,10,14,CHANNEL_FIFO,"four at once, one node twice",10,2,p1,1,44,p1,199,263,1,1
+random_10_20,10,14,CHANNEL_FIFO,"four at once, one node twice",10,3,p9,0,43,p9,206,280,1,1
+random_10_20,11,20,CHANNEL_FIFO,"four at once, one node twice",11,0,p0,0,82,p0,749,1242,1,1
+random_10_20,11,20,CHANNEL_FIFO,"four at once, one node twice",11,1,p1,0,94,p1,861,1243,1,1
+random_10_20,11,20,CHANNEL_FIFO,"four at once, one node twice",11,2,p1,1,99,p1,888,1229,1,1
+random_10_20,11,20,CHANNEL_FIFO,"four at once, one node twice",11,3,p14,0,95,p14,858,1244,1,1
+random_10_20,12,11,CHANNEL_FIFO,"four at once, one node twice",12,0,p0,0,36,p0,222,288,1,1
+random_10_20,12,11,CHANNEL_FIFO,"four at once, one node twice",12,1,p1,1,33,p1,189,279,1,1
+random_10_20,12,11,CHANNEL_FIFO,"four at once, one node twice",12,2,p1,0,26,p1,176,289,1,1
+random_10_20,12,11,CHANNEL_FIFO,"four at once, one node twice",12,3,p7,0,48,p7,261,286,1,1
+random_10_20,13,14,CHANNEL_FIFO,"four at once, one node twice",13,0,p0,0,76,p0,518,555,1,1
+random_10_20,13,14,CHANNEL_FIFO,"four at once, one node twice",13,1,p1,0,45,p1,376,642,1,1
+random_10_20,13,14,CHANNEL_FIFO,"four at once, one node twice",13,2,p1,1,57,p1,354,534,1,1
+random_10_20,13,14,CHANNEL_FIFO,"four at once, one node twice",13,3,p4,0,46,p4,384,641,1,1
+random_10_20,14,12,CHANNEL_FIFO,"four at once, one node twice",14,0,p0,0,47,p0,315,537,1,1
+random_10_20,14,12,CHANNEL_FIFO,"four at once, one node twice",14,1,p1,1,67,p1,377,502,1,1
+random_10_20,14,12,CHANNEL_FIFO,"four at once, one node twice",14,2,p1,0,64,p1,387,536,1,1
+random_10_20,14,12,CHANNEL_FIFO,"four at once, one node twice",14,3,p1,2,74,p1,373,463,1,1
+random_10_20,15,15,CHANNEL_FIFO,"four at once, one node twice",15,0,p0,0,34,p0,204,438,1,1
+random_10_20,15,15,CHANNEL_FIFO,"four at once, one node twice",15,1,p1,1,70,p1,366,395,1,1
+random_10_20,15,15,CHANNEL_FIFO,"four at once, one node twice",15,2,p1,0,40,p1,209,408,1,1
+random_10_20,15,15,CHANNEL_FIFO,"four at once, one node twice",15,3,p3,0,48,p3,254,413,1,1
+random_10_20,16,19,CHANNEL_FIFO,"four at once, one node twice",16,0,p0,0,62,p0,509,749,1,1
+random_10_20,16,19,CHANNEL_FIFO,"four at once, one node twice",16,1,p1,1,71,p1,508,687,1,1
+random_10_20,16,19,CHANNEL_FIFO,"four at once, one node twice",16,2,p1,0,52,p1,436,760,1,1
+random_10_20,16,19,CHANNEL_FIFO,"four at once, one node twice",16,3,p11,0,88,p11,697,758,1,1
+random_10_20,17,20,CHANNEL_FIFO,"four at once, one node twice",17,0,p0,0,84,p0,750,899,1,1
+random_10_20,17,20,CHANNEL_FIFO,"four at once, one node twice",17,1,p1,1,66,p1,632,1010,1,1
+random_10_20,17,20,CHANNEL_FIFO,"four at once, one node twice",17,2,p1,0,64,p1,630,1014,1,1
+random_10_20,17,20,CHANNEL_FIFO,"four at once, one node twice",17,3,p16,0,86,p16,872,1002,1,1
+random_10_20,18,11,CHANNEL_FIFO,"four at once, one node twice",18,0,p0,0,73,p0,388,433,1,1
+random_10_20,18,11,CHANNEL_FIFO,"four at once, one node twice",18,1,p1,0,62,p1,323,432,1,1
+random_10_20,18,11,CHANNEL_FIFO,"four at once, one node twice",18,2,p1,1,65,p1,272,368,1,1
+random_10_20,18,11,CHANNEL_FIFO,"four at once, one node twice",18,3,p2,0,48,p2,256,420,1,1
+random_10_20,19,13,CHANNEL_FIFO,"four at once, one node twice",19,0,p0,0,80,p0,700,892,1,1
+random_10_20,19,13,CHANNEL_FIFO,"four at once, one node twice",19,1,p1,1,96,p1,776,844,1,1
+random_10_20,19,13,CHANNEL_FIFO,"four at once, one node twice",19,2,p1,0,65,p1,588,890,1,1
+random_10_20,19,13,CHANNEL_FIFO,"four at once, one node twice",19,3,p10,0,56,p10,491,891,1,1
+random_10_20,20,17,CHANNEL_FIFO,"four at once, one node twice",20,0,p0,0,97,p0,835,976,1,1
+random_10_20,20,17,CHANNEL_FIFO,"four at once, one node twice",20,1,p1,0,49,p1,547,1035,1,1
+random_10_20,20,17,CHANNEL_FIFO,"four at once, one node twice",20,2,p1,1,77,p1,726,1031,1,1
+random_10_20,20,17,CHANNEL_FIFO,"four at once, one node twice",20,3,p4,0,78,p4,689,989,1,1
+random_10_20,21,19,CHANNEL_FIFO,"four at once, one node twice",21,0,p0,0,101,p0,1129,1205,1,1
+random_10_20,21,19,CHANNEL_FIFO,"four at once, one node twice",21,1,p1,1,83,p1,893,1217,1,1
+random_10_20,21,19,CHANNEL_FIFO,"four at once, one node twice",21,2,p1,0,80,p1,832,1227,1,1
+random_10_20,21,19,CHANNEL_FIFO,"four at once, one node twice",21,3,p5,0,66,p5,707,1226,1,1
+random_10_20,22,18,CHANNEL_FIFO,"four at once, one node twice",22,0,p0,0,66,p0,766,1373,1,1
+random_10_20,22,18,CHANNEL_FIFO,"four at once, one node twice",22,1,p1,1,122,p1,1199,1270,1,1
+random_10_20,22,18,CHANNEL_FIFO,"four at once, one node twice",22,2,p1,0,105,p1,1058,1296,1,1
+random_10_20,22,18,CHANNEL_FIFO,"four at once, one node twice",22,3,p4,0,65,p4,812,1372,1,1
+random_10_20,23,17,CHANNEL_FIFO,"four at once, one node twice",23,0,p0,0,66,p0,603,1015,1,1
+random_10_20,23,17,CHANNEL_FIFO,"four at once, one node twice",23,1,p1,1,72,p1,650,967,1,1
+random_10_20,23,17,CHANNEL_FIFO,"four at once, one node twice",23,2,p1,0,69,p1,606,1013,1,1
+random_10_20,23,17,CHANNEL_FIFO,"four at once, one node twice",23,3,p9,0,65,p9,596,1014,1,1
+random_10_20,24,17,CHANNEL_FIFO,"four at once, one node twice",24,0,p0,0,41,p0,344,558,1,1
+random_10_20,24,17,CHANNEL_FIFO,"four at once, one node twice",24,1,p1,0,43,p1,322,539,1,1
+random_10_20,24,17,CHANNEL_FIFO,"four at once, one node twice",24,2,p1,1,57,p1,299,414,1,1
+random_10_20,24,17,CHANNEL_FIFO,"four at once, one node twice",24,3,p12,0,45,p12,393,559,1,1
+random_10_20,0,13,CHANNEL_FIFO,staggered,0,0,p9,0,68,p9,417,541,1,1
+random_10_20,0,13,CHANNEL_FIFO,staggered,0,1,p6,0,47,p6,368,599,1,1
+random_10_20,0,13,CHANNEL_FIFO,staggered,0,2,p0,0,71,p0,436,530,1,1
+random_10_20,0,13,CHANNEL_FIFO,staggered,0,3,p7,0,59,p7,325,501,1,1
+random_10_20,1,19,CHANNEL_FIFO,staggered,1,0,p4,0,60,p4,604,1006,1,1
+random_10_20,1,19,CHANNEL_FIFO,staggered,1,1,p16,0,71,p16,612,964,1,1
+random_10_20,1,19,CHANNEL_FIFO,staggered,1,2,p0,0,69,p0,377,731,1,1
+random_10_20,1,19,CHANNEL_FIFO,staggered,1,3,p5,0,67,p5,576,951,1,1
+random_10_20,2,20,CHANNEL_FIFO,staggered,2,0,p1,1,124,p1,1208,1371,1,1
+random_10_20,2,20,CHANNEL_FIFO,staggered,2,1,p3,0,125,p3,1440,1602,1,1
+random_10_20,2,20,CHANNEL_FIFO,staggered,2,2,p1,0,80,p1,1058,1729,1,1
+random_10_20,2,20,CHANNEL_FIFO,staggered,2,3,p8,0,100,p8,1204,1622,1,1
+random_10_20,3,12,CHANNEL_FIFO,staggered,3,0,p2,0,55,p2,359,512,1,1
+random_10_20,3,12,CHANNEL_FIFO,staggered,3,1,p11,0,67,p11,396,465,1,1
+random_10_20,3,12,CHANNEL_FIFO,staggered,3,2,p5,0,70,p5,387,471,1,1
+random_10_20,3,12,CHANNEL_FIFO,staggered,3,3,p3,0,37,p3,263,534,1,1
+random_10_20,4,15,CHANNEL_FIFO,staggered,4,0,p4,0,65,p4,404,672,1,1
+random_10_20,4,15,CHANNEL_FIFO,staggered,4,1,p8,0,79,p8,451,591,1,1
+random_10_20,4,15,CHANNEL_FIFO,staggered,4,2,p3,0,56,p3,410,702,1,1
+random_10_20,4,15,CHANNEL_FIFO,staggered,4,3,p11,0,100,p11,503,552,1,1
+random_10_20,5,13,CHANNEL_FIFO,staggered,5,0,p7,0,44,p7,141,199,1,1
+random_10_20,5,13,CHANNEL_FIFO,staggered,5,1,p9,0,30,p9,154,238,1,1
+random_10_20,5,13,CHANNEL_FIFO,staggered,5,2,p8,0,42,p8,134,191,1,1
+random_10_20,5,13,CHANNEL_FIFO,staggered,5,3,p2,0,37,p2,138,216,1,1
+random_10_20,6,12,CHANNEL_FIFO,staggered,6,0,p7,0,59,p7,318,487,1,1
+random_10_20,6,12,CHANNEL_FIFO,staggered,6,1,p8,0,67,p8,384,510,1,1
+random_10_20,6,12,CHANNEL_FIFO,staggered,6,2,p1,0,76,p1,282,351,1,1
+random_10_20,6,12,CHANNEL_FIFO,staggered,6,3,p9,0,37,p9,264,552,1,1
+random_10_20,7,12,CHANNEL_FIFO,staggered,7,0,p1,0,83,p1,639,724,1,1
+random_10_20,7,12,CHANNEL_FIFO,staggered,7,1,p5,0,52,p5,447,758,1,1
+random_10_20,7,12,CHANNEL_FIFO,staggered,7,2,p8,0,70,p8,537,728,1,1
+random_10_20,7,12,CHANNEL_FIFO,staggered,7,3,p2,0,82,p2,516,625,1,1
+random_10_20,8,10,CHANNEL_FIFO,staggered,8,0,p3,1,55,p3,325,515,1,1
+random_10_20,8,10,CHANNEL_FIFO,staggered,8,1,p0,0,74,p0,396,444,1,1
+random_10_20,8,10,CHANNEL_FIFO,staggered,8,2,p5,0,51,p5,283,517,2,2
+random_10_20,8,10,CHANNEL_FIFO,staggered,8,3,p3,0,51,p3,323,555,1,2
+random_10_20,9,18,CHANNEL_FIFO,staggered,9,0,p0,0,55,p0,440,758,1,1
+random_10_20,9,18,CHANNEL_FIFO,staggered,9,1,p10,0,64,p10,563,714,1,1
+random_10_20,9,18,CHANNEL_FIFO,staggered,9,2,p12,0,59,p12,513,774,1,1
+random_10_20,9,18,CHANNEL_FIFO,staggered,9,3,p14,0,50,p14,474,809,1,1
+random_10_20,10,14,CHANNEL_FIFO,staggered,10,0,p7,0,44,p7,162,239,1,1
+random_10_20,10,14,CHANNEL_FIFO,staggered,10,1,p9,0,39,p9,180,284,2,2
+random_10_20,10,14,CHANNEL_FIFO,staggered,10,2,p5,0,50,p5,197,246,1,1
+random_10_20,10,14,CHANNEL_FIFO,staggered,10,3,p1,0,39,p1,153,252,1,2
+random_10_20,11,20,CHANNEL_FIFO,staggered,11,0,p14,0,73,p14,738,1281,1,1
+random_10_20,11,20,CHANNEL_FIFO,staggered,11,1,p12,0,90,p12,816,1212,1,1
+random_10_20,11,20,CHANNEL_FIFO,staggered,11,2,p6,0,78,p6,714,1213,1,1
+random_10_20,11,20,CHANNEL_FIFO,staggered,11,3,p3,0,94,p3,572,794,1,1
+random_10_20,12,11,CHANNEL_FIFO,staggered,12,0,p9,0,45,p9,161,265,1,1
+random_10_20,12,11,CHANNEL_FIFO,staggered,12,1,p7,0,36,p7,182,295,1,1
+random_10_20,12,11,CHANNEL_FIFO,staggered,12,2,p1,0,47,p1,128,223,1,1
+random_10_20,12,11,CHANNEL_FIFO,staggered,12,3,p9,1,52,p9,183,256,1,1
+random_10_20,13,14,CHANNEL_FIFO,staggered,13,0,p4,0,51,p4,383,640,1,1
+random_10_20,13,14,CHANNEL_FIFO,staggered,13,1,p12,0,74,p12,557,621,1,1
+random_10_20,13,14,CHANNEL_FIFO,staggered,13,2,p11,0,67,p11,404,535,1,1
+random_10_20,13,14,CHANNEL_FIFO,staggered,13,3,p3,0,53,p3,346,578,1,1
+random_10_20,14,12,CHANNEL_FIFO,staggered,14,0,p1,0,49,p1,300,544,1,1
+random_10_20,14,12,CHANNEL_FIFO,staggered,14,1,p10,0,94,p10,325,351,1,1
+random_10_20,14,12,CHANNEL_FIFO,staggered,14,2,p9,0,55,p9,274,495,1,1
+random_10_20,14,12,CHANNEL_FIFO,staggered,14,3,p9,1,68,p9,371,491,1,1
+random_10_20,15,15,CHANNEL_FIFO,staggered,15,0,p12,0,51,p12,284,397,1,1
+random_10_20,15,15,CHANNEL_FIFO,staggered,15,1,p3,0,35,p3,260,438,1,1
+random_10_20,15,15,CHANNEL_FIFO,staggered,15,2,p8,0,46,p8,239,384,1,1
+random_10_20,15,15,CHANNEL_FIFO,staggered,15,3,p5,0,60,p5,310,391,1,1
+random_10_20,16,19,CHANNEL_FIFO,staggered,16,0,p2,0,67,p2,479,693,1,1
+random_10_20,16,19,CHANNEL_FIFO,staggered,16,1,p1,0,62,p1,459,679,1,1
+random_10_20,16,19,CHANNEL_FIFO,staggered,16,2,p9,0,64,p9,506,729,1,1
+random_10_20,16,19,CHANNEL_FIFO,staggered,16,3,p11,0,49,p11,427,761,1,1
+random_10_20,17,20,CHANNEL_FIFO,staggered,17,0,p3,0,62,p3,590,986,1,1
+random_10_20,17,20,CHANNEL_FIFO,staggered,17,1,p11,0,69,p11,693,993,1,1
+random_10_20,17,20,CHANNEL_FIFO,staggered,17,2,p6,0,88,p6,794,929,1,1
+random_10_20,17,20,CHANNEL_FIFO,staggered,17,3,p16,0,78,p16,748,1022,1,1
+random_10_20,18,11,CHANNEL_FIFO,staggered,18,0,p8,0,62,p8,246,446,1,1
+random_10_20,18,11,CHANNEL_FIFO,staggered,18,1,p2,0,67,p2,285,467,1,1
+random_10_20,18,11,CHANNEL_FIFO,staggered,18,2,p7,1,80,p7,300,381,1,1
+random_10_20,18,11,CHANNEL_FIFO,staggered,18,3,p7,0,77,p7,336,433,1,1
+random_10_20,19,13,CHANNEL_FIFO,staggered,19,0,p7,0,86,p7,584,730,2,2
+random_10_20,19,13,CHANNEL_FIFO,staggered,19,1,p10,0,62,p10,499,843,1,1
+random_10_20,19,13,CHANNEL_FIFO,staggered,19,2,p4,0,86,p4,618,779,1,2
+random_10_20,19,13,CHANNEL_FIFO,staggered,19,3,p8,0,72,p8,502,781,1,1
+random_10_20,20,17,CHANNEL_FIFO,staggered,20,0,p14,0,106,p14,778,839,1,1
+random_10_20,20,17,CHANNEL_FIFO,staggered,20,1,p7,0,86,p7,645,922,1,1
+random_10_20,20,17,CHANNEL_FIFO,staggered,20,2,p4,0,60,p4,575,1027,1,1
+random_10_20,20,17,CHANNEL_FIFO,staggered,20,3,p5,0,82,p5,648,947,1,1
+random_10_20,21,19,CHANNEL_FIFO,staggered,21,0,p5,0,89,p5,1014,1234,1,1
+random_10_20,21,19,CHANNEL_FIFO,staggered,21,1,p5,1,91,p5,976,1188,1,1
+random_10_20,21,19,CHANNEL_FIFO,staggered,21,2,p15,0,65,p15,724,1181,1,1
+random_10_20,21,19,CHANNEL_FIFO,staggered,21,3,p1,0,67,p1,498,1006,1,1
+random_10_20,22,18,CHANNEL_FIFO,staggered,22,0,p13,0,66,p13,699,1293,1,1
+random_10_20,22,18,CHANNEL_FIFO,staggered,22,1,p17,0,103,p17,1025,1265,1,1
+random_10_20,22,18,CHANNEL_FIFO,staggered,22,2,p3,0,106,p3,1087,1276,1,1
+random_10_20,22,18,CHANNEL_FIFO,staggered,22,3,p4,0,63,p4,767,1382,1,1
+random_10_20,23,17,CHANNEL_FIFO,staggered,23,0,p14,0,89,p14,671,958,1,1
+random_10_20,23,17,CHANNEL_FIFO,staggered,23,1,p12,0,106,p12,623,699,1,1
+random_10_20,23,17,CHANNEL_FIFO,staggered,23,2,p9,0,64,p9,575,1019,1,1
+random_10_20,23,17,CHANNEL_FIFO,staggered,23,3,p7,0,84,p7,593,903,1,1
+random_10_20,24,17,CHANNEL_FIFO,staggered,24,0,p11,0,49,p11,361,524,1,2
+random_10_20,24,17,CHANNEL_FIFO,staggered,24,1,p12,0,32,p12,281,574,1,1
+random_10_20,24,17,CHANNEL_FIFO,staggered,24,2,p14,0,49,p14,354,518,2,2
+random_10_20,24,17,CHANNEL_FIFO,staggered,24,3,p2,0,62,p2,383,471,1,1
+random_10_20,0,13,RANDOM,one,0,0,p0,0,24,p0,96,122,1,1
+random_10_20,1,19,RANDOM,one,1,0,p0,0,22,p0,152,205,1,1
+random_10_20,2,20,RANDOM,one,2,0,p0,0,32,p0,274,381,1,1
+random_10_20,3,12,RANDOM,one,3,0,p0,0,20,p0,82,120,1,1
+random_10_20,4,15,RANDOM,one,4,0,p0,0,24,p0,106,153,1,1
+random_10_20,5,13,RANDOM,one,5,0,p0,0,17,p0,41,57,1,1
+random_10_20,6,12,RANDOM,one,6,0,p0,0,19,p0,82,111,1,1
+random_10_20,7,12,RANDOM,one,7,0,p0,0,23,p0,120,147,1,1
+random_10_20,8,10,RANDOM,one,8,0,p0,0,21,p0,82,98,1,1
+random_10_20,9,18,RANDOM,one,9,0,p0,0,25,p0,122,168,1,1
+random_10_20,10,14,RANDOM,one,10,0,p0,0,19,p0,48,69,1,1
+random_10_20,11,20,RANDOM,one,11,0,p0,0,31,p0,190,261,1,1
+random_10_20,12,11,RANDOM,one,12,0,p0,0,18,p0,47,72,1,1
+random_10_20,13,14,RANDOM,one,13,0,p0,0,25,p0,98,127,1,1
+random_10_20,14,12,RANDOM,one,14,0,p0,0,25,p0,83,109,1,1
+random_10_20,15,15,RANDOM,one,15,0,p0,0,22,p0,70,99,1,1
+random_10_20,16,19,RANDOM,one,16,0,p0,0,26,p0,116,173,1,1
+random_10_20,17,20,RANDOM,one,17,0,p0,0,25,p0,160,225,1,1
+random_10_20,18,11,RANDOM,one,18,0,p0,0,19,p0,70,103,1,1
+random_10_20,19,13,RANDOM,one,19,0,p0,0,23,p0,128,198,1,1
+random_10_20,20,17,RANDOM,one,20,0,p0,0,26,p0,154,186,1,1
+random_10_20,21,19,RANDOM,one,21,0,p0,0,24,p0,182,268,1,1
+random_10_20,22,18,RANDOM,one,22,0,p0,0,27,p0,202,268,1,1
+random_10_20,23,17,RANDOM,one,23,0,p0,0,25,p0,150,194,1,1
+random_10_20,24,17,RANDOM,one,24,0,p0,0,28,p0,89,124,1,1
+random_10_20,0,13,RANDOM,two at once,0,0,p0,0,44,p0,187,295,1,1
+random_10_20,0,13,RANDOM,two at once,0,1,p1,0,52,p1,248,296,1,1
+random_10_20,1,19,RANDOM,two at once,1,0,p0,0,47,p0,415,455,1,1
+random_10_20,1,19,RANDOM,two at once,1,1,p1,0,36,p1,297,454,1,1
+random_10_20,2,20,RANDOM,two at once,2,0,p0,0,50,p0,545,840,1,1
+random_10_20,2,20,RANDOM,two at once,2,1,p1,0,66,p1,713,781,1,1
+random_10_20,3,12,RANDOM,two at once,3,0,p0,0,29,p0,164,227,1,1
+random_10_20,3,12,RANDOM,two at once,3,1,p1,0,27,p1,165,226,1,1
+random_10_20,4,15,RANDOM,two at once,4,0,p0,0,42,p0,279,328,1,1
+random_10_20,4,15,RANDOM,two at once,4,1,p1,0,32,p1,206,324,1,1
+random_10_20,5,13,RANDOM,two at once,5,0,p0,0,27,p0,98,114,1,1
+random_10_20,5,13,RANDOM,two at once,5,1,p1,0,22,p1,79,115,1,1
+random_10_20,6,12,RANDOM,two at once,6,0,p0,0,27,p0,160,254,1,1
+random_10_20,6,12,RANDOM,two at once,6,1,p1,0,32,p1,178,253,1,1
+random_10_20,7,12,RANDOM,two at once,7,0,p0,0,34,p0,253,352,1,2
+random_10_20,7,12,RANDOM,two at once,7,1,p1,0,34,p1,239,354,2,2
+random_10_20,8,10,RANDOM,two at once,8,0,p0,0,38,p0,165,212,1,1
+random_10_20,8,10,RANDOM,two at once,8,1,p1,0,36,p1,163,211,1,1
+random_10_20,9,18,RANDOM,two at once,9,0,p0,0,37,p0,233,362,1,2
+random_10_20,9,18,RANDOM,two at once,9,1,p1,0,37,p1,244,374,2,2
+random_10_20,10,14,RANDOM,two at once,10,0,p0,0,30,p0,94,141,1,1
+random_10_20,10,14,RANDOM,two at once,10,1,p1,0,35,p1,115,140,1,1
+random_10_20,11,20,RANDOM,two at once,11,0,p0,0,47,p0,455,562,1,1
+random_10_20,11,20,RANDOM,two at once,11,1,p1,0,42,p1,379,574,1,1
+random_10_20,12,11,RANDOM,two at once,12,0,p0,0,30,p0,96,129,1,1
+random_10_20,12,11,RANDOM,two at once,12,1,p1,0,24,p1,91,147,1,1
+random_10_20,13,14,RANDOM,two at once,13,0,p0,0,32,p0,211,273,1,1
+random_10_20,13,14,RANDOM,two at once,13,1,p1,0,29,p1,194,274,1,1
+random_10_20,14,12,RANDOM,two at once,14,0,p0,0,39,p0,184,256,1,1
+random_10_20,14,12,RANDOM,two at once,14,1,p1,0,34,p1,161,255,1,1
+random_10_20,15,15,RANDOM,two at once,15,0,p0,0,24,p0,136,222,1,1
+random_10_20,15,15,RANDOM,two at once,15,1,p1,0,30,p1,170,219,1,1
+random_10_20,16,19,RANDOM,two at once,16,0,p0,0,39,p0,290,354,1,1
+random_10_20,16,19,RANDOM,two at once,16,1,p1,0,26,p1,220,368,1,1
+random_10_20,17,20,RANDOM,two at once,17,0,p0,0,49,p0,343,443,1,1
+random_10_20,17,20,RANDOM,two at once,17,1,p1,0,41,p1,318,484,1,1
+random_10_20,18,11,RANDOM,two at once,18,0,p0,0,27,p0,132,213,1,1
+random_10_20,18,11,RANDOM,two at once,18,1,p1,0,37,p1,177,212,1,1
+random_10_20,19,13,RANDOM,two at once,19,0,p0,0,36,p0,254,366,1,1
+random_10_20,19,13,RANDOM,two at once,19,1,p1,0,37,p1,219,328,1,1
+random_10_20,20,17,RANDOM,two at once,20,0,p0,0,41,p0,305,460,1,1
+random_10_20,20,17,RANDOM,two at once,20,1,p1,0,47,p1,339,442,1,1
+random_10_20,21,19,RANDOM,two at once,21,0,p0,0,45,p0,362,547,1,1
+random_10_20,21,19,RANDOM,two at once,21,1,p1,0,57,p1,470,546,1,1
+random_10_20,22,18,RANDOM,two at once,22,0,p0,0,45,p0,395,632,1,1
+random_10_20,22,18,RANDOM,two at once,22,1,p1,0,66,p1,442,504,1,1
+random_10_20,23,17,RANDOM,two at once,23,0,p0,0,53,p0,413,463,1,1
+random_10_20,23,17,RANDOM,two at once,23,1,p1,0,34,p1,289,464,1,1
+random_10_20,24,17,RANDOM,two at once,24,0,p0,0,23,p0,171,272,1,1
+random_10_20,24,17,RANDOM,two at once,24,1,p1,0,29,p1,229,273,1,1
+random_10_20,0,13,RANDOM,"four at once, one node twice",0,0,p0,0,69,p0,415,529,1,2
+random_10_20,0,13,RANDOM,"four at once, one node twice",0,1,p1,0,43,p1,336,612,1,1
+random_10_20,0,13,RANDOM,"four at once, one node twice",0,2,p1,1,64,p1,440,604,1,1
+random_10_20,0,13,RANDOM,"four at once, one node twice",0,3,p6,0,69,p6,467,607,2,2
+random_10_20,1,19,RANDOM,"four at once, one node twice",1,0,p0,0,96,p0,661,834,1,1
+random_10_20,1,19,RANDOM,"four at once, one node twice",1,1,p1,0,65,p1,592,1002,1,1
+random_10_20,1,19,RANDOM,"four at once, one node twice",1,2,p1,1,110,p1,865,925,1,1
+random_10_20,1,19,RANDOM,"four at once, one node twice",1,3,p4,0,68,p4,594,1003,1,1
+random_10_20,2,20,RANDOM,"four at once, one node twice",2,0,p0,0,119,p0,1372,1666,1,2
+random_10_20,2,20,RANDOM,"four at once, one node twice",2,1,p1,0,94,p1,1080,1665,1,1
+random_10_20,2,20,RANDOM,"four at once, one node twice",2,2,p1,1,96,p1,1091,1662,1,1
+random_10_20,2,20,RANDOM,"four at once, one node twice",2,3,p1,2,119,p1,811,1029,2,2
+random_10_20,3,12,RANDOM,"four at once, one node twice",3,0,p0,0,54,p0,334,481,1,1
+random_10_20,3,12,RANDOM,"four at once, one node twice",3,1,p1,1,55,p1,319,473,1,1
+random_10_20,3,12,RANDOM,"four at once, one node twice",3,2,p1,0,53,p1,324,485,1,1
+random_10_20,3,12,RANDOM,"four at once, one node twice",3,3,p3,0,63,p3,394,486,1,1
+random_10_20,4,15,RANDOM,"four at once, one node twice",4,0,p0,0,61,p0,496,663,1,1
+random_10_20,4,15,RANDOM,"four at once, one node twice",4,1,p1,0,46,p1,393,669,1,1
+random_10_20,4,15,RANDOM,"four at once, one node twice",4,2,p1,1,63,p1,497,665,1,1
+random_10_20,4,15,RANDOM,"four at once, one node twice",4,3,p3,0,64,p3,538,668,1,1
+random_10_20,5,13,RANDOM,"four at once, one node twice",5,0,p0,0,44,p0,154,226,1,1
+random_10_20,5,13,RANDOM,"four at once, one node twice",5,1,p1,1,53,p1,103,146,1,2
+random_10_20,5,13,RANDOM,"four at once, one node twice",5,2,p1,0,51,p1,181,231,1,1
+random_10_20,5,13,RANDOM,"four at once, one node twice",5,3,p9,0,53,p9,170,230,2,2
+random_10_20,6,12,RANDOM,"four at once, one node twice",6,0,p0,0,49,p0,324,507,1,1
+random_10_20,6,12,RANDOM,"four at once, one node twice",6,1,p1,0,45,p1,327,506,1,1
+random_10_20,6,12,RANDOM,"four at once, one node twice",6,2,p1,1,59,p1,354,486,1,1
+random_10_20,6,12,RANDOM,"four at once, one node twice",6,3,p9,0,50,p9,237,403,1,1
+random_10_20,7,12,RANDOM,"four at once, one node twice",7,0,p0,0,58,p0,479,766,1,1
+random_10_20,7,12,RANDOM,"four at once, one node twice",7,1,p1,0,61,p1,364,658,1,1
+random_10_20,7,12,RANDOM,"four at once, one node twice",7,2,p1,1,83,p1,506,648,1,1
+random_10_20,7,12,RANDOM,"four at once, one node twice",7,3,p5,0,71,p5,546,765,1,1
+random_10_20,8,10,RANDOM,"four at once, one node twice",8,0,p0,0,58,p0,397,531,1,1
+random_10_20,8,10,RANDOM,"four at once, one node twice",8,1,p1,1,61,p1,331,470,1,1
+random_10_20,8,10,RANDOM,"four at once, one node twice",8,2,p1,0,59,p1,390,532,1,1
+random_10_20,8,10,RANDOM,"four at once, one node twice",8,3,p3,0,47,p3,313,530,1,1
+random_10_20,9,18,RANDOM,"four at once, one node twice",9,0,p0,0,55,p0,565,791,1,1
+random_10_20,9,18,RANDOM,"four at once, one node twice",9,1,p1,0,45,p1,473,792,1,1
+random_10_20,9,18,RANDOM,"four at once, one node twice",9,2,p1,1,48,p1,482,787,1,1
+random_10_20,9,18,RANDOM,"four at once, one node twice",9,3,p14,0,60,p14,657,793,1,1
+random_10_20,10,14,RANDOM,"four at once, one node twice",10,0,p0,0,26,p0,172,283,1,1
+random_10_20,10,14,RANDOM,"four at once, one node twice",10,1,p1,0,46,p1,212,282,1,1
+random_10_20,10,14,RANDOM,"four at once, one node twice",10,2,p1,1,48,p1,207,263,1,1
+random_10_20,10,14,RANDOM,"four at once, one node twice",10,3,p9,0,44,p9,211,280,1,1
+random_10_20,11,20,RANDOM,"four at once, one node twice",11,0,p0,0,102,p0,1026,1267,1,1
+random_10_20,11,20,RANDOM,"four at once, one node twice",11,1,p1,0,80,p1,748,1268,1,1
+random_10_20,11,20,RANDOM,"four at once, one node twice",11,2,p1,1,83,p1,694,1145,1,1
+random_10_20,11,20,RANDOM,"four at once, one node twice",11,3,p14,0,136,p14,1216,1269,1,1
+random_10_20,12,11,RANDOM,"four at once, one node twice",12,0,p0,0,37,p0,188,292,1,1
+random_10_20,12,11,RANDOM,"four at once, one node twice",12,1,p1,1,49,p1,229,283,1,1
+random_10_20,12,11,RANDOM,"four at once, one node twice",12,2,p1,0,32,p1,173,293,1,1
+random_10_20,12,11,RANDOM,"four at once, one node twice",12,3,p7,0,55,p7,257,290,1,1
+random_10_20,13,14,RANDOM,"four at once, one node twice",13,0,p0,0,90,p0,394,429,1,1
+random_10_20,13,14,RANDOM,"four at once, one node twice",13,1,p1,0,51,p1,373,643,1,1
+random_10_20,13,14,RANDOM,"four at once, one node twice",13,2,p1,1,58,p1,359,565,1,1
+random_10_20,13,14,RANDOM,"four at once, one node twice",13,3,p4,0,53,p4,392,642,1,1
+random_10_20,14,12,RANDOM,"four at once, one node twice",14,0,p0,0,48,p0,279,561,1,1
+random_10_20,14,12,RANDOM,"four at once, one node twice",14,1,p1,1,79,p1,375,526,1,1
+random_10_20,14,12,RANDOM,"four at once, one node twice",14,2,p1,0,76,p1,389,560,1,1
+random_10_20,14,12,RANDOM,"four at once, one node twice",14,3,p1,2,81,p1,351,494,1,1
+random_10_20,15,15,RANDOM,"four at once, one node twice",15,0,p0,0,33,p0,209,445,1,1
+random_10_20,15,15,RANDOM,"four at once, one node twice",15,1,p1,1,69,p1,337,402,1,1
+random_10_20,15,15,RANDOM,"four at once, one node twice",15,2,p1,0,67,p1,336,415,1,1
+random_10_20,15,15,RANDOM,"four at once, one node twice",15,3,p3,0,45,p3,272,420,1,1
+random_10_20,16,19,RANDOM,"four at once, one node twice",16,0,p0,0,62,p0,474,723,1,1
+random_10_20,16,19,RANDOM,"four at once, one node twice",16,1,p1,1,60,p1,390,653,1,1
+random_10_20,16,19,RANDOM,"four at once, one node twice",16,2,p1,0,57,p1,461,734,1,1
+random_10_20,16,19,RANDOM,"four at once, one node twice",16,3,p11,0,55,p11,458,732,1,1
+random_10_20,17,20,RANDOM,"four at once, one node twice",17,0,p0,0,72,p0,641,963,1,1
+random_10_20,17,20,RANDOM,"four at once, one node twice",17,1,p1,1,76,p1,748,1082,1,1
+random_10_20,17,20,RANDOM,"four at once, one node twice",17,2,p1,0,56,p1,607,1086,1,1
+random_10_20,17,20,RANDOM,"four at once, one node twice",17,3,p16,0,94,p16,979,1074,1,1
+random_10_20,18,11,RANDOM,"four at once, one node twice",18,0,p0,0,51,p0,286,460,1,1
+random_10_20,18,11,RANDOM,"four at once, one node twice",18,1,p1,0,46,p1,263,459,1,1
+random_10_20,18,11,RANDOM,"four at once, one node twice",18,2,p1,1,78,p1,231,261,1,1
+random_10_20,18,11,RANDOM,"four at once, one node twice",18,3,p2,0,63,p2,343,447,1,1
+random_10_20,19,13,RANDOM,"four at once, one node twice",19,0,p0,0,99,p0,822,851,1,1
+random_10_20,19,13,RANDOM,"four at once, one node twice",19,1,p1,1,63,p1,506,833,1,1
+random_10_20,19,13,RANDOM,"four at once, one node twice",19,2,p1,0,61,p1,503,849,1,1
+random_10_20,19,13,RANDOM,"four at once, one node twice",19,3,p10,0,80,p10,654,850,1,1
+random_10_20,20,17,RANDOM,"four at once, one node twice",20,0,p0,0,64,p0,504,861,1,1
+random_10_20,20,17,RANDOM,"four at once, one node twice",20,1,p1,0,77,p1,708,964,1,1
+random_10_20,20,17,RANDOM,"four at once, one node twice",20,2,p1,1,79,p1,725,960,1,1
+random_10_20,20,17,RANDOM,"four at once, one node twice",20,3,p4,0,76,p4,686,909,1,1
+random_10_20,21,19,RANDOM,"four at once, one node twice",21,0,p0,0,65,p0,681,1191,1,1
+random_10_20,21,19,RANDOM,"four at once, one node twice",21,1,p1,1,98,p1,998,1203,1,1
+random_10_20,21,19,RANDOM,"four at once, one node twice",21,2,p1,0,82,p1,846,1213,1,1
+random_10_20,21,19,RANDOM,"four at once, one node twice",21,3,p5,0,111,p5,1124,1212,1,1
+random_10_20,22,18,RANDOM,"four at once, one node twice",22,0,p0,0,76,p0,793,1403,1,1
+random_10_20,22,18,RANDOM,"four at once, one node twice",22,1,p1,1,121,p1,1005,1116,1,1
+random_10_20,22,18,RANDOM,"four at once, one node twice",22,2,p1,0,90,p1,904,1350,1,1
+random_10_20,22,18,RANDOM,"four at once, one node twice",22,3,p4,0,89,p4,934,1402,1,1
+random_10_20,23,17,RANDOM,"four at once, one node twice",23,0,p0,0,65,p0,660,961,1,1
+random_10_20,23,17,RANDOM,"four at once, one node twice",23,1,p1,1,91,p1,686,819,1,1
+random_10_20,23,17,RANDOM,"four at once, one node twice",23,2,p1,0,89,p1,814,959,1,1
+random_10_20,23,17,RANDOM,"four at once, one node twice",23,3,p9,0,62,p9,583,960,1,1
+random_10_20,24,17,RANDOM,"four at once, one node twice",24,0,p0,0,51,p0,354,550,1,1
+random_10_20,24,17,RANDOM,"four at once, one node twice",24,1,p1,0,50,p1,332,531,1,1
+random_10_20,24,17,RANDOM,"four at once, one node twice",24,2,p1,1,57,p1,187,350,1,1
+random_10_20,24,17,RANDOM,"four at once, one node twice",24,3,p12,0,46,p12,365,551,1,1
+random_10_20,0,13,RANDOM,staggered,0,0,p9,0,71,p9,403,558,1,1
+random_10_20,0,13,RANDOM,staggered,0,1,p6,0,49,p6,356,616,1,1
+random_10_20,0,13,RANDOM,staggered,0,2,p0,0,66,p0,388,547,1,1
+random_10_20,0,13,RANDOM,staggered,0,3,p7,0,69,p7,301,453,1,1
+random_10_20,1,19,RANDOM,staggered,1,0,p4,0,82,p4,726,934,1,1
+random_10_20,1,19,RANDOM,staggered,1,1,p16,0,79,p16,615,892,1,1
+random_10_20,1,19,RANDOM,staggered,1,2,p0,0,77,p0,369,658,1,1
+random_10_20,1,19,RANDOM,staggered,1,3,p5,0,67,p5,543,879,1,1
+random_10_20,2,20,RANDOM,staggered,2,0,p1,1,97,p1,689,1322,1,1
+random_10_20,2,20,RANDOM,staggered,2,1,p3,0,128,p3,1616,1708,1,1
+random_10_20,2,20,RANDOM,staggered,2,2,p1,0,95,p1,1197,1835,1,1
+random_10_20,2,20,RANDOM,staggered,2,3,p8,0,90,p8,986,1728,1,1
+random_10_20,3,12,RANDOM,staggered,3,0,p2,0,57,p2,341,514,1,1
+random_10_20,3,12,RANDOM,staggered,3,1,p11,0,71,p11,369,467,1,1
+random_10_20,3,12,RANDOM,staggered,3,2,p5,0,78,p5,442,473,1,1
+random_10_20,3,12,RANDOM,staggered,3,3,p3,0,48,p3,304,536,1,1
+random_10_20,4,15,RANDOM,staggered,4,0,p4,0,72,p4,446,665,1,1
+random_10_20,4,15,RANDOM,staggered,4,1,p8,0,104,p8,559,596,1,1
+random_10_20,4,15,RANDOM,staggered,4,2,p3,0,59,p3,396,695,1,1
+random_10_20,4,15,RANDOM,staggered,4,3,p11,0,93,p11,494,612,1,1
+random_10_20,5,13,RANDOM,staggered,5,0,p7,0,43,p7,135,199,1,1
+random_10_20,5,13,RANDOM,staggered,5,1,p9,0,31,p9,154,238,1,1
+random_10_20,5,13,RANDOM,staggered,5,2,p8,0,45,p8,164,191,1,1
+random_10_20,5,13,RANDOM,staggered,5,3,p2,0,39,p2,139,216,1,1
+random_10_20,6,12,RANDOM,staggered,6,0,p7,0,62,p7,313,447,1,2
+random_10_20,6,12,RANDOM,staggered,6,1,p8,0,62,p8,324,476,2,2
+random_10_20,6,12,RANDOM,staggered,6,2,p1,0,77,p1,268,319,1,1
+random_10_20,6,12,RANDOM,staggered,6,3,p9,0,46,p9,287,518,1,1
+random_10_20,7,12,RANDOM,staggered,7,0,p1,0,62,p1,437,739,1,1
+random_10_20,7,12,RANDOM,staggered,7,1,p5,0,81,p5,618,773,1,1
+random_10_20,7,12,RANDOM,staggered,7,2,p8,0,72,p8,531,743,1,1
+random_10_20,7,12,RANDOM,staggered,7,3,p2,0,68,p2,358,580,1,1
+random_10_20,8,10,RANDOM,staggered,8,0,p3,1,51,p3,294,489,1,1
+random_10_20,8,10,RANDOM,staggered,8,1,p0,0,71,p0,225,308,1,1
+random_10_20,8,10,RANDOM,staggered,8,2,p5,0,67,p5,405,491,1,1
+random_10_20,8,10,RANDOM,staggered,8,3,p3,0,49,p3,318,529,1,1
+random_10_20,9,18,RANDOM,staggered,9,0,p0,0,51,p0,424,728,1,1
+random_10_20,9,18,RANDOM,staggered,9,1,p10,0,50,p10,442,681,1,1
+random_10_20,9,18,RANDOM,staggered,9,2,p12,0,66,p12,529,744,1,1
+random_10_20,9,18,RANDOM,staggered,9,3,p14,0,56,p14,550,779,1,1
+random_10_20,10,14,RANDOM,staggered,10,0,p7,0,52,p7,168,239,1,1
+random_10_20,10,14,RANDOM,staggered,10,1,p9,0,35,p9,148,284,1,1
+random_10_20,10,14,RANDOM,staggered,10,2,p5,0,64,p5,212,246,1,1
+random_10_20,10,14,RANDOM,staggered,10,3,p1,0,50,p1,173,252,1,1
+random_10_20,11,20,RANDOM,staggered,11,0,p14,0,76,p14,739,1241,1,1
+random_10_20,11,20,RANDOM,staggered,11,1,p12,0,110,p12,948,1172,1,1
+random_10_20,11,20,RANDOM,staggered,11,2,p6,0,115,p6,983,1173,1,1
+random_10_20,11,20,RANDOM,staggered,11,3,p3,0,100,p3,454,791,1,1
+random_10_20,12,11,RANDOM,staggered,12,0,p9,0,67,p9,214,263,1,1
+random_10_20,12,11,RANDOM,staggered,12,1,p7,0,53,p7,187,293,1,1
+random_10_20,12,11,RANDOM,staggered,12,2,p1,0,46,p1,97,220,1,1
+random_10_20,12,11,RANDOM,staggered,12,3,p9,1,70,p9,209,254,1,1
+random_10_20,13,14,RANDOM,staggered,13,0,p4,0,54,p4,336,656,1,1
+random_10_20,13,14,RANDOM,staggered,13,1,p12,0,52,p12,363,637,1,1
+random_10_20,13,14,RANDOM,staggered,13,2,p11,0,73,p11,341,477,1,1
+random_10_20,13,14,RANDOM,staggered,13,3,p11,1,92,p11,426,472,1,1
+random_10_20,14,12,RANDOM,staggered,14,0,p1,0,46,p1,322,524,1,1
+random_10_20,14,12,RANDOM,staggered,14,1,p10,0,54,p10,170,350,1,1
+random_10_20,14,12,RANDOM,staggered,14,2,p9,0,56,p9,304,475,1,1
+random_10_20,14,12,RANDOM,staggered,14,3,p9,1,58,p9,330,471,1,1
+random_10_20,15,15,RANDOM,staggered,15,0,p12,0,50,p12,248,394,1,1
+random_10_20,15,15,RANDOM,staggered,15,1,p3,0,51,p3,264,435,1,1
+random_10_20,15,15,RANDOM,staggered,15,2,p8,0,60,p8,259,381,1,1
+random_10_20,15,15,RANDOM,staggered,15,3,p5,0,72,p5,346,388,1,1
+random_10_20,16,19,RANDOM,staggered,16,0,p2,0,66,p2,529,668,1,1
+random_10_20,16,19,RANDOM,staggered,16,1,p1,0,53,p1,368,653,1,1
+random_10_20,16,19,RANDOM,staggered,16,2,p9,0,73,p9,599,701,1,1
+random_10_20,16,19,RANDOM,staggered,16,3,p11,0,62,p11,520,733,1,1
+random_10_20,17,20,RANDOM,staggered,17,0,p3,0,64,p3,583,973,1,1
+random_10_20,17,20,RANDOM,staggered,17,1,p11,0,90,p11,735,980,1,1
+random_10_20,17,20,RANDOM,staggered,17,2,p1,0,89,p1,561,781,1,1
+random_10_20,17,20,RANDOM,staggered,17,3,p16,0,91,p16,766,1009,1,1
+random_10_20,18,11,RANDOM,staggered,18,0,p8,0,94,p8,412,442,1,1
+random_10_20,18,11,RANDOM,staggered,18,1,p2,0,50,p2,252,463,1,1
+random_10_20,18,11,RANDOM,staggered,18,2,p7,1,72,p7,262,392,1,1
+random_10_20,18,11,RANDOM,staggered,18,3,p7,0,70,p7,285,429,1,1
+random_10_20,19,13,RANDOM,staggered,19,0,p7,0,70,p7,339,711,1,1
+random_10_20,19,13,RANDOM,staggered,19,1,p10,0,83,p10,601,865,1,1
+random_10_20,19,13,RANDOM,staggered,19,2,p4,0,91,p4,603,801,1,1
+random_10_20,19,13,RANDOM,staggered,19,3,p8,0,117,p8,763,803,1,1
+random_10_20,20,17,RANDOM,staggered,20,0,p14,0,90,p14,450,646,1,1
+random_10_20,20,17,RANDOM,staggered,20,1,p7,0,96,p7,733,877,1,1
+random_10_20,20,17,RANDOM,staggered,20,2,p4,0,73,p4,604,982,1,1
+random_10_20,20,17,RANDOM,staggered,20,3,p5,0,85,p5,620,902,1,1
+random_10_20,21,19,RANDOM,staggered,21,0,p5,0,68,p5,715,1243,1,1
+random_10_20,21,19,RANDOM,staggered,21,1,p5,1,71,p5,681,1197,1,1
+random_10_20,21,19,RANDOM,staggered,21,2,p15,0,82,p15,835,1190,1,1
+random_10_20,21,19,RANDOM,staggered,21,3,p1,0,103,p1,887,1020,1,1
+random_10_20,22,18,RANDOM,staggered,22,0,p13,0,88,p13,836,1283,1,1
+random_10_20,22,18,RANDOM,staggered,22,1,p17,0,73,p17,464,1042,1,1
+random_10_20,22,18,RANDOM,staggered,22,2,p3,0,135,p3,1189,1266,1,1
+random_10_20,22,18,RANDOM,staggered,22,3,p4,0,91,p4,967,1372,1,1
+random_10_20,23,17,RANDOM,staggered,23,0,p14,0,88,p14,732,958,1,1
+random_10_20,23,17,RANDOM,staggered,23,1,p12,0,70,p12,440,865,1,1
+random_10_20,23,17,RANDOM,staggered,23,2,p9,0,68,p9,592,1019,1,1
+random_10_20,23,17,RANDOM,staggered,23,3,p7,0,108,p7,834,903,1,1
+random_10_20,24,17,RANDOM,staggered,24,0,p11,0,65,p11,405,501,1,1
+random_10_20,24,17,RANDOM,staggered,24,1,p12,0,32,p12,251,551,1,1
+random_10_20,24,17,RANDOM,staggered,24,2,p14,0,61,p14,371,495,1,1
+random_10_20,24,17,RANDOM,staggered,24,3,p2,0,54,p2,308,447,1,1

@@ -223,6 +223,26 @@ SEND (надсилання) або RECEIVE (отримання). Вузол го
 Для прогону загалом є `observer.max_pending_by_node` (найбільша кількість
 незафіксованих записів у кожному вузлі) і `observer.max_pending_by_step`.
 
+## Серії надійного обчислення й величини розділу 3
+
+`reliable_series.py` проганяє серію: 2 режими скриньки × 4 набори запитів
+(`SCENARIOS` з `tests/test_ledger.py`) × 25 seed, спостерігач у режимі strict.
+Граф — граф табл. 2.2, будь-який зв'язний граф (`--edges`, `--topology`) або
+окремий випадковий зв'язний граф для кожного seed (`--random-graphs`). Звіти
+трьох серій — `results/reliable_series_*.md`.
+
+`reliable_metrics.py` вимірює на тих самих 600 прогонах вісім величин
+розділу 3 (`simulator/metrics.py`). Величини обчислюються після прогону лише з
+журналу, тож на прогін не впливають. Перед записом скрипт звіряє прогони зі
+звітами серій: кількість прогонів, подій і порушень, а для випадкових серій —
+граф і кількість подій кожного seed. Якщо хоч одне число не збігається, він
+нічого не записує. Звіти — `results/reliable_metrics_*.md`, по рядку на прогін —
+`results/reliable_metrics_runs.csv`, по рядку на запит —
+`results/reliable_metrics_requests.csv`.
+
+Величина 1 рахується від отримання запиту вузлом, а `steps_to_decide`
+спостерігача — від надсилання запиту клієнтом, тому вони різняться.
+
 ## Збої (заглушки)
 
 - `FaultModel.is_lost`, `FaultModel.delay` — втрата й затримка повідомлення.
@@ -243,10 +263,13 @@ simulator/
   scenario.py     ClientRequest, after_commit_by, simultaneous
   scheduler.py    Scheduler
   observer.py     Observer: перевірки 1–6, метрики
+  metrics.py      величини розділу 3 з журналу прогону
   report.py       таблиці Markdown / CSV
   topologies.py   граф рис. 3, кільце, зірка, дерево, повний, випадковий зв'язний
   simulation.py   simulate(): зібрати все й запустити
 run_example.py    прогін-приклад для дисертації
+reliable_series.py   серії перевірок у надійному обчисленні
+reliable_metrics.py  величини розділу 3 у трьох серіях надійного обчислення
 tests/            pytest
 docs/TASK.md      специфікація задачі (промпт, за яким написано симулятор)
 docs/IMPROVEMENTS.md  відкладені покращення (тести, спостерігач, експерименти)
