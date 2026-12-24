@@ -19,7 +19,7 @@ Observer:     not strict (violations are recorded), checks 1-6
 З3:           runs 1200, stop happened in 1200, events 605058
               lost messages: wave 1253, registration 425, client requests 34
               runs with a violation of check 1..6: 0, 0, 0, 0, 538, 0
-Commit:       d51a32e
+Commit:       1f7a054
 Python:       3.14.4
 ```
 
@@ -31,45 +31,45 @@ Restart: when the other nodes have no ready event; order A (the node restarts be
 
 ### Table 1 (З1, both modes). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| one | reliable computation | 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| one | variant 1 (v) | 50 / 50 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 690 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 2 (v) | 50 / 50 | 50 | 44 / 50 | 44 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 686 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 3 (v) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 4 (i) | 50 / 50 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 5 (v) | 50 / 50 | 50 | 0 / 50 | 50 / 50 | 0–0 | 0 | 0 | 1–1 | 50 | 72 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 6 (i) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | reliable computation | 50 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| two at once | variant 1 (v) | 50 / 50 | 100 | 100 / 100 | 100 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 700 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 2 (v) | 50 / 50 | 100 | 94 / 100 | 100 / 100 | 0–1 | 6 | 0 | 0–1 | 6 | 736 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 3 (v) | 50 / 50 | 100 | 32 / 100 | 96 / 100 | 0–1 | 48 | 0 | 0–2 | 23 | 510 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 4 (i) | 50 / 50 | 100 | 100 / 100 | 100 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 5 (v) | 50 / 50 | 100 | 2 / 100 | 100 / 100 | 0–1 | 13 | 0 | 0–2 | 48 | 96 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 6 (i) | 50 / 50 | 100 | 13 / 100 | 82 / 100 | 0–1 | 41 | 0 | 0–2 | 28 | 221 / 762 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| four at once, one node twice | variant 1 (v) | 50 / 50 | 200 | 196 / 196 | 196 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 698 / 762 | 0 / 0 | 0 / 0 | 4 |
-| four at once, one node twice | variant 2 (v) | 50 / 50 | 200 | 188 / 196 | 196 / 200 | 0–1 | 8 | 0 | 0–1 | 6 | 736 / 762 | 0 / 0 | 0 / 0 | 4 |
-| four at once, one node twice | variant 3 (v) | 50 / 50 | 200 | 120 / 200 | 200 / 200 | 1–3 | 50 | 0 | 0–4 | 9 | 702 / 762 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 4 (i) | 50 / 50 | 200 | 180 / 180 | 180 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 0 / 0 | 0 / 0 | 20 |
-| four at once, one node twice | variant 5 (v) | 50 / 50 | 200 | 21 / 200 | 200 / 200 | 0–3 | 37 | 0 | 0–4 | 35 | 264 / 762 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 6 (i) | 50 / 50 | 200 | 55 / 200 | 180 / 200 | 0–3 | 45 | 0 | 0–4 | 17 | 443 / 762 | 0 / 0 | 0 / 0 | 0 |
-| staggered | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| staggered | variant 1 (v) | 50 / 50 | 200 | 174 / 192 | 192 / 200 | 0–3 | 6 | 0 | 0–3 | 6 | 674 / 762 | 132 / 0 | 18 / 0 | 8 |
-| staggered | variant 2 (v) | 50 / 50 | 200 | 170 / 192 | 176 / 200 | 0–3 | 2 | 0 | 0–0 | 0 | 708 / 762 | 120 / 0 | 18 / 12 | 8 |
-| staggered | variant 3 (v) | 50 / 50 | 200 | 126 / 194 | 194 / 200 | 1–3 | 50 | 0 | 0–4 | 16 | 729 / 762 | 8 / 0 | 0 / 0 | 6 |
-| staggered | variant 4 (i) | 50 / 50 | 200 | 190 / 190 | 190 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 150 / 0 | 0 / 0 | 10 |
-| staggered | variant 5 (v) | 50 / 50 | 200 | 32 / 200 | 200 / 200 | 0–3 | 30 | 0 | 0–4 | 29 | 329 / 762 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 50 / 50 | 200 | 45 / 200 | 196 / 200 | 0–3 | 49 | 0 | 0–4 | 22 | 412 / 762 | 0 / 0 | 0 / 0 | 0 |
-| all | reliable computation | 200 | 550 | 0 / 550 | 0 / 550 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 3048 | — | — | 0 |
-| all | variant 1 (v) | 200 / 200 | 550 | 520 / 538 | 538 / 550 | 0–3 | 6 | 0 | 0–3 | 6 | 2762 / 3048 | 132 / 0 | 18 / 0 | 12 |
-| all | variant 2 (v) | 200 / 200 | 550 | 496 / 538 | 516 / 550 | 0–3 | 16 | 0 | 0–1 | 12 | 2866 / 3048 | 120 / 0 | 18 / 12 | 12 |
-| all | variant 3 (v) | 200 / 200 | 550 | 278 / 544 | 490 / 550 | 0–3 | 148 | 0 | 0–4 | 48 | 1941 / 3048 | 8 / 0 | 0 / 0 | 6 |
-| all | variant 4 (i) | 200 / 200 | 550 | 520 / 520 | 520 / 550 | 0–0 | 0 | 0 | 0–0 | 0 | 3048 / 3048 | 150 / 0 | 0 / 0 | 30 |
-| all | variant 5 (v) | 200 / 200 | 550 | 55 / 550 | 550 / 550 | 0–3 | 80 | 0 | 0–4 | 162 | 761 / 3048 | 0 / 0 | 0 / 0 | 0 |
-| all | variant 6 (i) | 200 / 200 | 550 | 113 / 550 | 458 / 550 | 0–3 | 135 | 0 | 0–4 | 67 | 1076 / 3048 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | reliable computation | 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| one | variant 1 (v) | 50 / 50 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 690 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 2 (v) | 50 / 50 | 50 | 44 / 50 | 44 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 686 / 762 | 0 / 0 | 0 / 0 | 0 | 6 |
+| one | variant 3 (v) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 | 50 |
+| one | variant 4 (i) | 50 / 50 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 5 (v) | 50 / 50 | 50 | 0 / 50 | 50 / 50 | 0–0 | 0 | 0 | 1–1 | 50 | 72 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 6 (i) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 | 18 |
+| two at once | reliable computation | 50 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| two at once | variant 1 (v) | 50 / 50 | 100 | 100 / 100 | 100 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 700 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 2 (v) | 50 / 50 | 100 | 94 / 100 | 100 / 100 | 0–1 | 6 | 0 | 0–1 | 6 | 736 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 3 (v) | 50 / 50 | 100 | 32 / 100 | 96 / 100 | 0–1 | 48 | 0 | 0–2 | 23 | 510 / 762 | 0 / 0 | 0 / 0 | 0 | 1 |
+| two at once | variant 4 (i) | 50 / 50 | 100 | 100 / 100 | 100 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 5 (v) | 50 / 50 | 100 | 2 / 100 | 100 / 100 | 0–1 | 13 | 0 | 0–2 | 48 | 96 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 6 (i) | 50 / 50 | 100 | 13 / 100 | 82 / 100 | 0–1 | 41 | 0 | 0–2 | 28 | 221 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| four at once, one node twice | variant 1 (v) | 50 / 50 | 200 | 196 / 196 | 196 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 698 / 762 | 0 / 0 | 0 / 0 | 4 | 0 |
+| four at once, one node twice | variant 2 (v) | 50 / 50 | 200 | 188 / 196 | 196 / 200 | 0–1 | 8 | 0 | 0–1 | 6 | 736 / 762 | 0 / 0 | 0 / 0 | 4 | 0 |
+| four at once, one node twice | variant 3 (v) | 50 / 50 | 200 | 120 / 200 | 200 / 200 | 1–3 | 50 | 0 | 0–4 | 9 | 702 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | variant 4 (i) | 50 / 50 | 200 | 180 / 180 | 180 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 0 / 0 | 0 / 0 | 20 | 0 |
+| four at once, one node twice | variant 5 (v) | 50 / 50 | 200 | 21 / 200 | 200 / 200 | 0–3 | 37 | 0 | 0–4 | 35 | 264 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | variant 6 (i) | 50 / 50 | 200 | 55 / 200 | 180 / 200 | 0–3 | 45 | 0 | 0–4 | 17 | 443 / 762 | 0 / 0 | 0 / 0 | 0 | 1 |
+| staggered | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| staggered | variant 1 (v) | 50 / 50 | 200 | 174 / 192 | 192 / 200 | 0–3 | 6 | 0 | 0–3 | 6 | 674 / 762 | 132 / 0 | 18 / 0 | 8 | 0 |
+| staggered | variant 2 (v) | 50 / 50 | 200 | 170 / 192 | 176 / 200 | 0–3 | 2 | 0 | 0–0 | 0 | 708 / 762 | 120 / 0 | 18 / 12 | 8 | 4 |
+| staggered | variant 3 (v) | 50 / 50 | 200 | 126 / 194 | 194 / 200 | 1–3 | 50 | 0 | 0–4 | 16 | 729 / 762 | 8 / 0 | 0 / 0 | 6 | 0 |
+| staggered | variant 4 (i) | 50 / 50 | 200 | 190 / 190 | 190 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 150 / 0 | 0 / 0 | 10 | 0 |
+| staggered | variant 5 (v) | 50 / 50 | 200 | 32 / 200 | 200 / 200 | 0–3 | 30 | 0 | 0–4 | 29 | 329 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | variant 6 (i) | 50 / 50 | 200 | 45 / 200 | 196 / 200 | 0–3 | 49 | 0 | 0–4 | 22 | 412 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| all | reliable computation | 200 | 550 | 0 / 550 | 0 / 550 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 3048 | — | — | 0 | — |
+| all | variant 1 (v) | 200 / 200 | 550 | 520 / 538 | 538 / 550 | 0–3 | 6 | 0 | 0–3 | 6 | 2762 / 3048 | 132 / 0 | 18 / 0 | 12 | 0 |
+| all | variant 2 (v) | 200 / 200 | 550 | 496 / 538 | 516 / 550 | 0–3 | 16 | 0 | 0–1 | 12 | 2866 / 3048 | 120 / 0 | 18 / 12 | 12 | 10 |
+| all | variant 3 (v) | 200 / 200 | 550 | 278 / 544 | 490 / 550 | 0–3 | 148 | 0 | 0–4 | 48 | 1941 / 3048 | 8 / 0 | 0 / 0 | 6 | 51 |
+| all | variant 4 (i) | 200 / 200 | 550 | 520 / 520 | 520 / 550 | 0–0 | 0 | 0 | 0–0 | 0 | 3048 / 3048 | 150 / 0 | 0 / 0 | 30 | 0 |
+| all | variant 5 (v) | 200 / 200 | 550 | 55 / 550 | 550 / 550 | 0–3 | 80 | 0 | 0–4 | 162 | 761 / 3048 | 0 / 0 | 0 / 0 | 0 | 0 |
+| all | variant 6 (i) | 200 / 200 | 550 | 113 / 550 | 458 / 550 | 0–3 | 135 | 0 | 0–4 | 67 | 1076 / 3048 | 0 / 0 | 0 / 0 | 0 | 19 |
 
 ### Table 2 (З1, both modes). Runs with a violation of each check of the observer
 
@@ -115,45 +115,45 @@ Runs (where the stop happened) in which the check failed at least once. 1 — ke
 
 ### Table 1 (З1, CHANNEL_FIFO). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| one | variant 1 (v) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 345 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 2 (v) | 25 / 25 | 25 | 22 / 25 | 22 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 4 (i) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 25 / 25 | 0–0 | 0 | 0 | 1–1 | 25 | 36 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| two at once | variant 1 (v) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 350 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 2 (v) | 25 / 25 | 50 | 47 / 50 | 50 / 50 | 0–1 | 3 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 3 (v) | 25 / 25 | 50 | 18 / 50 | 48 / 50 | 0–1 | 24 | 0 | 0–2 | 10 | 280 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 4 (i) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 5 (v) | 25 / 25 | 50 | 2 / 50 | 50 / 50 | 0–1 | 8 | 0 | 0–2 | 23 | 61 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 6 (i) | 25 / 25 | 50 | 6 / 50 | 42 / 50 | 0–1 | 21 | 0 | 0–2 | 15 | 105 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 98 / 98 | 98 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 349 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 95 / 98 | 98 / 100 | 0–1 | 3 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 59 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 5 | 340 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 90 / 90 | 90 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 10 |
-| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 11 / 100 | 100 / 100 | 0–3 | 19 | 0 | 0–4 | 16 | 152 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 31 / 100 | 92 / 100 | 0–3 | 23 | 0 | 0–4 | 7 | 241 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| staggered | variant 1 (v) | 25 / 25 | 100 | 87 / 96 | 96 / 100 | 0–3 | 3 | 0 | 0–3 | 3 | 337 / 381 | 66 / 0 | 9 / 0 | 4 |
-| staggered | variant 2 (v) | 25 / 25 | 100 | 85 / 96 | 88 / 100 | 0–3 | 1 | 0 | 0–0 | 0 | 354 / 381 | 60 / 0 | 9 / 6 | 4 |
-| staggered | variant 3 (v) | 25 / 25 | 100 | 67 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–1 | 9 | 372 / 381 | 4 / 0 | 0 / 0 | 3 |
-| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 |
-| staggered | variant 5 (v) | 25 / 25 | 100 | 15 / 100 | 100 / 100 | 0–3 | 12 | 0 | 0–4 | 15 | 163 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 25 / 25 | 100 | 23 / 100 | 96 / 100 | 0–3 | 24 | 0 | 0–4 | 10 | 212 / 381 | 0 / 0 | 0 / 0 | 0 |
-| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 |
-| all | variant 1 (v) | 100 / 100 | 275 | 260 / 269 | 269 / 275 | 0–3 | 3 | 0 | 0–3 | 3 | 1381 / 1524 | 66 / 0 | 9 / 0 | 6 |
-| all | variant 2 (v) | 100 / 100 | 275 | 249 / 269 | 258 / 275 | 0–3 | 7 | 0 | 0–1 | 6 | 1433 / 1524 | 60 / 0 | 9 / 6 | 6 |
-| all | variant 3 (v) | 100 / 100 | 275 | 144 / 272 | 245 / 275 | 0–3 | 74 | 0 | 0–4 | 24 | 992 / 1524 | 4 / 0 | 0 / 0 | 3 |
-| all | variant 4 (i) | 100 / 100 | 275 | 260 / 260 | 260 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 1524 / 1524 | 75 / 0 | 0 / 0 | 15 |
-| all | variant 5 (v) | 100 / 100 | 275 | 28 / 275 | 275 / 275 | 0–3 | 39 | 0 | 0–4 | 79 | 412 / 1524 | 0 / 0 | 0 / 0 | 0 |
-| all | variant 6 (i) | 100 / 100 | 275 | 60 / 275 | 230 / 275 | 0–3 | 68 | 0 | 0–4 | 32 | 558 / 1524 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| one | variant 1 (v) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 345 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 2 (v) | 25 / 25 | 25 | 22 / 25 | 22 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 0 / 0 | 0 / 0 | 0 | 3 |
+| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 25 |
+| one | variant 4 (i) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 25 / 25 | 0–0 | 0 | 0 | 1–1 | 25 | 36 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 9 |
+| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| two at once | variant 1 (v) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 350 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 2 (v) | 25 / 25 | 50 | 47 / 50 | 50 / 50 | 0–1 | 3 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 3 (v) | 25 / 25 | 50 | 18 / 50 | 48 / 50 | 0–1 | 24 | 0 | 0–2 | 10 | 280 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 4 (i) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 5 (v) | 25 / 25 | 50 | 2 / 50 | 50 / 50 | 0–1 | 8 | 0 | 0–2 | 23 | 61 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 6 (i) | 25 / 25 | 50 | 6 / 50 | 42 / 50 | 0–1 | 21 | 0 | 0–2 | 15 | 105 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 98 / 98 | 98 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 349 / 381 | 0 / 0 | 0 / 0 | 2 | 0 |
+| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 95 / 98 | 98 / 100 | 0–1 | 3 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 2 | 0 |
+| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 59 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 5 | 340 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 90 / 90 | 90 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 10 | 0 |
+| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 11 / 100 | 100 / 100 | 0–3 | 19 | 0 | 0–4 | 16 | 152 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 31 / 100 | 92 / 100 | 0–3 | 23 | 0 | 0–4 | 7 | 241 / 381 | 0 / 0 | 0 / 0 | 0 | 1 |
+| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| staggered | variant 1 (v) | 25 / 25 | 100 | 87 / 96 | 96 / 100 | 0–3 | 3 | 0 | 0–3 | 3 | 337 / 381 | 66 / 0 | 9 / 0 | 4 | 0 |
+| staggered | variant 2 (v) | 25 / 25 | 100 | 85 / 96 | 88 / 100 | 0–3 | 1 | 0 | 0–0 | 0 | 354 / 381 | 60 / 0 | 9 / 6 | 4 | 2 |
+| staggered | variant 3 (v) | 25 / 25 | 100 | 67 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–1 | 9 | 372 / 381 | 4 / 0 | 0 / 0 | 3 | 0 |
+| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 | 0 |
+| staggered | variant 5 (v) | 25 / 25 | 100 | 15 / 100 | 100 / 100 | 0–3 | 12 | 0 | 0–4 | 15 | 163 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | variant 6 (i) | 25 / 25 | 100 | 23 / 100 | 96 / 100 | 0–3 | 24 | 0 | 0–4 | 10 | 212 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 | — |
+| all | variant 1 (v) | 100 / 100 | 275 | 260 / 269 | 269 / 275 | 0–3 | 3 | 0 | 0–3 | 3 | 1381 / 1524 | 66 / 0 | 9 / 0 | 6 | 0 |
+| all | variant 2 (v) | 100 / 100 | 275 | 249 / 269 | 258 / 275 | 0–3 | 7 | 0 | 0–1 | 6 | 1433 / 1524 | 60 / 0 | 9 / 6 | 6 | 5 |
+| all | variant 3 (v) | 100 / 100 | 275 | 144 / 272 | 245 / 275 | 0–3 | 74 | 0 | 0–4 | 24 | 992 / 1524 | 4 / 0 | 0 / 0 | 3 | 25 |
+| all | variant 4 (i) | 100 / 100 | 275 | 260 / 260 | 260 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 1524 / 1524 | 75 / 0 | 0 / 0 | 15 | 0 |
+| all | variant 5 (v) | 100 / 100 | 275 | 28 / 275 | 275 / 275 | 0–3 | 39 | 0 | 0–4 | 79 | 412 / 1524 | 0 / 0 | 0 / 0 | 0 | 0 |
+| all | variant 6 (i) | 100 / 100 | 275 | 60 / 275 | 230 / 275 | 0–3 | 68 | 0 | 0–4 | 32 | 558 / 1524 | 0 / 0 | 0 / 0 | 0 | 10 |
 
 ### Table 2 (З1, CHANNEL_FIFO). Runs with a violation of each check of the observer
 
@@ -199,45 +199,45 @@ Runs (where the stop happened) in which the check failed at least once. 1 — ke
 
 ### Table 1 (З1, RANDOM). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| one | variant 1 (v) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 345 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 2 (v) | 25 / 25 | 25 | 22 / 25 | 22 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 4 (i) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 25 / 25 | 0–0 | 0 | 0 | 1–1 | 25 | 36 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| two at once | variant 1 (v) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 350 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 2 (v) | 25 / 25 | 50 | 47 / 50 | 50 / 50 | 0–1 | 3 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 3 (v) | 25 / 25 | 50 | 14 / 50 | 48 / 50 | 0–1 | 24 | 0 | 0–2 | 13 | 230 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 4 (i) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 5 (v) | 25 / 25 | 50 | 0 / 50 | 50 / 50 | 0–1 | 5 | 0 | 2–2 | 25 | 35 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 6 (i) | 25 / 25 | 50 | 7 / 50 | 40 / 50 | 0–1 | 20 | 0 | 0–2 | 13 | 116 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 98 / 98 | 98 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 349 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 93 / 98 | 98 / 100 | 0–1 | 5 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 61 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 4 | 362 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 90 / 90 | 90 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 10 |
-| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 10 / 100 | 100 / 100 | 0–3 | 18 | 0 | 0–4 | 19 | 112 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 24 / 100 | 88 / 100 | 0–3 | 22 | 0 | 0–4 | 10 | 202 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| staggered | variant 1 (v) | 25 / 25 | 100 | 87 / 96 | 96 / 100 | 0–3 | 3 | 0 | 0–3 | 3 | 337 / 381 | 66 / 0 | 9 / 0 | 4 |
-| staggered | variant 2 (v) | 25 / 25 | 100 | 85 / 96 | 88 / 100 | 0–3 | 1 | 0 | 0–0 | 0 | 354 / 381 | 60 / 0 | 9 / 6 | 4 |
-| staggered | variant 3 (v) | 25 / 25 | 100 | 59 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–4 | 7 | 357 / 381 | 4 / 0 | 0 / 0 | 3 |
-| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 |
-| staggered | variant 5 (v) | 25 / 25 | 100 | 17 / 100 | 100 / 100 | 0–3 | 18 | 0 | 0–4 | 14 | 166 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 25 / 25 | 100 | 22 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 12 | 200 / 381 | 0 / 0 | 0 / 0 | 0 |
-| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 |
-| all | variant 1 (v) | 100 / 100 | 275 | 260 / 269 | 269 / 275 | 0–3 | 3 | 0 | 0–3 | 3 | 1381 / 1524 | 66 / 0 | 9 / 0 | 6 |
-| all | variant 2 (v) | 100 / 100 | 275 | 247 / 269 | 258 / 275 | 0–3 | 9 | 0 | 0–1 | 6 | 1433 / 1524 | 60 / 0 | 9 / 6 | 6 |
-| all | variant 3 (v) | 100 / 100 | 275 | 134 / 272 | 245 / 275 | 0–3 | 74 | 0 | 0–4 | 24 | 949 / 1524 | 4 / 0 | 0 / 0 | 3 |
-| all | variant 4 (i) | 100 / 100 | 275 | 260 / 260 | 260 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 1524 / 1524 | 75 / 0 | 0 / 0 | 15 |
-| all | variant 5 (v) | 100 / 100 | 275 | 27 / 275 | 275 / 275 | 0–3 | 41 | 0 | 0–4 | 83 | 349 / 1524 | 0 / 0 | 0 / 0 | 0 |
-| all | variant 6 (i) | 100 / 100 | 275 | 53 / 275 | 228 / 275 | 0–3 | 67 | 0 | 0–4 | 35 | 518 / 1524 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| one | variant 1 (v) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 345 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 2 (v) | 25 / 25 | 25 | 22 / 25 | 22 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 0 / 0 | 0 / 0 | 0 | 3 |
+| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 25 |
+| one | variant 4 (i) | 25 / 25 | 25 | 25 / 25 | 25 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 25 / 25 | 0–0 | 0 | 0 | 1–1 | 25 | 36 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 9 |
+| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| two at once | variant 1 (v) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 350 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 2 (v) | 25 / 25 | 50 | 47 / 50 | 50 / 50 | 0–1 | 3 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 3 (v) | 25 / 25 | 50 | 14 / 50 | 48 / 50 | 0–1 | 24 | 0 | 0–2 | 13 | 230 / 381 | 0 / 0 | 0 / 0 | 0 | 1 |
+| two at once | variant 4 (i) | 25 / 25 | 50 | 50 / 50 | 50 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 5 (v) | 25 / 25 | 50 | 0 / 50 | 50 / 50 | 0–1 | 5 | 0 | 2–2 | 25 | 35 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| two at once | variant 6 (i) | 25 / 25 | 50 | 7 / 50 | 40 / 50 | 0–1 | 20 | 0 | 0–2 | 13 | 116 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 98 / 98 | 98 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 349 / 381 | 0 / 0 | 0 / 0 | 2 | 0 |
+| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 93 / 98 | 98 / 100 | 0–1 | 5 | 0 | 0–1 | 3 | 368 / 381 | 0 / 0 | 0 / 0 | 2 | 0 |
+| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 61 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 4 | 362 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 90 / 90 | 90 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 0 / 0 | 0 / 0 | 10 | 0 |
+| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 10 / 100 | 100 / 100 | 0–3 | 18 | 0 | 0–4 | 19 | 112 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 24 / 100 | 88 / 100 | 0–3 | 22 | 0 | 0–4 | 10 | 202 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| staggered | variant 1 (v) | 25 / 25 | 100 | 87 / 96 | 96 / 100 | 0–3 | 3 | 0 | 0–3 | 3 | 337 / 381 | 66 / 0 | 9 / 0 | 4 | 0 |
+| staggered | variant 2 (v) | 25 / 25 | 100 | 85 / 96 | 88 / 100 | 0–3 | 1 | 0 | 0–0 | 0 | 354 / 381 | 60 / 0 | 9 / 6 | 4 | 2 |
+| staggered | variant 3 (v) | 25 / 25 | 100 | 59 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–4 | 7 | 357 / 381 | 4 / 0 | 0 / 0 | 3 | 0 |
+| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 | 0 |
+| staggered | variant 5 (v) | 25 / 25 | 100 | 17 / 100 | 100 / 100 | 0–3 | 18 | 0 | 0–4 | 14 | 166 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | variant 6 (i) | 25 / 25 | 100 | 22 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 12 | 200 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 | — |
+| all | variant 1 (v) | 100 / 100 | 275 | 260 / 269 | 269 / 275 | 0–3 | 3 | 0 | 0–3 | 3 | 1381 / 1524 | 66 / 0 | 9 / 0 | 6 | 0 |
+| all | variant 2 (v) | 100 / 100 | 275 | 247 / 269 | 258 / 275 | 0–3 | 9 | 0 | 0–1 | 6 | 1433 / 1524 | 60 / 0 | 9 / 6 | 6 | 5 |
+| all | variant 3 (v) | 100 / 100 | 275 | 134 / 272 | 245 / 275 | 0–3 | 74 | 0 | 0–4 | 24 | 949 / 1524 | 4 / 0 | 0 / 0 | 3 | 26 |
+| all | variant 4 (i) | 100 / 100 | 275 | 260 / 260 | 260 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 1524 / 1524 | 75 / 0 | 0 / 0 | 15 | 0 |
+| all | variant 5 (v) | 100 / 100 | 275 | 27 / 275 | 275 / 275 | 0–3 | 41 | 0 | 0–4 | 83 | 349 / 1524 | 0 / 0 | 0 / 0 | 0 | 0 |
+| all | variant 6 (i) | 100 / 100 | 275 | 53 / 275 | 228 / 275 | 0–3 | 67 | 0 | 0–4 | 35 | 518 / 1524 | 0 / 0 | 0 / 0 | 0 | 9 |
 
 ### Table 2 (З1, RANDOM). Runs with a violation of each check of the observer
 
@@ -287,17 +287,17 @@ Restart: when the other nodes have no ready event; order B (the waiting requests
 
 ### Table 1 (З2, both modes). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| staggered | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| staggered | variant 1 (v) | 50 / 50 | 200 | 190 / 190 | 190 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 686 / 762 | 150 / 0 | 0 / 0 | 10 |
-| staggered | variant 2 (v) | 50 / 50 | 200 | 188 / 192 | 192 / 200 | 0–1 | 4 | 0 | 0–1 | 4 | 730 / 762 | 138 / 0 | 0 / 0 | 8 |
-| staggered | variant 3 (v) | 50 / 50 | 200 | 126 / 194 | 194 / 200 | 1–3 | 50 | 0 | 0–4 | 16 | 729 / 762 | 8 / 0 | 0 / 0 | 6 |
-| staggered | variant 4 (i) | 50 / 50 | 200 | 190 / 190 | 190 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 150 / 0 | 0 / 0 | 10 |
-| staggered | variant 5 (v) | 50 / 50 | 200 | 32 / 200 | 200 / 200 | 0–3 | 30 | 0 | 0–4 | 29 | 329 / 762 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 50 / 50 | 200 | 45 / 200 | 196 / 200 | 0–3 | 49 | 0 | 0–4 | 22 | 412 / 762 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| staggered | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| staggered | variant 1 (v) | 50 / 50 | 200 | 190 / 190 | 190 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 686 / 762 | 150 / 0 | 0 / 0 | 10 | 0 |
+| staggered | variant 2 (v) | 50 / 50 | 200 | 188 / 192 | 192 / 200 | 0–1 | 4 | 0 | 0–1 | 4 | 730 / 762 | 138 / 0 | 0 / 0 | 8 | 0 |
+| staggered | variant 3 (v) | 50 / 50 | 200 | 126 / 194 | 194 / 200 | 1–3 | 50 | 0 | 0–4 | 16 | 729 / 762 | 8 / 0 | 0 / 0 | 6 | 0 |
+| staggered | variant 4 (i) | 50 / 50 | 200 | 190 / 190 | 190 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 762 / 762 | 150 / 0 | 0 / 0 | 10 | 0 |
+| staggered | variant 5 (v) | 50 / 50 | 200 | 32 / 200 | 200 / 200 | 0–3 | 30 | 0 | 0–4 | 29 | 329 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | variant 6 (i) | 50 / 50 | 200 | 45 / 200 | 196 / 200 | 0–3 | 49 | 0 | 0–4 | 22 | 412 / 762 | 0 / 0 | 0 / 0 | 0 | 0 |
 
 ### Table 2 (З2, both modes). Runs with a violation of each check of the observer
 
@@ -315,17 +315,17 @@ Runs (where the stop happened) in which the check failed at least once. 1 — ke
 
 ### Table 1 (З2, CHANNEL_FIFO). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| staggered | variant 1 (v) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 75 / 0 | 0 / 0 | 5 |
-| staggered | variant 2 (v) | 25 / 25 | 100 | 94 / 96 | 96 / 100 | 0–1 | 2 | 0 | 0–1 | 2 | 365 / 381 | 69 / 0 | 0 / 0 | 4 |
-| staggered | variant 3 (v) | 25 / 25 | 100 | 67 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–1 | 9 | 372 / 381 | 4 / 0 | 0 / 0 | 3 |
-| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 |
-| staggered | variant 5 (v) | 25 / 25 | 100 | 15 / 100 | 100 / 100 | 0–3 | 12 | 0 | 0–4 | 15 | 163 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 25 / 25 | 100 | 23 / 100 | 96 / 100 | 0–3 | 24 | 0 | 0–4 | 10 | 212 / 381 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| staggered | variant 1 (v) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 75 / 0 | 0 / 0 | 5 | 0 |
+| staggered | variant 2 (v) | 25 / 25 | 100 | 94 / 96 | 96 / 100 | 0–1 | 2 | 0 | 0–1 | 2 | 365 / 381 | 69 / 0 | 0 / 0 | 4 | 0 |
+| staggered | variant 3 (v) | 25 / 25 | 100 | 67 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–1 | 9 | 372 / 381 | 4 / 0 | 0 / 0 | 3 | 0 |
+| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 | 0 |
+| staggered | variant 5 (v) | 25 / 25 | 100 | 15 / 100 | 100 / 100 | 0–3 | 12 | 0 | 0–4 | 15 | 163 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | variant 6 (i) | 25 / 25 | 100 | 23 / 100 | 96 / 100 | 0–3 | 24 | 0 | 0–4 | 10 | 212 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
 
 ### Table 2 (З2, CHANNEL_FIFO). Runs with a violation of each check of the observer
 
@@ -343,17 +343,17 @@ Runs (where the stop happened) in which the check failed at least once. 1 — ke
 
 ### Table 1 (З2, RANDOM). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| staggered | variant 1 (v) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 75 / 0 | 0 / 0 | 5 |
-| staggered | variant 2 (v) | 25 / 25 | 100 | 94 / 96 | 96 / 100 | 0–1 | 2 | 0 | 0–1 | 2 | 365 / 381 | 69 / 0 | 0 / 0 | 4 |
-| staggered | variant 3 (v) | 25 / 25 | 100 | 59 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–4 | 7 | 357 / 381 | 4 / 0 | 0 / 0 | 3 |
-| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 |
-| staggered | variant 5 (v) | 25 / 25 | 100 | 17 / 100 | 100 / 100 | 0–3 | 18 | 0 | 0–4 | 14 | 166 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 25 / 25 | 100 | 22 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 12 | 200 / 381 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| staggered | variant 1 (v) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 343 / 381 | 75 / 0 | 0 / 0 | 5 | 0 |
+| staggered | variant 2 (v) | 25 / 25 | 100 | 94 / 96 | 96 / 100 | 0–1 | 2 | 0 | 0–1 | 2 | 365 / 381 | 69 / 0 | 0 / 0 | 4 | 0 |
+| staggered | variant 3 (v) | 25 / 25 | 100 | 59 / 97 | 97 / 100 | 1–3 | 25 | 0 | 0–4 | 7 | 357 / 381 | 4 / 0 | 0 / 0 | 3 | 0 |
+| staggered | variant 4 (i) | 25 / 25 | 100 | 95 / 95 | 95 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 381 / 381 | 75 / 0 | 0 / 0 | 5 | 0 |
+| staggered | variant 5 (v) | 25 / 25 | 100 | 17 / 100 | 100 / 100 | 0–3 | 18 | 0 | 0–4 | 14 | 166 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
+| staggered | variant 6 (i) | 25 / 25 | 100 | 22 / 100 | 100 / 100 | 1–3 | 25 | 0 | 0–4 | 12 | 200 / 381 | 0 / 0 | 0 / 0 | 0 | 0 |
 
 ### Table 2 (З2, RANDOM). Runs with a violation of each check of the observer
 
@@ -375,45 +375,45 @@ Restart: after 5 scheduler steps or earlier, when the other nodes have no ready 
 
 ### Table 1 (З3, both modes). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| one | reliable computation | 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| one | variant 1 (v) | 50 / 50 | 50 | 36 / 50 | 36 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 524 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 2 (v) | 50 / 50 | 50 | 32 / 50 | 32 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 482 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 3 (v) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 4 (i) | 50 / 50 | 50 | 2 / 50 | 2 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 24 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 5 (v) | 50 / 50 | 50 | 0 / 50 | 6 / 50 | 0–0 | 0 | 0 | 0–1 | 6 | 24 / 762 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 6 (i) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | reliable computation | 50 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| two at once | variant 1 (v) | 50 / 50 | 100 | 46 / 100 | 76 / 100 | 0–1 | 30 | 0 | 0–1 | 4 | 538 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 2 (v) | 50 / 50 | 100 | 48 / 100 | 68 / 100 | 0–1 | 20 | 0 | 0–0 | 0 | 510 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 3 (v) | 50 / 50 | 100 | 21 / 100 | 42 / 100 | 0–1 | 21 | 0 | 0–1 | 3 | 312 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 4 (i) | 50 / 50 | 100 | 24 / 100 | 48 / 100 | 0–1 | 24 | 0 | 0–1 | 6 | 314 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 5 (v) | 50 / 50 | 100 | 2 / 100 | 10 / 100 | 0–1 | 5 | 0 | 0–2 | 3 | 49 / 762 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 6 (i) | 50 / 50 | 100 | 10 / 100 | 20 / 100 | 0–1 | 10 | 0 | 0–0 | 0 | 153 / 762 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| four at once, one node twice | variant 1 (v) | 50 / 50 | 200 | 74 / 196 | 156 / 200 | 0–3 | 34 | 0 | 0–3 | 4 | 576 / 762 | 0 / 0 | 0 / 0 | 4 |
-| four at once, one node twice | variant 2 (v) | 50 / 50 | 200 | 96 / 196 | 156 / 200 | 0–3 | 30 | 0 | 0–3 | 4 | 592 / 762 | 0 / 0 | 0 / 0 | 4 |
-| four at once, one node twice | variant 3 (v) | 50 / 50 | 200 | 71 / 200 | 144 / 200 | 0–3 | 36 | 0 | 0–3 | 1 | 548 / 762 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 4 (i) | 50 / 50 | 200 | 52 / 180 | 112 / 200 | 0–3 | 30 | 0 | 0–2 | 2 | 436 / 762 | 0 / 0 | 0 / 0 | 20 |
-| four at once, one node twice | variant 5 (v) | 50 / 50 | 200 | 9 / 200 | 32 / 200 | 0–3 | 8 | 0 | 0–4 | 1 | 102 / 762 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 6 (i) | 50 / 50 | 200 | 31 / 200 | 92 / 200 | 0–3 | 23 | 0 | 0–4 | 3 | 304 / 762 | 0 / 0 | 0 / 0 | 0 |
-| staggered | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 |
-| staggered | variant 1 (v) | 50 / 50 | 200 | 32 / 200 | 120 / 200 | 0–3 | 30 | 0 | 0–3 | 4 | 428 / 762 | 2 / 0 | 148 / 60 | 0 |
-| staggered | variant 2 (v) | 50 / 50 | 200 | 40 / 200 | 136 / 200 | 0–3 | 34 | 0 | 0–0 | 0 | 516 / 762 | 12 / 0 | 126 / 44 | 0 |
-| staggered | variant 3 (v) | 50 / 50 | 200 | 68 / 194 | 144 / 200 | 0–3 | 37 | 0 | 0–0 | 0 | 568 / 762 | 6 / 4 | 2 / 2 | 6 |
-| staggered | variant 4 (i) | 50 / 50 | 200 | 4 / 200 | 16 / 200 | 0–3 | 4 | 0 | 0–0 | 0 | 50 / 762 | 2 / 2 | 148 / 136 | 0 |
-| staggered | variant 5 (v) | 50 / 50 | 200 | 17 / 200 | 44 / 200 | 0–3 | 11 | 0 | 0–0 | 0 | 165 / 762 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 50 / 50 | 200 | 34 / 200 | 92 / 200 | 0–3 | 23 | 0 | 0–0 | 0 | 331 / 762 | 0 / 0 | 0 / 0 | 0 |
-| all | reliable computation | 200 | 550 | 0 / 550 | 0 / 550 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 3048 | — | — | 0 |
-| all | variant 1 (v) | 200 / 200 | 550 | 188 / 546 | 388 / 550 | 0–3 | 94 | 0 | 0–3 | 12 | 2066 / 3048 | 2 / 0 | 148 / 60 | 4 |
-| all | variant 2 (v) | 200 / 200 | 550 | 216 / 546 | 392 / 550 | 0–3 | 84 | 0 | 0–3 | 4 | 2100 / 3048 | 12 / 0 | 126 / 44 | 4 |
-| all | variant 3 (v) | 200 / 200 | 550 | 160 / 544 | 330 / 550 | 0–3 | 94 | 0 | 0–3 | 4 | 1428 / 3048 | 6 / 4 | 2 / 2 | 6 |
-| all | variant 4 (i) | 200 / 200 | 550 | 82 / 530 | 178 / 550 | 0–3 | 58 | 0 | 0–2 | 8 | 824 / 3048 | 2 / 2 | 148 / 136 | 20 |
-| all | variant 5 (v) | 200 / 200 | 550 | 28 / 550 | 92 / 550 | 0–3 | 24 | 0 | 0–4 | 10 | 340 / 3048 | 0 / 0 | 0 / 0 | 0 |
-| all | variant 6 (i) | 200 / 200 | 550 | 75 / 550 | 204 / 550 | 0–3 | 56 | 0 | 0–4 | 3 | 788 / 3048 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | reliable computation | 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| one | variant 1 (v) | 50 / 50 | 50 | 36 / 50 | 36 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 524 / 762 | 0 / 0 | 0 / 0 | 0 | 14 |
+| one | variant 2 (v) | 50 / 50 | 50 | 32 / 50 | 32 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 482 / 762 | 0 / 0 | 0 / 0 | 0 | 18 |
+| one | variant 3 (v) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 | 50 |
+| one | variant 4 (i) | 50 / 50 | 50 | 2 / 50 | 2 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 24 / 762 | 0 / 0 | 0 / 0 | 0 | 48 |
+| one | variant 5 (v) | 50 / 50 | 50 | 0 / 50 | 6 / 50 | 0–0 | 0 | 0 | 0–1 | 6 | 24 / 762 | 0 / 0 | 0 / 0 | 0 | 10 |
+| one | variant 6 (i) | 50 / 50 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | 0 / 0 | 0 / 0 | 0 | 50 |
+| two at once | reliable computation | 50 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| two at once | variant 1 (v) | 50 / 50 | 100 | 46 / 100 | 76 / 100 | 0–1 | 30 | 0 | 0–1 | 4 | 538 / 762 | 0 / 0 | 0 / 0 | 0 | 12 |
+| two at once | variant 2 (v) | 50 / 50 | 100 | 48 / 100 | 68 / 100 | 0–1 | 20 | 0 | 0–0 | 0 | 510 / 762 | 0 / 0 | 0 / 0 | 0 | 16 |
+| two at once | variant 3 (v) | 50 / 50 | 100 | 21 / 100 | 42 / 100 | 0–1 | 21 | 0 | 0–1 | 3 | 312 / 762 | 0 / 0 | 0 / 0 | 0 | 28 |
+| two at once | variant 4 (i) | 50 / 50 | 100 | 24 / 100 | 48 / 100 | 0–1 | 24 | 0 | 0–1 | 6 | 314 / 762 | 0 / 0 | 0 / 0 | 0 | 26 |
+| two at once | variant 5 (v) | 50 / 50 | 100 | 2 / 100 | 10 / 100 | 0–1 | 5 | 0 | 0–2 | 3 | 49 / 762 | 0 / 0 | 0 / 0 | 0 | 11 |
+| two at once | variant 6 (i) | 50 / 50 | 100 | 10 / 100 | 20 / 100 | 0–1 | 10 | 0 | 0–0 | 0 | 153 / 762 | 0 / 0 | 0 / 0 | 0 | 28 |
+| four at once, one node twice | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| four at once, one node twice | variant 1 (v) | 50 / 50 | 200 | 74 / 196 | 156 / 200 | 0–3 | 34 | 0 | 0–3 | 4 | 576 / 762 | 0 / 0 | 0 / 0 | 4 | 10 |
+| four at once, one node twice | variant 2 (v) | 50 / 50 | 200 | 96 / 196 | 156 / 200 | 0–3 | 30 | 0 | 0–3 | 4 | 592 / 762 | 0 / 0 | 0 / 0 | 4 | 10 |
+| four at once, one node twice | variant 3 (v) | 50 / 50 | 200 | 71 / 200 | 144 / 200 | 0–3 | 36 | 0 | 0–3 | 1 | 548 / 762 | 0 / 0 | 0 / 0 | 0 | 13 |
+| four at once, one node twice | variant 4 (i) | 50 / 50 | 200 | 52 / 180 | 112 / 200 | 0–3 | 30 | 0 | 0–2 | 2 | 436 / 762 | 0 / 0 | 0 / 0 | 20 | 8 |
+| four at once, one node twice | variant 5 (v) | 50 / 50 | 200 | 9 / 200 | 32 / 200 | 0–3 | 8 | 0 | 0–4 | 1 | 102 / 762 | 0 / 0 | 0 / 0 | 0 | 12 |
+| four at once, one node twice | variant 6 (i) | 50 / 50 | 200 | 31 / 200 | 92 / 200 | 0–3 | 23 | 0 | 0–4 | 3 | 304 / 762 | 0 / 0 | 0 / 0 | 0 | 13 |
+| staggered | reliable computation | 50 | 200 | 0 / 200 | 0 / 200 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 762 | — | — | 0 | — |
+| staggered | variant 1 (v) | 50 / 50 | 200 | 32 / 200 | 120 / 200 | 0–3 | 30 | 0 | 0–3 | 4 | 428 / 762 | 2 / 0 | 148 / 60 | 0 | 20 |
+| staggered | variant 2 (v) | 50 / 50 | 200 | 40 / 200 | 136 / 200 | 0–3 | 34 | 0 | 0–0 | 0 | 516 / 762 | 12 / 0 | 126 / 44 | 0 | 16 |
+| staggered | variant 3 (v) | 50 / 50 | 200 | 68 / 194 | 144 / 200 | 0–3 | 37 | 0 | 0–0 | 0 | 568 / 762 | 6 / 4 | 2 / 2 | 6 | 11 |
+| staggered | variant 4 (i) | 50 / 50 | 200 | 4 / 200 | 16 / 200 | 0–3 | 4 | 0 | 0–0 | 0 | 50 / 762 | 2 / 2 | 148 / 136 | 0 | 46 |
+| staggered | variant 5 (v) | 50 / 50 | 200 | 17 / 200 | 44 / 200 | 0–3 | 11 | 0 | 0–0 | 0 | 165 / 762 | 0 / 0 | 0 / 0 | 0 | 14 |
+| staggered | variant 6 (i) | 50 / 50 | 200 | 34 / 200 | 92 / 200 | 0–3 | 23 | 0 | 0–0 | 0 | 331 / 762 | 0 / 0 | 0 / 0 | 0 | 19 |
+| all | reliable computation | 200 | 550 | 0 / 550 | 0 / 550 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 3048 | — | — | 0 | — |
+| all | variant 1 (v) | 200 / 200 | 550 | 188 / 546 | 388 / 550 | 0–3 | 94 | 0 | 0–3 | 12 | 2066 / 3048 | 2 / 0 | 148 / 60 | 4 | 56 |
+| all | variant 2 (v) | 200 / 200 | 550 | 216 / 546 | 392 / 550 | 0–3 | 84 | 0 | 0–3 | 4 | 2100 / 3048 | 12 / 0 | 126 / 44 | 4 | 60 |
+| all | variant 3 (v) | 200 / 200 | 550 | 160 / 544 | 330 / 550 | 0–3 | 94 | 0 | 0–3 | 4 | 1428 / 3048 | 6 / 4 | 2 / 2 | 6 | 102 |
+| all | variant 4 (i) | 200 / 200 | 550 | 82 / 530 | 178 / 550 | 0–3 | 58 | 0 | 0–2 | 8 | 824 / 3048 | 2 / 2 | 148 / 136 | 20 | 128 |
+| all | variant 5 (v) | 200 / 200 | 550 | 28 / 550 | 92 / 550 | 0–3 | 24 | 0 | 0–4 | 10 | 340 / 3048 | 0 / 0 | 0 / 0 | 0 | 47 |
+| all | variant 6 (i) | 200 / 200 | 550 | 75 / 550 | 204 / 550 | 0–3 | 56 | 0 | 0–4 | 3 | 788 / 3048 | 0 / 0 | 0 / 0 | 0 | 110 |
 
 ### Table 2 (З3, both modes). Runs with a violation of each check of the observer
 
@@ -459,45 +459,45 @@ Runs (where the stop happened) in which the check failed at least once. 1 — ke
 
 ### Table 1 (З3, CHANNEL_FIFO). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| one | variant 1 (v) | 25 / 25 | 25 | 18 / 25 | 18 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 262 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 2 (v) | 25 / 25 | 25 | 16 / 25 | 16 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 241 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 4 (i) | 25 / 25 | 25 | 1 / 25 | 1 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 12 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 3 / 25 | 0–0 | 0 | 0 | 0–1 | 3 | 12 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| two at once | variant 1 (v) | 25 / 25 | 50 | 23 / 50 | 38 / 50 | 0–1 | 15 | 0 | 0–1 | 2 | 269 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 2 (v) | 25 / 25 | 50 | 25 / 50 | 34 / 50 | 0–1 | 9 | 0 | 0–0 | 0 | 255 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 3 (v) | 25 / 25 | 50 | 13 / 50 | 26 / 50 | 0–1 | 13 | 0 | 0–1 | 2 | 190 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 4 (i) | 25 / 25 | 50 | 12 / 50 | 24 / 50 | 0–1 | 12 | 0 | 0–1 | 3 | 157 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 5 (v) | 25 / 25 | 50 | 2 / 50 | 6 / 50 | 0–1 | 3 | 0 | 0–2 | 1 | 38 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 6 (i) | 25 / 25 | 50 | 4 / 50 | 8 / 50 | 0–1 | 4 | 0 | 0–0 | 0 | 61 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 37 / 98 | 78 / 100 | 0–3 | 17 | 0 | 0–3 | 2 | 288 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 48 / 98 | 78 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 296 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 34 / 100 | 72 / 100 | 0–3 | 18 | 0 | 0–0 | 0 | 263 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 26 / 90 | 56 / 100 | 0–3 | 15 | 0 | 0–2 | 1 | 218 / 381 | 0 / 0 | 0 / 0 | 10 |
-| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 6 / 100 | 20 / 100 | 0–3 | 5 | 0 | 0–0 | 0 | 68 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 22 / 100 | 56 / 100 | 0–3 | 14 | 0 | 0–4 | 1 | 186 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| staggered | variant 1 (v) | 25 / 25 | 100 | 16 / 100 | 60 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 214 / 381 | 1 / 0 | 74 / 30 | 0 |
-| staggered | variant 2 (v) | 25 / 25 | 100 | 20 / 100 | 68 / 100 | 0–3 | 17 | 0 | 0–0 | 0 | 258 / 381 | 6 / 0 | 63 / 22 | 0 |
-| staggered | variant 3 (v) | 25 / 25 | 100 | 39 / 97 | 74 / 100 | 0–3 | 19 | 0 | 0–0 | 0 | 296 / 381 | 3 / 2 | 1 / 1 | 3 |
-| staggered | variant 4 (i) | 25 / 25 | 100 | 2 / 100 | 8 / 100 | 0–3 | 2 | 0 | 0–0 | 0 | 25 / 381 | 1 / 1 | 74 / 68 | 0 |
-| staggered | variant 5 (v) | 25 / 25 | 100 | 8 / 100 | 24 / 100 | 0–3 | 6 | 0 | 0–0 | 0 | 94 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 25 / 25 | 100 | 20 / 100 | 52 / 100 | 0–3 | 13 | 0 | 0–0 | 0 | 180 / 381 | 0 / 0 | 0 / 0 | 0 |
-| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 |
-| all | variant 1 (v) | 100 / 100 | 275 | 94 / 273 | 194 / 275 | 0–3 | 47 | 0 | 0–3 | 6 | 1033 / 1524 | 1 / 0 | 74 / 30 | 2 |
-| all | variant 2 (v) | 100 / 100 | 275 | 109 / 273 | 196 / 275 | 0–3 | 41 | 0 | 0–3 | 2 | 1050 / 1524 | 6 / 0 | 63 / 22 | 2 |
-| all | variant 3 (v) | 100 / 100 | 275 | 86 / 272 | 172 / 275 | 0–3 | 50 | 0 | 0–1 | 2 | 749 / 1524 | 3 / 2 | 1 / 1 | 3 |
-| all | variant 4 (i) | 100 / 100 | 275 | 41 / 265 | 89 / 275 | 0–3 | 29 | 0 | 0–2 | 4 | 412 / 1524 | 1 / 1 | 74 / 68 | 10 |
-| all | variant 5 (v) | 100 / 100 | 275 | 16 / 275 | 53 / 275 | 0–3 | 14 | 0 | 0–2 | 4 | 212 / 1524 | 0 / 0 | 0 / 0 | 0 |
-| all | variant 6 (i) | 100 / 100 | 275 | 46 / 275 | 116 / 275 | 0–3 | 31 | 0 | 0–4 | 1 | 427 / 1524 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| one | variant 1 (v) | 25 / 25 | 25 | 18 / 25 | 18 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 262 / 381 | 0 / 0 | 0 / 0 | 0 | 7 |
+| one | variant 2 (v) | 25 / 25 | 25 | 16 / 25 | 16 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 241 / 381 | 0 / 0 | 0 / 0 | 0 | 9 |
+| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 25 |
+| one | variant 4 (i) | 25 / 25 | 25 | 1 / 25 | 1 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 12 / 381 | 0 / 0 | 0 / 0 | 0 | 24 |
+| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 3 / 25 | 0–0 | 0 | 0 | 0–1 | 3 | 12 / 381 | 0 / 0 | 0 / 0 | 0 | 5 |
+| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 25 |
+| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| two at once | variant 1 (v) | 25 / 25 | 50 | 23 / 50 | 38 / 50 | 0–1 | 15 | 0 | 0–1 | 2 | 269 / 381 | 0 / 0 | 0 / 0 | 0 | 6 |
+| two at once | variant 2 (v) | 25 / 25 | 50 | 25 / 50 | 34 / 50 | 0–1 | 9 | 0 | 0–0 | 0 | 255 / 381 | 0 / 0 | 0 / 0 | 0 | 8 |
+| two at once | variant 3 (v) | 25 / 25 | 50 | 13 / 50 | 26 / 50 | 0–1 | 13 | 0 | 0–1 | 2 | 190 / 381 | 0 / 0 | 0 / 0 | 0 | 11 |
+| two at once | variant 4 (i) | 25 / 25 | 50 | 12 / 50 | 24 / 50 | 0–1 | 12 | 0 | 0–1 | 3 | 157 / 381 | 0 / 0 | 0 / 0 | 0 | 13 |
+| two at once | variant 5 (v) | 25 / 25 | 50 | 2 / 50 | 6 / 50 | 0–1 | 3 | 0 | 0–2 | 1 | 38 / 381 | 0 / 0 | 0 / 0 | 0 | 7 |
+| two at once | variant 6 (i) | 25 / 25 | 50 | 4 / 50 | 8 / 50 | 0–1 | 4 | 0 | 0–0 | 0 | 61 / 381 | 0 / 0 | 0 / 0 | 0 | 16 |
+| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 37 / 98 | 78 / 100 | 0–3 | 17 | 0 | 0–3 | 2 | 288 / 381 | 0 / 0 | 0 / 0 | 2 | 5 |
+| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 48 / 98 | 78 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 296 / 381 | 0 / 0 | 0 / 0 | 2 | 5 |
+| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 34 / 100 | 72 / 100 | 0–3 | 18 | 0 | 0–0 | 0 | 263 / 381 | 0 / 0 | 0 / 0 | 0 | 6 |
+| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 26 / 90 | 56 / 100 | 0–3 | 15 | 0 | 0–2 | 1 | 218 / 381 | 0 / 0 | 0 / 0 | 10 | 4 |
+| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 6 / 100 | 20 / 100 | 0–3 | 5 | 0 | 0–0 | 0 | 68 / 381 | 0 / 0 | 0 / 0 | 0 | 6 |
+| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 22 / 100 | 56 / 100 | 0–3 | 14 | 0 | 0–4 | 1 | 186 / 381 | 0 / 0 | 0 / 0 | 0 | 6 |
+| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| staggered | variant 1 (v) | 25 / 25 | 100 | 16 / 100 | 60 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 214 / 381 | 1 / 0 | 74 / 30 | 0 | 10 |
+| staggered | variant 2 (v) | 25 / 25 | 100 | 20 / 100 | 68 / 100 | 0–3 | 17 | 0 | 0–0 | 0 | 258 / 381 | 6 / 0 | 63 / 22 | 0 | 8 |
+| staggered | variant 3 (v) | 25 / 25 | 100 | 39 / 97 | 74 / 100 | 0–3 | 19 | 0 | 0–0 | 0 | 296 / 381 | 3 / 2 | 1 / 1 | 3 | 5 |
+| staggered | variant 4 (i) | 25 / 25 | 100 | 2 / 100 | 8 / 100 | 0–3 | 2 | 0 | 0–0 | 0 | 25 / 381 | 1 / 1 | 74 / 68 | 0 | 23 |
+| staggered | variant 5 (v) | 25 / 25 | 100 | 8 / 100 | 24 / 100 | 0–3 | 6 | 0 | 0–0 | 0 | 94 / 381 | 0 / 0 | 0 / 0 | 0 | 9 |
+| staggered | variant 6 (i) | 25 / 25 | 100 | 20 / 100 | 52 / 100 | 0–3 | 13 | 0 | 0–0 | 0 | 180 / 381 | 0 / 0 | 0 / 0 | 0 | 11 |
+| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 | — |
+| all | variant 1 (v) | 100 / 100 | 275 | 94 / 273 | 194 / 275 | 0–3 | 47 | 0 | 0–3 | 6 | 1033 / 1524 | 1 / 0 | 74 / 30 | 2 | 28 |
+| all | variant 2 (v) | 100 / 100 | 275 | 109 / 273 | 196 / 275 | 0–3 | 41 | 0 | 0–3 | 2 | 1050 / 1524 | 6 / 0 | 63 / 22 | 2 | 30 |
+| all | variant 3 (v) | 100 / 100 | 275 | 86 / 272 | 172 / 275 | 0–3 | 50 | 0 | 0–1 | 2 | 749 / 1524 | 3 / 2 | 1 / 1 | 3 | 47 |
+| all | variant 4 (i) | 100 / 100 | 275 | 41 / 265 | 89 / 275 | 0–3 | 29 | 0 | 0–2 | 4 | 412 / 1524 | 1 / 1 | 74 / 68 | 10 | 64 |
+| all | variant 5 (v) | 100 / 100 | 275 | 16 / 275 | 53 / 275 | 0–3 | 14 | 0 | 0–2 | 4 | 212 / 1524 | 0 / 0 | 0 / 0 | 0 | 27 |
+| all | variant 6 (i) | 100 / 100 | 275 | 46 / 275 | 116 / 275 | 0–3 | 31 | 0 | 0–4 | 1 | 427 / 1524 | 0 / 0 | 0 / 0 | 0 | 58 |
 
 ### Table 2 (З3, CHANNEL_FIFO). Runs with a violation of each check of the observer
 
@@ -543,45 +543,45 @@ Runs (where the stop happened) in which the check failed at least once. 1 — ke
 
 ### Table 1 (З3, RANDOM). The state of the ledger (group A)
 
-Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. In reliable computation (the existing reports) every value of this table except the counts is 0.
+Per run at its end, over the runs where the stop happened. Units: runs, requests, waves, records, positions, nodes. 5 — positions at which two replicas differ (within the shorter one); 6 — records a replica misses compared with the longest one. A request is "sent while stopped" or "after the restart" by the step of the client's SEND; "lost" — no node received it (its addressee was stopped), so no wave started; requests not committed everywhere are counted among the received ones. "Runs in which nothing was lost": no message and no request was lost, so the stop only delayed the run. In reliable computation (the existing reports) every value of this table except the counts is 0.
 
-| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| one | variant 1 (v) | 25 / 25 | 25 | 18 / 25 | 18 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 262 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 2 (v) | 25 / 25 | 25 | 16 / 25 | 16 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 241 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 4 (i) | 25 / 25 | 25 | 1 / 25 | 1 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 12 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 3 / 25 | 0–0 | 0 | 0 | 0–1 | 3 | 12 / 381 | 0 / 0 | 0 / 0 | 0 |
-| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| two at once | variant 1 (v) | 25 / 25 | 50 | 23 / 50 | 38 / 50 | 0–1 | 15 | 0 | 0–1 | 2 | 269 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 2 (v) | 25 / 25 | 50 | 23 / 50 | 34 / 50 | 0–1 | 11 | 0 | 0–0 | 0 | 255 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 3 (v) | 25 / 25 | 50 | 8 / 50 | 16 / 50 | 0–1 | 8 | 0 | 0–1 | 1 | 122 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 4 (i) | 25 / 25 | 50 | 12 / 50 | 24 / 50 | 0–1 | 12 | 0 | 0–1 | 3 | 157 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 5 (v) | 25 / 25 | 50 | 0 / 50 | 4 / 50 | 0–1 | 2 | 0 | 0–2 | 2 | 11 / 381 | 0 / 0 | 0 / 0 | 0 |
-| two at once | variant 6 (i) | 25 / 25 | 50 | 6 / 50 | 12 / 50 | 0–1 | 6 | 0 | 0–0 | 0 | 92 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 37 / 98 | 78 / 100 | 0–3 | 17 | 0 | 0–3 | 2 | 288 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 48 / 98 | 78 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 296 / 381 | 0 / 0 | 0 / 0 | 2 |
-| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 37 / 100 | 72 / 100 | 0–3 | 18 | 0 | 0–3 | 1 | 285 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 26 / 90 | 56 / 100 | 0–3 | 15 | 0 | 0–2 | 1 | 218 / 381 | 0 / 0 | 0 / 0 | 10 |
-| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 3 / 100 | 12 / 100 | 0–3 | 3 | 0 | 0–4 | 1 | 34 / 381 | 0 / 0 | 0 / 0 | 0 |
-| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 9 / 100 | 36 / 100 | 0–3 | 9 | 0 | 0–4 | 2 | 118 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 |
-| staggered | variant 1 (v) | 25 / 25 | 100 | 16 / 100 | 60 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 214 / 381 | 1 / 0 | 74 / 30 | 0 |
-| staggered | variant 2 (v) | 25 / 25 | 100 | 20 / 100 | 68 / 100 | 0–3 | 17 | 0 | 0–0 | 0 | 258 / 381 | 6 / 0 | 63 / 22 | 0 |
-| staggered | variant 3 (v) | 25 / 25 | 100 | 29 / 97 | 70 / 100 | 0–3 | 18 | 0 | 0–0 | 0 | 272 / 381 | 3 / 2 | 1 / 1 | 3 |
-| staggered | variant 4 (i) | 25 / 25 | 100 | 2 / 100 | 8 / 100 | 0–3 | 2 | 0 | 0–0 | 0 | 25 / 381 | 1 / 1 | 74 / 68 | 0 |
-| staggered | variant 5 (v) | 25 / 25 | 100 | 9 / 100 | 20 / 100 | 0–3 | 5 | 0 | 0–0 | 0 | 71 / 381 | 0 / 0 | 0 / 0 | 0 |
-| staggered | variant 6 (i) | 25 / 25 | 100 | 14 / 100 | 40 / 100 | 0–3 | 10 | 0 | 0–0 | 0 | 151 / 381 | 0 / 0 | 0 / 0 | 0 |
-| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 |
-| all | variant 1 (v) | 100 / 100 | 275 | 94 / 273 | 194 / 275 | 0–3 | 47 | 0 | 0–3 | 6 | 1033 / 1524 | 1 / 0 | 74 / 30 | 2 |
-| all | variant 2 (v) | 100 / 100 | 275 | 107 / 273 | 196 / 275 | 0–3 | 43 | 0 | 0–3 | 2 | 1050 / 1524 | 6 / 0 | 63 / 22 | 2 |
-| all | variant 3 (v) | 100 / 100 | 275 | 74 / 272 | 158 / 275 | 0–3 | 44 | 0 | 0–3 | 2 | 679 / 1524 | 3 / 2 | 1 / 1 | 3 |
-| all | variant 4 (i) | 100 / 100 | 275 | 41 / 265 | 89 / 275 | 0–3 | 29 | 0 | 0–2 | 4 | 412 / 1524 | 1 / 1 | 74 / 68 | 10 |
-| all | variant 5 (v) | 100 / 100 | 275 | 12 / 275 | 39 / 275 | 0–3 | 10 | 0 | 0–4 | 6 | 128 / 1524 | 0 / 0 | 0 / 0 | 0 |
-| all | variant 6 (i) | 100 / 100 | 275 | 29 / 275 | 88 / 275 | 0–3 | 25 | 0 | 0–4 | 2 | 361 / 1524 | 0 / 0 | 0 / 0 | 0 |
+| set of requests | row | runs (stop happened / all) | requests | waves not terminated / all waves | requests not committed everywhere / all requests | uncommitted records at the end (min–max) | runs with uncommitted records at the end | 5 (max) | 6 (min–max) | runs with 6 ≠ 0 | nodes with a wave without registration / all nodes | requests sent while stopped / committed everywhere | requests sent after the restart / committed everywhere | lost requests | runs in which nothing was lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one | reliable computation | 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| one | variant 1 (v) | 25 / 25 | 25 | 18 / 25 | 18 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 262 / 381 | 0 / 0 | 0 / 0 | 0 | 7 |
+| one | variant 2 (v) | 25 / 25 | 25 | 16 / 25 | 16 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 241 / 381 | 0 / 0 | 0 / 0 | 0 | 9 |
+| one | variant 3 (v) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 25 |
+| one | variant 4 (i) | 25 / 25 | 25 | 1 / 25 | 1 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 12 / 381 | 0 / 0 | 0 / 0 | 0 | 24 |
+| one | variant 5 (v) | 25 / 25 | 25 | 0 / 25 | 3 / 25 | 0–0 | 0 | 0 | 0–1 | 3 | 12 / 381 | 0 / 0 | 0 / 0 | 0 | 5 |
+| one | variant 6 (i) | 25 / 25 | 25 | 0 / 25 | 0 / 25 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | 0 / 0 | 0 / 0 | 0 | 25 |
+| two at once | reliable computation | 25 | 50 | 0 / 50 | 0 / 50 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| two at once | variant 1 (v) | 25 / 25 | 50 | 23 / 50 | 38 / 50 | 0–1 | 15 | 0 | 0–1 | 2 | 269 / 381 | 0 / 0 | 0 / 0 | 0 | 6 |
+| two at once | variant 2 (v) | 25 / 25 | 50 | 23 / 50 | 34 / 50 | 0–1 | 11 | 0 | 0–0 | 0 | 255 / 381 | 0 / 0 | 0 / 0 | 0 | 8 |
+| two at once | variant 3 (v) | 25 / 25 | 50 | 8 / 50 | 16 / 50 | 0–1 | 8 | 0 | 0–1 | 1 | 122 / 381 | 0 / 0 | 0 / 0 | 0 | 17 |
+| two at once | variant 4 (i) | 25 / 25 | 50 | 12 / 50 | 24 / 50 | 0–1 | 12 | 0 | 0–1 | 3 | 157 / 381 | 0 / 0 | 0 / 0 | 0 | 13 |
+| two at once | variant 5 (v) | 25 / 25 | 50 | 0 / 50 | 4 / 50 | 0–1 | 2 | 0 | 0–2 | 2 | 11 / 381 | 0 / 0 | 0 / 0 | 0 | 4 |
+| two at once | variant 6 (i) | 25 / 25 | 50 | 6 / 50 | 12 / 50 | 0–1 | 6 | 0 | 0–0 | 0 | 92 / 381 | 0 / 0 | 0 / 0 | 0 | 12 |
+| four at once, one node twice | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| four at once, one node twice | variant 1 (v) | 25 / 25 | 100 | 37 / 98 | 78 / 100 | 0–3 | 17 | 0 | 0–3 | 2 | 288 / 381 | 0 / 0 | 0 / 0 | 2 | 5 |
+| four at once, one node twice | variant 2 (v) | 25 / 25 | 100 | 48 / 98 | 78 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 296 / 381 | 0 / 0 | 0 / 0 | 2 | 5 |
+| four at once, one node twice | variant 3 (v) | 25 / 25 | 100 | 37 / 100 | 72 / 100 | 0–3 | 18 | 0 | 0–3 | 1 | 285 / 381 | 0 / 0 | 0 / 0 | 0 | 7 |
+| four at once, one node twice | variant 4 (i) | 25 / 25 | 100 | 26 / 90 | 56 / 100 | 0–3 | 15 | 0 | 0–2 | 1 | 218 / 381 | 0 / 0 | 0 / 0 | 10 | 4 |
+| four at once, one node twice | variant 5 (v) | 25 / 25 | 100 | 3 / 100 | 12 / 100 | 0–3 | 3 | 0 | 0–4 | 1 | 34 / 381 | 0 / 0 | 0 / 0 | 0 | 6 |
+| four at once, one node twice | variant 6 (i) | 25 / 25 | 100 | 9 / 100 | 36 / 100 | 0–3 | 9 | 0 | 0–4 | 2 | 118 / 381 | 0 / 0 | 0 / 0 | 0 | 7 |
+| staggered | reliable computation | 25 | 100 | 0 / 100 | 0 / 100 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 381 | — | — | 0 | — |
+| staggered | variant 1 (v) | 25 / 25 | 100 | 16 / 100 | 60 / 100 | 0–3 | 15 | 0 | 0–3 | 2 | 214 / 381 | 1 / 0 | 74 / 30 | 0 | 10 |
+| staggered | variant 2 (v) | 25 / 25 | 100 | 20 / 100 | 68 / 100 | 0–3 | 17 | 0 | 0–0 | 0 | 258 / 381 | 6 / 0 | 63 / 22 | 0 | 8 |
+| staggered | variant 3 (v) | 25 / 25 | 100 | 29 / 97 | 70 / 100 | 0–3 | 18 | 0 | 0–0 | 0 | 272 / 381 | 3 / 2 | 1 / 1 | 3 | 6 |
+| staggered | variant 4 (i) | 25 / 25 | 100 | 2 / 100 | 8 / 100 | 0–3 | 2 | 0 | 0–0 | 0 | 25 / 381 | 1 / 1 | 74 / 68 | 0 | 23 |
+| staggered | variant 5 (v) | 25 / 25 | 100 | 9 / 100 | 20 / 100 | 0–3 | 5 | 0 | 0–0 | 0 | 71 / 381 | 0 / 0 | 0 / 0 | 0 | 5 |
+| staggered | variant 6 (i) | 25 / 25 | 100 | 14 / 100 | 40 / 100 | 0–3 | 10 | 0 | 0–0 | 0 | 151 / 381 | 0 / 0 | 0 / 0 | 0 | 8 |
+| all | reliable computation | 100 | 275 | 0 / 275 | 0 / 275 | 0–0 | 0 | 0 | 0–0 | 0 | 0 / 1524 | — | — | 0 | — |
+| all | variant 1 (v) | 100 / 100 | 275 | 94 / 273 | 194 / 275 | 0–3 | 47 | 0 | 0–3 | 6 | 1033 / 1524 | 1 / 0 | 74 / 30 | 2 | 28 |
+| all | variant 2 (v) | 100 / 100 | 275 | 107 / 273 | 196 / 275 | 0–3 | 43 | 0 | 0–3 | 2 | 1050 / 1524 | 6 / 0 | 63 / 22 | 2 | 30 |
+| all | variant 3 (v) | 100 / 100 | 275 | 74 / 272 | 158 / 275 | 0–3 | 44 | 0 | 0–3 | 2 | 679 / 1524 | 3 / 2 | 1 / 1 | 3 | 55 |
+| all | variant 4 (i) | 100 / 100 | 275 | 41 / 265 | 89 / 275 | 0–3 | 29 | 0 | 0–2 | 4 | 412 / 1524 | 1 / 1 | 74 / 68 | 10 | 64 |
+| all | variant 5 (v) | 100 / 100 | 275 | 12 / 275 | 39 / 275 | 0–3 | 10 | 0 | 0–4 | 6 | 128 / 1524 | 0 / 0 | 0 / 0 | 0 | 20 |
+| all | variant 6 (i) | 100 / 100 | 275 | 29 / 275 | 88 / 275 | 0–3 | 25 | 0 | 0–4 | 2 | 361 / 1524 | 0 / 0 | 0 / 0 | 0 | 52 |
 
 ### Table 2 (З3, RANDOM). Runs with a violation of each check of the observer
 
