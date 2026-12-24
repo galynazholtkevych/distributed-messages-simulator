@@ -245,6 +245,7 @@ def group_a(runs: list[CrashRun], reliable: bool) -> dict:
         "after": None if reliable else
         f"{total('sent', 'after')} / {total('committed_everywhere', 'after')}",
         "lost": sum(r.lost["request"] for r in done),
+        "nothing_lost": None if reliable else sum(sum(r.lost.values()) == 0 for r in done),
         "checks": [sum(r.checks[c] > 0 for r in done) for c in CHECKS],
     }
 
@@ -274,6 +275,7 @@ TABLE1_HEADER = [
     "5 (max)", "6 (min–max)", "runs with 6 ≠ 0", "nodes with a wave without registration / all nodes",
     "requests sent while stopped / committed everywhere",
     "requests sent after the restart / committed everywhere", "lost requests",
+    "runs in which nothing was lost",
 ]
 TABLE2_HEADER = ["set of requests", "runs", "runs (stop happened / all)",
                  *(f"check {c}" for c in CHECKS)]
@@ -295,13 +297,15 @@ def tables_for(cs: CrashSeries, crash, basis, group: str) -> list[str]:
                   "compared with the longest one. A request is \"sent while stopped\" or "
                   "\"after the restart\" by the step of the client's SEND; \"lost\" — no node "
                   "received it (its addressee was stopped), so no wave started; requests "
-                  "not committed everywhere are counted among the received ones. In "
+                  "not committed everywhere are counted among the received ones. \"Runs in "
+                  "which nothing was lost\": no message and no request was lost, so the stop "
+                  "only delayed the run. In "
                   "reliable computation (the existing reports) every value of this table "
                   "except the counts is 0.", ""]
         lines += table(TABLE1_HEADER[:1] + ["row"] + TABLE1_HEADER[2:], [
             [sc, lab, v["runs"], v["requests"], v["waves"], v["not_everywhere"],
              v["pending_end"], v["pending_end_runs"], v["q5"], v["q6"], v["q6_runs"],
-             v["noreg"], v["during"], v["after"], v["lost"]]
+             v["noreg"], v["during"], v["after"], v["lost"], v["nothing_lost"]]
             for sc, lab, v in values])
         lines += ["", f"### Table 2 ({cs.name}, {mode_name}). Runs with a violation of each "
                   "check of the observer", "",
